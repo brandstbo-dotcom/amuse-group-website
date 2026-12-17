@@ -410,6 +410,7 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
       />
       <div
         ref={mountRef}
+        data-no-bg-stretch="true"
         className="relative z-10 h-full w-full"
         aria-label={`Interactive 3D global sourcing globe focused on ${activeHub.country}`}
       >

@@ -28,8 +28,8 @@ export function GlobalNetworkSection() {
   return (
     <section id="global-network" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <p className="text-sm font-medium text-[#d4a14b]">
+        <div className="amber-heading max-w-3xl">
+          <p className="text-sm font-medium text-[#f2c97d]">
             Today &amp; tomorrow · Global sourcing footprint
           </p>
           <h2 className="mt-2 font-display text-[clamp(2.2rem,4.5vw,3.65rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-[#f4e6ce]">

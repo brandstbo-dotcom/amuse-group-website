@@ -38,21 +38,14 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #140c07;
+  background-color: #050100;
   color: #f4e6ce;
   overflow-x: clip;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #170e08;
-  background-image:
-    radial-gradient(ellipse 85% 50% at 50% 0%, rgba(212, 161, 75, 0.08), transparent 60%),
-    linear-gradient(180deg, rgba(16, 9, 5, 0.62) 0%, rgba(22, 13, 8, 0.42) 50%, rgba(14, 8, 4, 0.72) 100%),
-    url("/textures/walnut-dark.webp");
-  background-size: 100% 100%, 100% 100%, 560px 560px;
-  background-repeat: no-repeat, no-repeat, repeat;
-  background-attachment: scroll, scroll, scroll;
+  background-color: transparent;
   color: #f4e6ce;
   min-height: 100vh;
   overflow-x: clip;
@@ -66,8 +59,8 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #140c07;
-  border-left: 1px solid rgba(212, 161, 75, 0.14);
+  background: #030100;
+  border-left: 1px solid rgba(212, 161, 75, 0.1);
 }
 ::-webkit-scrollbar-thumb {
   background-image: linear-gradient(180deg, #5f3d24, #342013);
@@ -118,12 +111,41 @@ body {
 }
 
 .surface-fluted {
-  background-color: #1d1109;
+  background-color: rgba(4, 1, 0, 0.48);
   background-image:
-    linear-gradient(180deg, rgba(12, 7, 3, 0.56) 0%, rgba(24, 14, 8, 0.24) 50%, rgba(12, 7, 3, 0.64) 100%),
-    url("/textures/fluted-walnut.webp");
-  background-size: 100% 100%, 380px 380px;
-  background-repeat: no-repeat, repeat;
+    linear-gradient(180deg, rgba(2, 0, 0, 0.72) 0%, rgba(5, 1, 0, 0.42) 50%, rgba(2, 0, 0, 0.74) 100%);
+}
+
+/* Feather-soft, borderless smoked-obsidian aura behind bare editorial headings so cream & brass
+   copy stays crisp (>= 8:1) even when the bright ivory silk ribbon is dragged directly beneath it. */
+.amber-heading {
+  position: relative;
+  isolation: isolate;
+}
+.amber-heading::before {
+  content: "";
+  position: absolute;
+  inset: -4.5rem -8.5rem -2.75rem -8.5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse closest-side at 50% 50%,
+    rgba(2, 0, 0, 0.88) 0%,
+    rgba(3, 1, 0, 0.68) 40%,
+    rgba(3, 1, 0, 0.28) 68%,
+    rgba(3, 1, 0, 0.06) 86%,
+    rgba(3, 1, 0, 0) 100%
+  );
+}
+.amber-heading-center::before {
+  inset: -3.5rem -7.5rem -2rem -7.5rem;
+}
+.amber-heading h2,
+.amber-heading p,
+p.amber-heading {
+  text-shadow:
+    0 2px 18px rgba(0, 0, 0, 0.96),
+    0 1px 4px rgba(0, 0, 0, 1);
 }
 
 .surface-brass-inlay {

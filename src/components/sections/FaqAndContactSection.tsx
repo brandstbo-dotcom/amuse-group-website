@@ -102,10 +102,10 @@ export function FaqAndContactSection() {
             FAQ ACCORDION
            ============================================================ */}
         <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <div className="amber-heading lg:col-span-4">
             <div className="flex items-center gap-3">
               <WoodenIcon icon={HelpCircle} size="md" variant="brass" shape="circle" />
-              <p className="text-sm font-medium text-[#d4a14b]">Common questions</p>
+              <p className="text-sm font-medium text-[#f2c97d]">Common questions</p>
             </div>
             <h2 className="mt-3 font-display text-4xl font-semibold leading-tight text-[#f4e6ce]">
               Before you specify
@@ -165,8 +165,8 @@ export function FaqAndContactSection() {
         {/* ============================================================
             CTA, PROJECT INQUIRY FORM & DUAL GOOGLE MAPS LOCATIONS
            ============================================================ */}
-        <div className="max-w-3xl">
-          <p className="text-sm font-medium text-[#d4a14b]">Begin your sourcing journey</p>
+        <div className="amber-heading max-w-3xl">
+          <p className="text-sm font-medium text-[#f2c97d]">Begin your sourcing journey</p>
           <h2 className="mt-2 font-display text-[clamp(2.3rem,4.8vw,4rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-[#f4e6ce]">
             Let&apos;s build something timeless together
           </h2>

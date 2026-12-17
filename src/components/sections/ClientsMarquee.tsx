@@ -12,23 +12,23 @@ export function ClientsMarquee() {
       aria-label="Esteemed clients"
       className="surface-fluted relative overflow-hidden border-y border-[#d4a14b]/30 py-12 sm:py-16"
     >
-      <div className="mx-auto mb-8 max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-        <p className="text-sm font-medium text-[#d4a14b]">Esteemed partners &amp; developments</p>
+      <div className="amber-heading amber-heading-center mx-auto mb-8 max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+        <p className="text-sm font-medium text-[#f2c97d]">Esteemed partners &amp; developments</p>
         <h2 className="mt-1.5 font-display text-3xl font-semibold tracking-tight text-[#f4e6ce] sm:text-4xl">
           Trusted by India&apos;s most iconic real estate &amp; hospitality names
         </h2>
       </div>
 
-      {/* Edge fade masks */}
-      <div className="relative">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#160d07] to-transparent sm:w-32"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#160d07] to-transparent sm:w-32"
-        />
+      {/* Transparent edge fade mask so plaques dissolve straight into the live liquid-amber background */}
+      <div
+        className="relative"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%)",
+          maskImage:
+            "linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%)",
+        }}
+      >
 
         {/* Row 1 */}
         <div className="animate-marquee gap-4 py-1.5">

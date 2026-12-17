@@ -20,8 +20,8 @@ export function FactoriesSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-xl">
-            <p className="text-sm font-medium text-[#d4a14b]">
+          <div className="amber-heading max-w-xl">
+            <p className="text-sm font-medium text-[#f2c97d]">
               Workforce, factories &amp; machinery
             </p>
             <h2 className="mt-2 font-display text-[clamp(2.2rem,4.2vw,3.45rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-[#f4e6ce]">

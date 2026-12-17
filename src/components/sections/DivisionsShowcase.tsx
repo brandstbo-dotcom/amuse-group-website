@@ -77,8 +77,8 @@ export function DivisionsShowcase() {
     <section id="collections" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="max-w-3xl">
-          <p className="text-sm font-medium text-[#d4a14b]">Eight integrated architectural divisions</p>
+        <div className="amber-heading max-w-3xl">
+          <p className="text-sm font-medium text-[#f2c97d]">Eight integrated architectural divisions</p>
           <h2 className="mt-2 font-display text-[clamp(2.25rem,4.6vw,3.85rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-[#f4e6ce]">
             Interiors &amp; surfaces crafted with precision
           </h2>

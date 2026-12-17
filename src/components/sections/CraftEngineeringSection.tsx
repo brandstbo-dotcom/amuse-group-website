@@ -61,8 +61,8 @@ export function CraftEngineeringSection() {
             PART A: THE MARBLE JOURNEY — CUT-TO-SIZE (C2S) 6-STAGE FLOW
            ============================================================ */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <p className="text-sm font-medium text-[#d4a14b]">
+          <div className="amber-heading lg:col-span-8">
+            <p className="text-sm font-medium text-[#f2c97d]">
               The marble journey · From quarry to tile
             </p>
             <h2 className="mt-2 font-display text-[clamp(2.15rem,4.4vw,3.6rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-[#f4e6ce]">
@@ -210,8 +210,8 @@ export function CraftEngineeringSection() {
             PART B: 3D-TABBED ARCHITECTURAL ENGINEERING EXPLORER
            ============================================================ */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#d4a14b]">
+          <div className="amber-heading max-w-2xl">
+            <p className="text-sm font-medium text-[#f2c97d]">
               Inside the specification
             </p>
             <h2 className="mt-2 font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-[#f4e6ce]">

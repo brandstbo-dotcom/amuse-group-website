@@ -828,7 +828,7 @@ export function MaterialTurntable3D({
       </div>
 
       {/* WebGL Canvas mount (position-absolute child avoids grid min-width expansion on mobile) */}
-      <div ref={mountRef} className="relative z-10 min-h-0 w-full min-w-0 flex-1 overflow-hidden" aria-label={`Interactive 3D architectural model: ${caption}`}>
+      <div ref={mountRef} data-no-bg-stretch="true" className="relative z-10 min-h-0 w-full min-w-0 flex-1 overflow-hidden" aria-label={`Interactive 3D architectural model: ${caption}`}>
         {webglFailed && (
           <div className="flex h-full items-center justify-center p-8 text-center text-sm text-[#dfd0b8]">
             Interactive 3D preview requires WebGL. Explore the architectural specifications and gallery beside this panel.

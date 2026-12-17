@@ -96,13 +96,13 @@ export function SignatureGallerySection() {
     <section id="gallery" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#d4a14b]">Curated architectural lookbook</p>
+          <div className="amber-heading max-w-2xl">
+            <p className="text-sm font-medium text-[#f2c97d]">Curated architectural lookbook</p>
             <h2 className="mt-2 font-display text-[clamp(2.2rem,4.5vw,3.65rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-[#f4e6ce]">
               Every surface, every room, one cohesive hand
             </h2>
           </div>
-          <p className="max-w-sm text-sm text-[#b9a486]">
+          <p className="amber-heading max-w-sm text-sm text-[#e6d7bf]">
             Select any framed panel to inspect finishes full-screen. All showcase photography is served in high-speed WebP.
           </p>
         </div>
