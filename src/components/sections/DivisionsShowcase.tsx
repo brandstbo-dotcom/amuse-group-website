@@ -88,7 +88,7 @@ export function DivisionsShowcase() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#4a433c] sm:text-[15px]">
-            Select any timber veneer sample tab to inspect its interactive 3D architectural model on our sunlit studio plinth, or open its full project specification.
+            Select any division to rotate its interactive 3D architectural model or explore its full project specification.
           </p>
         </div>
 

@@ -106,7 +106,7 @@ export function SignatureGallerySection() {
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-[#574f47]">
-            Select any framed panel to inspect finishes full-screen. All showcase photography is optimized in crisp WebP.
+            Select any frame to inspect architectural finishes full-screen.
           </p>
         </div>
 

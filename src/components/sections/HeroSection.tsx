@@ -222,7 +222,7 @@ export function HeroSection() {
                 className="wood-btn-primary rounded-xl px-6 py-3.5 text-sm sm:px-7 sm:py-4 sm:text-[15px]"
               >
                 <Play size={16} fill="currentColor" aria-hidden="true" />
-                <span>Watch brand film with voiceover</span>
+                <span>Watch brand film</span>
               </button>
             </div>
           </div>
@@ -317,15 +317,11 @@ export function HeroSection() {
                   className="wood-btn-primary rounded-xl px-6 py-3.5 text-sm sm:text-base"
                 >
                   <Volume2 size={18} aria-hidden="true" />
-                  <span>Tap to unmute voiceover &amp; music</span>
+                  <span>Tap to unmute</span>
                 </button>
               </div>
             )}
           </div>
-
-          <p className="mt-2.5 px-1 text-xs text-[#cfc6b9]">
-            English narration with original cinematic score · 0:52 · Toggle captions (CC) in the player bar.
-          </p>
         </div>
       </div>
     </section>
