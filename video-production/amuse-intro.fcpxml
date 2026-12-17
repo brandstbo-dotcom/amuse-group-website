@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.9">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080p30" frameDuration="100/3000s" width="1920" height="1080"/>
+    <asset id="r2" name="clip_01.mp4" src="file:///d:/AMUSE GROUP website/video-production/media/clip_01.mp4" start="0s" duration="24000/3000s" hasVideo="1" format="r1"/>
+    <asset id="r3" name="clip_02.mp4" src="file:///d:/AMUSE GROUP website/video-production/media/clip_02.mp4" start="0s" duration="24000/3000s" hasVideo="1" format="r1"/>
+    <asset id="r4" name="clip_03.mp4" src="file:///d:/AMUSE GROUP website/video-production/media/clip_03.mp4" start="0s" duration="24000/3000s" hasVideo="1" format="r1"/>
+    <asset id="r5" name="clip_04.mp4" src="file:///d:/AMUSE GROUP website/video-production/media/clip_04.mp4" start="0s" duration="24000/3000s" hasVideo="1" format="r1"/>
+    <asset id="r6" name="clip_05.mp4" src="file:///d:/AMUSE GROUP website/video-production/media/clip_05.mp4" start="0s" duration="24000/3000s" hasVideo="1" format="r1"/>
+    <asset id="r7" name="clip_06.mp4" src="file:///d:/AMUSE GROUP website/video-production/media/clip_06.mp4" start="0s" duration="24000/3000s" hasVideo="1" format="r1"/>
+    <asset id="r8" name="ambient-luxury-bed.mp3" src="file:///d:/AMUSE GROUP website/video-production/media/ambient-luxury-bed.mp3" start="0s" duration="141750/3000s" hasAudio="1"/>
+  </resources>
+  <library>
+    <event name="Amuse Group Intro Reel">
+      <project name="Amuse Group Intro Reel">
+        <sequence format="r1" duration="141750/3000s" tcStart="0s" tcFormat="NDF">
+          <spine>
+            <asset-clip ref="r2" offset="0/3000s" name="Clip 1" start="0s" duration="23625/3000s">
+              <asset-clip ref="r8" lane="-2" offset="0s" name="Ambient Luxury Bed" start="0s" duration="141750/3000s"/>
+            </asset-clip>
+            <asset-clip ref="r3" offset="23625/3000s" name="Clip 2" start="0s" duration="23625/3000s">
+            </asset-clip>
+            <asset-clip ref="r4" offset="47250/3000s" name="Clip 3" start="0s" duration="23625/3000s">
+            </asset-clip>
+            <asset-clip ref="r5" offset="70875/3000s" name="Clip 4" start="0s" duration="23625/3000s">
+            </asset-clip>
+            <asset-clip ref="r6" offset="94500/3000s" name="Clip 5" start="0s" duration="23625/3000s">
+            </asset-clip>
+            <asset-clip ref="r7" offset="118125/3000s" name="Clip 6" start="0s" duration="23625/3000s">
+            </asset-clip>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

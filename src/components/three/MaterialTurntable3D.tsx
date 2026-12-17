@@ -1,0 +1,846 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import * as THREE from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import type { DivisionId } from "@/lib/data";
+
+interface MaterialTurntable3DProps {
+  activeId: DivisionId;
+  activeIndex: string;
+  caption: string;
+  detail: string;
+}
+
+interface MaterialBank {
+  walnut: THREE.MeshStandardMaterial;
+  walnutDark: THREE.MeshStandardMaterial;
+  teak: THREE.MeshStandardMaterial;
+  oak: THREE.MeshStandardMaterial;
+  fluted: THREE.MeshStandardMaterial;
+  brass: THREE.MeshStandardMaterial;
+  brassMatte: THREE.MeshStandardMaterial;
+  bronzeDark: THREE.MeshStandardMaterial;
+  calacatta: THREE.MeshPhysicalMaterial;
+  nero: THREE.MeshPhysicalMaterial;
+  rosso: THREE.MeshPhysicalMaterial;
+  terracotta: THREE.MeshStandardMaterial;
+  glowWarm: THREE.MeshStandardMaterial;
+  crystal: THREE.MeshPhysicalMaterial;
+  glassBronze: THREE.MeshPhysicalMaterial;
+  pine: THREE.MeshStandardMaterial;
+  plaster: THREE.MeshStandardMaterial;
+}
+
+function makeDialTexture(): THREE.CanvasTexture {
+  const size = 1024;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+  const c = size / 2;
+
+  ctx.fillStyle = "#1c1109";
+  ctx.fillRect(0, 0, size, size);
+
+  // Subtle concentric lathe rings
+  for (let r = 80; r < 490; r += 16) {
+    ctx.beginPath();
+    ctx.arc(c, c, r, 0, Math.PI * 2);
+    ctx.strokeStyle = r % 64 === 0 ? "rgba(212,161,75,0.28)" : "rgba(255,228,180,0.05)";
+    ctx.lineWidth = r % 64 === 0 ? 2 : 1;
+    ctx.stroke();
+  }
+
+  // Degree calibration ticks along outer brass track
+  for (let i = 0; i < 72; i++) {
+    const a = (i / 72) * Math.PI * 2;
+    const major = i % 9 === 0;
+    const r0 = major ? 426 : 446;
+    const r1 = 468;
+    ctx.beginPath();
+    ctx.moveTo(c + Math.cos(a) * r0, c + Math.sin(a) * r0);
+    ctx.lineTo(c + Math.cos(a) * r1, c + Math.sin(a) * r1);
+    ctx.strokeStyle = major ? "rgba(232,190,114,0.78)" : "rgba(212,161,75,0.28)";
+    ctx.lineWidth = major ? 3 : 1.5;
+    ctx.stroke();
+  }
+
+  // Crosshair axes
+  ctx.strokeStyle = "rgba(212,161,75,0.16)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(c - 400, c);
+  ctx.lineTo(c + 400, c);
+  ctx.moveTo(c, c - 400);
+  ctx.lineTo(c, c + 400);
+  ctx.stroke();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function buildSculpture(id: DivisionId, m: MaterialBank): { group: THREE.Group; update: (t: number) => void } {
+  const g = new THREE.Group();
+  let update = (_t: number) => {};
+
+  const addBox = (
+    w: number,
+    h: number,
+    d: number,
+    mat: THREE.Material,
+    x = 0,
+    y = 0,
+    z = 0,
+    parent: THREE.Object3D = g
+  ) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+  };
+
+  if (id === "marble") {
+    // Walnut gallery A-frame display rack with 3 angled polished marble slabs
+    addBox(2.2, 0.12, 1.35, m.walnutDark, 0, 0.06, 0);
+    addBox(2.24, 0.03, 1.39, m.brass, 0, 0.13, 0);
+
+    // Rack walnut divider rails
+    for (const zOff of [-0.42, -0.02, 0.38]) {
+      addBox(2.0, 0.08, 0.07, m.teak, 0, 0.18, zOff);
+    }
+
+    const slab1 = addBox(1.5, 2.05, 0.09, m.calacatta, -0.22, 1.2, -0.34);
+    slab1.rotation.y = 0.08;
+    slab1.rotation.x = -0.08;
+
+    const slab2 = addBox(1.38, 1.72, 0.08, m.nero, 0.16, 1.03, 0.05);
+    slab2.rotation.y = -0.1;
+    slab2.rotation.x = -0.06;
+
+    const slab3 = addBox(1.18, 1.28, 0.08, m.rosso, 0.34, 0.81, 0.43);
+    slab3.rotation.y = -0.18;
+    slab3.rotation.x = -0.04;
+
+    // Raw polished quarry sample cube on the left corner
+    const cube = addBox(0.46, 0.46, 0.46, m.calacatta, -0.78, 0.42, 0.42);
+    cube.rotation.y = 0.45;
+    addBox(0.48, 0.025, 0.48, m.brass, -0.78, 0.19, 0.42);
+
+    // Brass collar clip on hero slab
+    addBox(0.32, 0.05, 0.14, m.brass, -0.22, 2.22, -0.42);
+
+    update = (t) => {
+      cube.position.y = 0.44 + Math.sin(t * 1.4) * 0.03;
+      cube.rotation.y = 0.45 + t * 0.3;
+    };
+  } else if (id === "doors") {
+    // Monumental double-leaf fluted walnut pivot entrance door inside travertine & timber portal
+    // Base threshold
+    addBox(2.2, 0.1, 0.85, m.nero, 0, 0.05, 0);
+    // Flanking travertine piers
+    addBox(0.36, 2.35, 0.48, m.calacatta, -0.92, 1.26, -0.06);
+    addBox(0.36, 2.35, 0.48, m.calacatta, 0.92, 1.26, -0.06);
+    // Recessed glowing cove strips inside piers
+    addBox(0.03, 2.22, 0.04, m.glowWarm, -0.73, 1.24, 0.18);
+    addBox(0.03, 2.22, 0.04, m.glowWarm, 0.73, 1.24, 0.18);
+    // Top timber lintel + brass reveal
+    addBox(2.2, 0.24, 0.54, m.walnutDark, 0, 2.52, -0.04);
+    addBox(1.48, 0.04, 0.08, m.brass, 0, 2.39, 0.16);
+    // Warm sunlit interior backdrop glow behind the door
+    addBox(1.24, 2.22, 0.05, m.glowWarm, 0, 1.22, -0.24);
+    // Outer modular door jamb
+    addBox(0.09, 2.3, 0.34, m.teak, -0.66, 1.25, 0);
+    addBox(0.09, 2.3, 0.34, m.teak, 0.66, 1.25, 0);
+
+    // Left door leaf (pivots around outer left edge)
+    const leftPivot = new THREE.Group();
+    leftPivot.position.set(-0.58, 0.11, 0.04);
+    g.add(leftPivot);
+    addBox(0.57, 2.22, 0.1, m.fluted, 0.29, 1.11, 0, leftPivot);
+    addBox(0.025, 2.18, 0.115, m.brass, 0.46, 1.11, 0, leftPivot);
+    // Half circular brass pull
+    const leftPull = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.18, 0.18, 0.04, 28, 1, false, Math.PI, Math.PI),
+      m.brass
+    );
+    leftPull.rotation.x = Math.PI / 2;
+    leftPull.position.set(0.55, 1.05, 0.09);
+    leftPivot.add(leftPull);
+
+    // Right door leaf (pivots around outer right edge)
+    const rightPivot = new THREE.Group();
+    rightPivot.position.set(0.58, 0.11, 0.04);
+    g.add(rightPivot);
+    addBox(0.57, 2.22, 0.1, m.fluted, -0.29, 1.11, 0, rightPivot);
+    addBox(0.025, 2.18, 0.115, m.brass, -0.46, 1.11, 0, rightPivot);
+    const rightPull = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.18, 0.18, 0.04, 28, 1, false, 0, Math.PI),
+      m.brass
+    );
+    rightPull.rotation.x = Math.PI / 2;
+    rightPull.position.set(-0.55, 1.05, 0.09);
+    rightPivot.add(rightPull);
+
+    update = (t) => {
+      const swing = (Math.sin(t * 0.85) * 0.5 + 0.5) * 0.42;
+      leftPivot.rotation.y = -swing;
+      rightPivot.rotation.y = swing;
+    };
+  } else if (id === "kitchens") {
+    // Bespoke architectural kitchen island + tall walnut back wall cabinets
+    // Back wall plinth & tall cabinetry
+    addBox(2.25, 1.78, 0.52, m.walnutDark, 0, 0.9, -0.64);
+    addBox(1.5, 0.72, 0.08, m.calacatta, 0, 1.06, -0.36); // Marble backsplash niche
+    addBox(1.48, 0.48, 0.36, m.teak, 0, 1.62, -0.5); // Recessed upper cabinet
+    addBox(1.46, 0.028, 0.04, m.glowWarm, 0, 1.37, -0.36); // Under-cabinet LED
+    addBox(1.48, 0.62, 0.44, m.fluted, 0, 0.32, -0.48); // Lower counter base
+    addBox(1.5, 0.05, 0.48, m.calacatta, 0, 0.66, -0.46); // Back counter top
+
+    // Brass vertical pulls on flanking tall doors
+    for (const xOff of [-0.92, 0.92]) {
+      addBox(0.022, 0.62, 0.04, m.brass, xOff, 0.95, -0.36);
+    }
+
+    // Foreground monolithic fluted walnut island
+    addBox(1.66, 0.74, 0.72, m.fluted, 0.06, 0.42, 0.42);
+    addBox(1.56, 0.08, 0.62, m.bronzeDark, 0.06, 0.04, 0.42); // Recessed toe kick
+    // Glowing toe-kick strip
+    addBox(1.58, 0.02, 0.02, m.glowWarm, 0.06, 0.07, 0.74);
+    // Calacatta waterfall top & side slab
+    addBox(1.74, 0.08, 0.78, m.calacatta, 0.06, 0.82, 0.42);
+    addBox(0.08, 0.84, 0.78, m.calacatta, -0.77, 0.42, 0.42);
+    // Brass faucet arch
+    addBox(0.04, 0.24, 0.04, m.brass, 0.28, 0.98, 0.36);
+    addBox(0.14, 0.03, 0.03, m.brass, 0.34, 1.09, 0.36);
+    // Floating linear brass pendant above island
+    const pendant = new THREE.Group();
+    g.add(pendant);
+    addBox(1.22, 0.045, 0.045, m.brass, 0.06, 1.98, 0.42, pendant);
+    addBox(1.16, 0.02, 0.02, m.glowWarm, 0.06, 1.95, 0.42, pendant);
+    const wireGeo = new THREE.CylinderGeometry(0.008, 0.008, 0.55, 8);
+    for (const xOff of [-0.36, 0.48]) {
+      const w = new THREE.Mesh(wireGeo, m.brassMatte);
+      w.position.set(xOff, 2.26, 0.42);
+      pendant.add(w);
+    }
+
+    update = (t) => {
+      pendant.position.y = Math.sin(t * 1.2) * 0.015;
+    };
+  } else if (id === "wardrobes") {
+    // Open-bay illuminated walk-in walnut dressing pavilion + glass-top center island
+    addBox(2.2, 2.15, 0.56, m.walnutDark, 0, 1.08, -0.46);
+    // 4 vertical dividers
+    for (const xOff of [-1.05, -0.35, 0.35, 1.05]) {
+      addBox(0.07, 2.08, 0.58, m.teak, xOff, 1.08, -0.44);
+    }
+    // Vertical warm LED light rails inside bays
+    for (const xOff of [-0.99, -0.29, 0.41]) {
+      addBox(0.02, 1.96, 0.025, m.glowWarm, xOff, 1.08, -0.22);
+    }
+    // Shelves + LED strips
+    for (const yOff of [0.58, 1.66, 2.12]) {
+      addBox(2.14, 0.055, 0.56, m.teak, 0, yOff, -0.44);
+    }
+    // Brushed brass hanging rods in left & right bays
+    const rodGeo = new THREE.CylinderGeometry(0.018, 0.018, 0.64, 12);
+    rodGeo.rotateZ(Math.PI / 2);
+    for (const xOff of [-0.7, 0.7]) {
+      const rod = new THREE.Mesh(rodGeo, m.brass);
+      rod.position.set(xOff, 1.5, -0.44);
+      g.add(rod);
+    }
+    // Sculptural folded architectural linen blocks in center bay
+    for (const yOff of [0.76, 1.02, 1.28, 1.52]) {
+      addBox(0.46, 0.035, 0.48, m.teak, 0, yOff, -0.44);
+      addBox(0.32, 0.1, 0.28, yOff > 1.2 ? m.plaster : m.oak, 0, yOff + 0.07, -0.44);
+    }
+    // Bronze-tinted fluted glass sliding shutter over right bay
+    const shutter = addBox(0.66, 2.0, 0.035, m.glassBronze, 0.7, 1.08, -0.14);
+    addBox(0.025, 2.02, 0.05, m.brass, 0.38, 1.08, -0.14);
+
+    // Foreground walnut accessory center island with glass top
+    addBox(1.18, 0.56, 0.58, m.teak, -0.05, 0.32, 0.48);
+    addBox(1.1, 0.06, 0.5, m.bronzeDark, -0.05, 0.03, 0.48);
+    addBox(1.2, 0.04, 0.6, m.calacatta, -0.05, 0.61, 0.48);
+    addBox(0.34, 0.022, 0.03, m.brass, -0.05, 0.42, 0.78);
+    addBox(0.34, 0.022, 0.03, m.brass, -0.05, 0.22, 0.78);
+
+    update = (t) => {
+      shutter.position.x = 0.7 - (Math.sin(t * 0.7) * 0.5 + 0.5) * 0.36;
+    };
+  } else if (id === "flooring") {
+    // 3D EXPLODED 3-PLY ENGINEERED WOODEN FLOORING PLANK (from PDF p.24!)
+    const stack = new THREE.Group();
+    stack.position.y = 1.05;
+    stack.rotation.y = 0.48;
+    stack.rotation.x = 0.14;
+    g.add(stack);
+
+    // Bottom transverse backing ply
+    const bottomPly = new THREE.Group();
+    addBox(2.25, 0.12, 0.96, m.teak, 0, 0, 0, bottomPly);
+    stack.add(bottomPly);
+
+    // Middle cross-laid pine/poplar stability core slats + click-lock tongue edge
+    const midCore = new THREE.Group();
+    for (let i = -5; i <= 5; i++) {
+      addBox(0.17, 0.22, 0.96, i % 2 === 0 ? m.pine : m.oak, i * 0.2, 0, 0, midCore);
+    }
+    // Click-lock brass-highlighted profile tongue
+    addBox(2.25, 0.06, 0.1, m.brass, 0, -0.02, 0.52, midCore);
+    stack.add(midCore);
+
+    // Top real European White Oak wear veneer plank (lacquered)
+    const topPly = new THREE.Group();
+    addBox(2.25, 0.11, 0.96, m.oak, 0, 0, 0, topPly);
+    addBox(2.26, 0.018, 0.97, m.brass, 0, 0.06, 0, topPly); // Micro-bevel gleam
+    stack.add(topPly);
+
+    // Floating hairline vertical brass guide pins
+    const pinGeo = new THREE.CylinderGeometry(0.01, 0.01, 1.45, 8);
+    for (const [px, pz] of [[-1.02, -0.4], [1.02, -0.4], [-1.02, 0.4], [1.02, 0.4]]) {
+      const pin = new THREE.Mesh(pinGeo, m.brassMatte);
+      pin.position.set(px, 0.05, pz);
+      stack.add(pin);
+    }
+
+    update = (t) => {
+      const spread = 0.42 + (Math.sin(t * 1.15) * 0.5 + 0.5) * 0.22;
+      bottomPly.position.y = -spread;
+      midCore.position.y = 0;
+      topPly.position.y = spread;
+      stack.position.y = 1.12 + Math.sin(t * 0.9) * 0.04;
+    };
+  } else if (id === "signage") {
+    // Architectural backlit wayfinding monolith totem on smoked walnut + stone plinth
+    addBox(1.55, 0.16, 1.05, m.calacatta, 0, 0.08, 0);
+    addBox(1.12, 0.22, 0.68, m.walnutDark, 0, 0.27, 0);
+    // Main bronze monolith chassis
+    addBox(0.84, 2.08, 0.26, m.bronzeDark, -0.04, 1.42, 0);
+    // Offset carved walnut vertical wing
+    addBox(0.28, 2.18, 0.34, m.fluted, 0.44, 1.47, -0.02);
+    // Warm halo-lit recessed LED vertical channel between stone & walnut wing
+    const halo = addBox(0.04, 2.04, 0.28, m.glowWarm, 0.32, 1.44, 0);
+    // Illuminated ivory directory face inset
+    addBox(0.64, 1.76, 0.03, m.plaster, -0.05, 1.42, 0.13);
+    // Crisp architectural directional brass bars on the face
+    for (let i = 0; i < 6; i++) {
+      const y = 2.02 - i * 0.24;
+      const w = i % 2 === 0 ? 0.44 : 0.34;
+      addBox(w, 0.038, 0.02, i === 0 ? m.brass : m.walnutDark, -0.05 - (0.44 - w) / 2, y, 0.155);
+      addBox(0.05, 0.05, 0.022, m.brass, 0.2, y, 0.155);
+    }
+    // Companion floating low garden landmark monolith
+    addBox(0.88, 0.36, 0.22, m.nero, -0.62, 0.34, 0.44);
+    addBox(0.68, 0.06, 0.04, m.glowWarm, -0.62, 0.38, 0.56);
+
+    update = (t) => {
+      const mat = halo.material as THREE.MeshStandardMaterial;
+      mat.emissiveIntensity = 1.35 + Math.sin(t * 2.0) * 0.28;
+    };
+  } else if (id === "hardware-lighting") {
+    // Cascading custom brass-and-crystal chandelier above a machined solid-brass lever plinth
+    // Top ceiling canopy disc
+    const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.72, 0.08, 36), m.walnutDark);
+    canopy.position.set(0, 2.38, 0);
+    g.add(canopy);
+    const canopyRim = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.022, 12, 48), m.brass);
+    canopyRim.rotation.x = Math.PI / 2;
+    canopyRim.position.set(0, 2.34, 0);
+    g.add(canopyRim);
+
+    const chandelier = new THREE.Group();
+    chandelier.position.y = 2.32;
+    g.add(chandelier);
+
+    const tiers = [
+      { r: 0.56, count: 16, len: 0.52, drop: 0.38 },
+      { r: 0.38, count: 12, len: 0.62, drop: 0.68 },
+      { r: 0.2, count: 8, len: 0.58, drop: 0.96 },
+    ];
+    for (const tier of tiers) {
+      for (let i = 0; i < tier.count; i++) {
+        const a = (i / tier.count) * Math.PI * 2;
+        const x = Math.cos(a) * tier.r;
+        const z = Math.sin(a) * tier.r;
+        const rod = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.022, 0.018, tier.len, 10),
+          i % 3 === 0 ? m.glowWarm : m.crystal
+        );
+        rod.position.set(x, -tier.drop, z);
+        chandelier.add(rod);
+
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.07, 10), m.brass);
+        cap.position.set(x, -tier.drop + tier.len / 2, z);
+        chandelier.add(cap);
+      }
+    }
+
+    // Lower solid-walnut & brass architectural lever display block
+    addBox(1.18, 0.42, 0.62, m.walnutDark, 0, 0.21, 0);
+    addBox(1.22, 0.03, 0.66, m.brass, 0, 0.43, 0);
+    // Machined rosette + sculptural lever
+    const rosette = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.06, 28), m.brass);
+    rosette.rotation.x = Math.PI / 2;
+    rosette.position.set(-0.22, 0.22, 0.33);
+    g.add(rosette);
+    addBox(0.58, 0.065, 0.065, m.brass, 0.04, 0.22, 0.42);
+    addBox(0.07, 0.065, 0.12, m.brass, -0.22, 0.22, 0.38);
+
+    update = (t) => {
+      chandelier.rotation.y = t * 0.22;
+      chandelier.position.y = 2.32 + Math.sin(t * 1.1) * 0.025;
+    };
+  } else {
+    // Facades, Outdoor Teak Deck & Stepped PU Cornice Pavilion
+    // Teak outdoor terrace deck with brass edge trim
+    addBox(2.2, 0.14, 1.55, m.teak, 0, 0.07, 0.08);
+    addBox(2.24, 0.025, 1.59, m.brass, 0, 0.15, 0.08);
+    // Deep architectural smoked-bronze tower core + glowing recessed floor plates
+    addBox(1.42, 2.02, 1.0, m.bronzeDark, 0, 1.16, -0.06);
+    for (let fl = 0; fl < 5; fl++) {
+      const fy = 0.42 + fl * 0.36;
+      addBox(1.46, 0.11, 1.04, m.glowWarm, 0, fy, -0.06);
+      addBox(1.48, 0.04, 1.06, m.bronzeDark, 0, fy + 0.1, -0.06);
+    }
+    // Parametric twisted terracotta & limestone FRP vertical facade fins (front + sides)
+    const finCount = 11;
+    const fins: THREE.Mesh[] = [];
+    for (let i = 0; i < finCount; i++) {
+      const t = i / (finCount - 1) - 0.5;
+      const fin = addBox(
+        0.085,
+        2.12,
+        0.28,
+        i % 3 === 0 ? m.plaster : m.terracotta,
+        t * 1.48,
+        1.21,
+        0.52
+      );
+      fin.rotation.y = t * 0.72;
+      fins.push(fin);
+    }
+    for (let i = 0; i < 6; i++) {
+      const t = i / 5 - 0.5;
+      addBox(0.24, 2.12, 0.08, i % 2 === 0 ? m.terracotta : m.plaster, 0.78, 1.21, -0.06 + t * 0.92);
+      addBox(0.24, 2.12, 0.08, i % 2 === 0 ? m.terracotta : m.plaster, -0.78, 1.21, -0.06 + t * 0.92);
+    }
+    // Classical stepped PU cornice crown moulding
+    addBox(1.84, 0.08, 1.38, m.plaster, 0, 2.29, -0.02);
+    addBox(2.0, 0.09, 1.54, m.plaster, 0, 2.38, -0.02);
+    addBox(2.08, 0.04, 1.62, m.brass, 0, 2.44, -0.02);
+
+    update = (t) => {
+      fins.forEach((fin, idx) => {
+        const norm = idx / (finCount - 1) - 0.5;
+        fin.rotation.y = norm * 0.72 + Math.sin(t * 1.1 + idx * 0.35) * 0.12;
+      });
+    };
+  }
+
+  return { group: g, update };
+}
+
+export function MaterialTurntable3D({
+  activeId,
+  activeIndex,
+  caption,
+  detail,
+}: MaterialTurntable3DProps) {
+  const mountRef = useRef<HTMLDivElement>(null);
+  const activeIdRef = useRef<DivisionId>(activeId);
+  const [webglFailed, setWebglFailed] = useState(false);
+
+  // Swap hook kept inside ref so React updates never rebuild the WebGLRenderer
+  const swapRef = useRef<((id: DivisionId) => void) | null>(null);
+
+  useEffect(() => {
+    activeIdRef.current = activeId;
+    swapRef.current?.(activeId);
+  }, [activeId]);
+
+  useEffect(() => {
+    const container = mountRef.current;
+    if (!container) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      setWebglFailed(true);
+      return;
+    }
+
+    const initW = Math.max(240, container.clientWidth || 360);
+    const initH = Math.max(300, container.clientHeight || 400);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(initW, initH, false);
+    renderer.domElement.style.position = "absolute";
+    renderer.domElement.style.inset = "0";
+    renderer.domElement.style.width = "100%";
+    renderer.domElement.style.height = "100%";
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.innerHTML = "";
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+
+    // Offline studio environment reflections for brushed brass & marble
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTex;
+    scene.environmentIntensity = 0.65;
+
+    const camera = new THREE.PerspectiveCamera(
+      initW < 420 ? 41 : 34,
+      initW / initH,
+      0.1,
+      40
+    );
+    camera.position.set(0, 2.95, 7.25);
+    camera.lookAt(0, 0.98, 0);
+
+    // Warm architectural gallery lighting
+    const hemi = new THREE.HemisphereLight(0xffe7c2, 0x261409, 0.75);
+    scene.add(hemi);
+
+    const key = new THREE.DirectionalLight(0xfff0d4, 2.2);
+    key.position.set(4.5, 7.2, 5.2);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.near = 1;
+    key.shadow.camera.far = 20;
+    const d = 3.2;
+    key.shadow.camera.left = -d;
+    key.shadow.camera.right = d;
+    key.shadow.camera.top = d;
+    key.shadow.camera.bottom = -d;
+    key.shadow.bias = -0.0006;
+    scene.add(key);
+
+    const rim = new THREE.DirectionalLight(0xd4a14b, 1.1);
+    rim.position.set(-5.0, 3.6, -4.2);
+    scene.add(rim);
+
+    // Load local WebP PBR textures
+    const loader = new THREE.TextureLoader();
+    const loadTex = (url: string, isColor = true, repeat = 1) => {
+      const tex = loader.load(url);
+      if (isColor) tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(repeat, repeat);
+      tex.anisotropy = 4;
+      return tex;
+    };
+
+    const bump = loadTex("/textures/wood-bump.webp", false, 1.5);
+    const walnutTex = loadTex("/textures/walnut-dark.webp", true, 1.2);
+    const teakTex = loadTex("/textures/teak-veneer.webp", true, 1.2);
+    const oakTex = loadTex("/textures/honey-oak.webp", true, 1.2);
+    const flutedTex = loadTex("/textures/fluted-walnut.webp", true, 1.4);
+    const calTex = loadTex("/textures/marble-calacatta.webp", true, 1);
+    const neroTex = loadTex("/textures/marble-nero.webp", true, 1);
+    const rossoTex = loadTex("/textures/marble-rosso.webp", true, 1);
+    const dialTex = makeDialTexture();
+
+    const bank: MaterialBank = {
+      walnut: new THREE.MeshStandardMaterial({ map: walnutTex, bumpMap: bump, bumpScale: 0.025, roughness: 0.56, metalness: 0.04 }),
+      walnutDark: new THREE.MeshStandardMaterial({ map: walnutTex, color: 0x8f6b52, bumpMap: bump, bumpScale: 0.022, roughness: 0.52, metalness: 0.06 }),
+      teak: new THREE.MeshStandardMaterial({ map: teakTex, bumpMap: bump, bumpScale: 0.02, roughness: 0.48, metalness: 0.05 }),
+      oak: new THREE.MeshStandardMaterial({ map: oakTex, bumpMap: bump, bumpScale: 0.018, roughness: 0.46, metalness: 0.04 }),
+      fluted: new THREE.MeshStandardMaterial({ map: flutedTex, bumpMap: flutedTex, bumpScale: 0.045, roughness: 0.52, metalness: 0.06 }),
+      brass: new THREE.MeshStandardMaterial({ color: 0xdcb05c, roughness: 0.24, metalness: 0.92 }),
+      brassMatte: new THREE.MeshStandardMaterial({ color: 0xa67d38, roughness: 0.42, metalness: 0.85 }),
+      bronzeDark: new THREE.MeshStandardMaterial({ color: 0x261a12, roughness: 0.38, metalness: 0.72 }),
+      calacatta: new THREE.MeshPhysicalMaterial({ map: calTex, roughness: 0.16, metalness: 0.02, clearcoat: 0.75, clearcoatRoughness: 0.14 }),
+      nero: new THREE.MeshPhysicalMaterial({ map: neroTex, roughness: 0.14, metalness: 0.04, clearcoat: 0.85, clearcoatRoughness: 0.1 }),
+      rosso: new THREE.MeshPhysicalMaterial({ map: rossoTex, roughness: 0.18, metalness: 0.02, clearcoat: 0.7, clearcoatRoughness: 0.16 }),
+      terracotta: new THREE.MeshStandardMaterial({ color: 0xb15b38, bumpMap: bump, bumpScale: 0.012, roughness: 0.74, metalness: 0.02 }),
+      glowWarm: new THREE.MeshStandardMaterial({ color: 0xfff0c8, emissive: 0xffb85c, emissiveIntensity: 1.45, roughness: 0.3 }),
+      crystal: new THREE.MeshPhysicalMaterial({ color: 0xfff6e5, roughness: 0.08, metalness: 0.1, transmission: 0.45, transparent: true, opacity: 0.9 }),
+      glassBronze: new THREE.MeshPhysicalMaterial({ color: 0x3b2a1c, roughness: 0.12, metalness: 0.2, transparent: true, opacity: 0.62 }),
+      pine: new THREE.MeshStandardMaterial({ color: 0xd8b482, bumpMap: bump, bumpScale: 0.015, roughness: 0.64 }),
+      plaster: new THREE.MeshStandardMaterial({ color: 0xf1e5cf, roughness: 0.68, metalness: 0.02 }),
+    };
+
+    // Turntable master rig
+    const turntable = new THREE.Group();
+    scene.add(turntable);
+
+    // Calibrated solid-walnut & engraved brass circular plinth
+    const plinthBody = new THREE.Mesh(new THREE.CylinderGeometry(2.05, 2.22, 0.26, 64), bank.walnutDark);
+    plinthBody.position.y = -0.14;
+    plinthBody.receiveShadow = true;
+    turntable.add(plinthBody);
+
+    const plinthTop = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.98, 1.98, 0.03, 64),
+      new THREE.MeshStandardMaterial({ map: dialTex, roughness: 0.42, metalness: 0.35 })
+    );
+    plinthTop.position.y = -0.005;
+    plinthTop.receiveShadow = true;
+    turntable.add(plinthTop);
+
+    const outerBrassRing = new THREE.Mesh(new THREE.TorusGeometry(2.02, 0.032, 14, 72), bank.brass);
+    outerBrassRing.rotation.x = Math.PI / 2;
+    outerBrassRing.position.y = 0.005;
+    turntable.add(outerBrassRing);
+
+    const lowerBrassRing = new THREE.Mesh(new THREE.TorusGeometry(2.21, 0.024, 12, 72), bank.brassMatte);
+    lowerBrassRing.rotation.x = Math.PI / 2;
+    lowerBrassRing.position.y = -0.26;
+    turntable.add(lowerBrassRing);
+
+    // Subtle floating golden sawdust motes
+    const moteCount = 46;
+    const motePos = new Float32Array(moteCount * 3);
+    for (let i = 0; i < moteCount; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = 0.9 + Math.random() * 1.9;
+      motePos[i * 3] = Math.cos(a) * r;
+      motePos[i * 3 + 1] = 0.2 + Math.random() * 2.8;
+      motePos[i * 3 + 2] = Math.sin(a) * r;
+    }
+    const moteGeo = new THREE.BufferGeometry();
+    moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
+    const moteMat = new THREE.PointsMaterial({
+      color: 0xf4cf84,
+      size: 0.035,
+      transparent: true,
+      opacity: 0.48,
+      depthWrite: false,
+    });
+    const motes = new THREE.Points(moteGeo, moteMat);
+    scene.add(motes);
+
+    // Sculpture container
+    const holder = new THREE.Group();
+    turntable.add(holder);
+
+    const cache = new Map<DivisionId, { group: THREE.Group; update: (t: number) => void }>();
+    let currentUpdate = (_t: number) => {};
+    let currentGroup: THREE.Group | null = null;
+    let enterProgress = 1;
+
+    // Hero 3/4 yaw angle per division so every swap presents the front architecture
+    const HERO_YAW: Record<DivisionId, number> = {
+      marble: -0.32,
+      doors: -0.18,
+      kitchens: -0.36,
+      wardrobes: -0.22,
+      flooring: -0.42,
+      signage: -0.34,
+      "hardware-lighting": -0.2,
+      "facades-outdoors": -0.38,
+    };
+
+    // Rotation state with smooth drag inertia + gentle front-facing sway when idle
+    let isDragging = false;
+    let userDragged = false;
+    let lastX = 0;
+    let lastY = 0;
+    let baseYaw = HERO_YAW[activeIdRef.current];
+    let targetRotY = baseYaw;
+    let currentRotY = baseYaw;
+    let targetTiltX = 0.04;
+    let currentTiltX = 0.04;
+    let swayPhase = 0;
+
+    const mountSculpture = (id: DivisionId) => {
+      if (currentGroup) holder.remove(currentGroup);
+      let entry = cache.get(id);
+      if (!entry) {
+        entry = buildSculpture(id, bank);
+        cache.set(id, entry);
+      }
+      currentGroup = entry.group;
+      currentUpdate = entry.update;
+      holder.add(currentGroup);
+      enterProgress = 0;
+      userDragged = false;
+      swayPhase = 0;
+      baseYaw = HERO_YAW[id];
+      // Start slightly offset so swapping performs a crisp, refined presentation turn to front 3/4
+      currentRotY = baseYaw - 0.55;
+      targetRotY = baseYaw;
+      targetTiltX = 0.04;
+    };
+
+    swapRef.current = mountSculpture;
+    mountSculpture(activeIdRef.current);
+
+    // Pointer drag controls
+    const dom = renderer.domElement;
+    dom.style.cursor = "grab";
+    dom.style.touchAction = "pan-y";
+
+    const onDown = (e: PointerEvent) => {
+      isDragging = true;
+      userDragged = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      dom.style.cursor = "grabbing";
+      dom.setPointerCapture(e.pointerId);
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      targetRotY += dx * 0.011;
+      targetTiltX = Math.max(-0.22, Math.min(0.28, targetTiltX + dy * 0.0045));
+    };
+    const onUp = () => {
+      isDragging = false;
+      dom.style.cursor = "grab";
+    };
+
+    dom.addEventListener("pointerdown", onDown);
+    dom.addEventListener("pointermove", onMove);
+    dom.addEventListener("pointerup", onUp);
+    dom.addEventListener("pointercancel", onUp);
+
+    // ResizeObserver (decoupled from canvas inline sizing so mobile shrinks cleanly)
+    const ro = new ResizeObserver((entries) => {
+      const { width, height } = entries[0].contentRect;
+      if (width < 10 || height < 10) return;
+      camera.fov = width < 420 ? 41 : 34;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height, false);
+    });
+    ro.observe(container);
+
+    // Pause GPU loop when offscreen
+    let inView = true;
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(container);
+
+    let raf = 0;
+    const clock = new THREE.Clock();
+
+    const animate = () => {
+      raf = requestAnimationFrame(animate);
+      if (!inView) return;
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      if (!isDragging && !prefersReduced) {
+        if (userDragged) {
+          targetRotY += dt * 0.14;
+        } else {
+          swayPhase += dt * 0.42;
+          targetRotY = baseYaw + Math.sin(swayPhase) * 0.36;
+        }
+      }
+
+      currentRotY += (targetRotY - currentRotY) * Math.min(1, dt * 6.5);
+      currentTiltX += (targetTiltX - currentTiltX) * Math.min(1, dt * 6.5);
+      turntable.rotation.y = currentRotY;
+      turntable.rotation.x = currentTiltX;
+
+      if (enterProgress < 1 && currentGroup) {
+        enterProgress = Math.min(1, enterProgress + dt * 3.2);
+        const eased = 1 - Math.pow(1 - enterProgress, 3);
+        const s = 0.88 + 0.12 * eased;
+        currentGroup.scale.setScalar(s);
+        currentGroup.position.y = (1 - eased) * 0.18;
+      }
+
+      if (!prefersReduced) {
+        currentUpdate(t);
+        motes.rotation.y = t * 0.04;
+      }
+
+      renderer.render(scene, camera);
+    };
+    animate();
+
+    return () => {
+      cancelAnimationFrame(raf);
+      swapRef.current = null;
+      ro.disconnect();
+      io.disconnect();
+      dom.removeEventListener("pointerdown", onDown);
+      dom.removeEventListener("pointermove", onMove);
+      dom.removeEventListener("pointerup", onUp);
+      dom.removeEventListener("pointercancel", onUp);
+      envTex.dispose();
+      pmrem.dispose();
+      [bump, walnutTex, teakTex, oakTex, flutedTex, calTex, neroTex, rossoTex, dialTex].forEach((tx) => tx.dispose());
+      Object.values(bank).forEach((mat) => mat.dispose());
+      moteGeo.dispose();
+      moteMat.dispose();
+      renderer.dispose();
+    };
+  }, []);
+
+  return (
+    <div className="surface-walnut wood-panel-extruded brass-corner-pins relative flex h-[470px] w-full min-w-0 flex-col overflow-hidden rounded-3xl sm:h-[540px] lg:h-[620px]">
+      {/* Warm radial spotlight glow behind 3D sculpture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 42%, rgba(212,161,75,0.22) 0%, rgba(95,61,36,0.14) 36%, rgba(12,7,3,0.72) 78%)",
+        }}
+      />
+
+      {/* Top carved calibration bar */}
+      <div className="relative z-20 flex shrink-0 flex-wrap items-center justify-between gap-2 px-5 pt-5 text-xs text-[#dfd0b8] sm:px-6">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#d4a14b]/35 bg-[#160d07]/90 px-3.5 py-1.5 font-medium tracking-wide text-[#e8be72]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#e8be72]" />
+          Division {activeIndex} of 08
+        </span>
+        <span className="rounded-full border border-[#d4a14b]/25 bg-[#160d07]/85 px-3 py-1.5 text-[11px] tracking-wide text-[#b9a486]">
+          Drag to rotate
+        </span>
+      </div>
+
+      {/* Subtle architectural watermark numeral */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-6 top-16 select-none font-display text-[7rem] font-light leading-none text-[#d4a14b]/[0.07] sm:text-[10rem]"
+      >
+        {activeIndex}
+      </div>
+
+      {/* WebGL Canvas mount (position-absolute child avoids grid min-width expansion on mobile) */}
+      <div ref={mountRef} className="relative z-10 min-h-0 w-full min-w-0 flex-1 overflow-hidden" aria-label={`Interactive 3D architectural model: ${caption}`}>
+        {webglFailed && (
+          <div className="flex h-full items-center justify-center p-8 text-center text-sm text-[#dfd0b8]">
+            Interactive 3D preview requires WebGL. Explore the architectural specifications and gallery beside this panel.
+          </div>
+        )}
+      </div>
+
+      {/* Bottom brass-inlaid caption strip (solid backing prevents Chromium sticky+WebGL blur flash) */}
+      <div className="relative z-20 shrink-0 border-t border-[#d4a14b]/25 bg-[#140b06] px-5 py-4 sm:px-6">
+        <p className="font-display text-xl font-semibold text-[#f4e6ce]">{caption}</p>
+        <p className="mt-0.5 text-xs leading-relaxed text-[#b9a486]">{detail}</p>
+      </div>
+    </div>
+  );
+}
