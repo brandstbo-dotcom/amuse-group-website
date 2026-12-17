@@ -16,6 +16,7 @@ export function HeroSection() {
     const v = bgVideoRef.current;
     if (!v) return;
     v.muted = !v.muted;
+    v.volume = 1;
     setMuted(v.muted);
     if (v.paused) {
       v.play().catch(() => {});
@@ -61,8 +62,12 @@ export function HeroSection() {
     const mv = modalVideoRef.current;
     if (mv) {
       mv.currentTime = 0;
+      mv.volume = 1;
       mv.muted = false;
-      mv.play().catch(() => {});
+      mv.play().catch(() => {
+        mv.muted = true;
+        mv.play().catch(() => {});
+      });
     }
     return () => window.removeEventListener("keydown", onKey);
   }, [cinemaOpen]);
@@ -80,7 +85,7 @@ export function HeroSection() {
             <video
               ref={bgVideoRef}
               className="absolute inset-0 h-full w-full object-cover object-center"
-              src="/video/amuse-intro.mp4"
+              src="/video/amuse-intro.mp4?v=2"
               poster="/images/hero-poster.webp"
               autoPlay
               loop
@@ -91,7 +96,7 @@ export function HeroSection() {
             >
               <track
                 kind="captions"
-                src="/video/amuse-intro.vtt"
+                src="/video/amuse-intro.vtt?v=2"
                 srcLang="en"
                 label="English captions"
               />
@@ -161,7 +166,7 @@ export function HeroSection() {
                     className="wood-btn-primary rounded-xl px-6 py-3.5 text-sm sm:text-base"
                   >
                     <Play size={17} fill="currentColor" aria-hidden="true" />
-                    <span>Watch brand film</span>
+                    <span>Watch brand film with voiceover</span>
                   </button>
                   <a
                     href="#collections"
@@ -251,14 +256,15 @@ export function HeroSection() {
               <video
                 ref={modalVideoRef}
                 className="h-full w-full object-contain"
-                src="/video/amuse-intro.mp4"
+                src="/video/amuse-intro.mp4?v=2"
                 poster="/images/hero-poster.webp"
+                autoPlay
                 controls
                 playsInline
               >
                 <track
                   kind="captions"
-                  src="/video/amuse-intro.vtt"
+                  src="/video/amuse-intro.vtt?v=2"
                   srcLang="en"
                   label="English"
                   default

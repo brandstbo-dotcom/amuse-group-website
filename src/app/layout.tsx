@@ -176,7 +176,7 @@ function StructuredData() {
         thumbnailUrl: `${SITE_INFO.url}/images/hero-poster.webp`,
         contentUrl: `${SITE_INFO.url}/video/amuse-intro.mp4`,
         uploadDate: "2026-12-17T00:00:00+05:30",
-        duration: "PT45S",
+        duration: "PT52S",
         inLanguage: "en-IN",
       },
       {

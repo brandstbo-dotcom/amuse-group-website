@@ -1,11 +1,11 @@
 {
-  "id": "A31BB54E-6210-4301-A9D2-56FE6E2036DD",
+  "id": "93EE7927-66C0-493D-BB85-25AF7387137D",
   "version": 360000,
   "new_version": "151.0.0",
   "name": "Amuse_Group_Intro_Reel",
-  "duration": 47250000,
-  "create_time": 1797523576419283,
-  "update_time": 1797523576419283,
+  "duration": 53333334,
+  "create_time": 1797527389867329,
+  "update_time": 1797527389867329,
   "fps": 30.0,
   "is_drop_frame_timecode": false,
   "color_space": 0,
@@ -48,7 +48,7 @@
   },
   "tracks": [
     {
-      "id": "99803172-66FE-4B9C-9B27-B8A31BD26EC2",
+      "id": "1A790D84-EC0F-4C0D-8639-DF877E943D34",
       "type": "video",
       "flag": 0,
       "attribute": 0,
@@ -56,14 +56,14 @@
       "is_default_name": true,
       "segments": [
         {
-          "id": "A7A71BB7-3D5D-4598-8D4D-67846F271371",
+          "id": "9620E39C-E850-4E10-8D71-2129FED2A3EC",
           "source_timerange": {
             "start": 0,
-            "duration": 7875000
+            "duration": 8000000
           },
           "target_timerange": {
             "start": 0,
-            "duration": 7875000
+            "duration": 8888889
           },
           "render_timerange": {
             "start": 0,
@@ -71,7 +71,7 @@
           },
           "desc": "",
           "state": 0,
-          "speed": 1.0,
+          "speed": 0.9,
           "is_loop": false,
           "is_tone_modify": false,
           "reverse": false,
@@ -99,15 +99,15 @@
             "on": true,
             "value": 1.0
           },
-          "material_id": "52F9AC77-7900-413F-9307-A43273B7A9D3",
+          "material_id": "DCF4BD14-B73C-4D52-BD22-FD83AE418C0E",
           "extra_material_refs": [
-            "A4A6CAC5-4031-4AA9-88C5-461C090BD544",
-            "A6A1AB12-4370-41DC-95FF-E7FE00123D7C",
-            "77DFEA5F-E05A-452F-973A-271C3495E809",
-            "E6FA348D-7324-411B-8916-AE8CF4A7D9D7",
-            "1D3AC086-EACC-432A-A308-EACAC834490B",
-            "83A20EA5-193F-4FAF-B427-B774ABEC6AAA",
-            "D1754885-C250-44EE-98AA-7CAE33477D77"
+            "3AA8BB86-A092-4167-BDA8-592E12435C24",
+            "02D015BC-AB0F-414B-891F-B8C78C5A20EC",
+            "86AEA133-996F-4656-97C3-E3A741D2714A",
+            "15EC4ACB-3FB1-4C19-AD3D-426704747C76",
+            "E4EB243C-9879-4AB7-B977-BF1CE3245905",
+            "2285F564-765C-46E7-BC39-FB790E1426C9",
+            "2F271D61-CF70-4EE6-BFA9-419445DCCE4A"
           ],
           "render_index": 0,
           "keyframe_refs": [],
@@ -150,14 +150,14 @@
           "source": "segmentsourcenormal"
         },
         {
-          "id": "92F3F135-718D-4A22-ABAE-17C8CAFB5756",
+          "id": "D0C1748A-F02E-4D4B-AAE7-43071D84F721",
           "source_timerange": {
             "start": 0,
-            "duration": 7875000
+            "duration": 8000000
           },
           "target_timerange": {
-            "start": 7875000,
-            "duration": 7875000
+            "start": 8888889,
+            "duration": 8888889
           },
           "render_timerange": {
             "start": 0,
@@ -165,7 +165,7 @@
           },
           "desc": "",
           "state": 0,
-          "speed": 1.0,
+          "speed": 0.9,
           "is_loop": false,
           "is_tone_modify": false,
           "reverse": false,
@@ -193,15 +193,15 @@
             "on": true,
             "value": 1.0
           },
-          "material_id": "AC048E73-3206-437E-801B-B9A858689E12",
+          "material_id": "5F64B385-B0E6-4C40-8550-E7807A002BD2",
           "extra_material_refs": [
-            "47751CCE-2622-4324-B9F5-F3FA2029F5D8",
-            "7D7106B0-1FB4-4A93-8586-D83491DBDEBB",
-            "03290B54-565F-4634-B74E-66D1D5FAAA91",
-            "11E4E689-B0F5-43E5-883D-14412FD100AA",
-            "FAE00DE8-8FAF-49DA-BB9D-B2EC7CC219F2",
-            "81857B6A-29E2-4740-9AA6-7833F3F835EE",
-            "4FF4485A-4985-4231-BFF8-0FE8B49810F4"
+            "B26EF646-23AA-4882-8BEE-2CE2A77072EE",
+            "67BAF45C-8B1F-4B1B-AA12-3CC0EA1B96C8",
+            "9287343F-72BA-48E9-8F91-367AAB4E40C8",
+            "B93CB5B8-6FB3-493A-B03B-A0399CD78B17",
+            "001A0983-B311-4AB5-A758-8B8F0128379A",
+            "AC1BCBC6-9498-4FFE-BD46-553F07AD7517",
+            "E3FD04F8-E7CF-41E7-AC42-F5227B34BE80"
           ],
           "render_index": 0,
           "keyframe_refs": [],
@@ -244,14 +244,14 @@
           "source": "segmentsourcenormal"
         },
         {
-          "id": "8461E838-2BC0-4B93-A01D-573B4A03CC9B",
+          "id": "3E19CB11-1CBB-49EB-A95A-711A864F2C29",
           "source_timerange": {
             "start": 0,
-            "duration": 7875000
+            "duration": 8000000
           },
           "target_timerange": {
-            "start": 15750000,
-            "duration": 7875000
+            "start": 17777778,
+            "duration": 8888889
           },
           "render_timerange": {
             "start": 0,
@@ -259,7 +259,7 @@
           },
           "desc": "",
           "state": 0,
-          "speed": 1.0,
+          "speed": 0.9,
           "is_loop": false,
           "is_tone_modify": false,
           "reverse": false,
@@ -287,15 +287,15 @@
             "on": true,
             "value": 1.0
           },
-          "material_id": "5D21AE4D-D300-4BA8-85DA-B8A7FB1B986C",
+          "material_id": "BE379361-8472-457A-A922-890EBBAFCF34",
           "extra_material_refs": [
-            "313A848F-FB37-40F0-9B05-BF1E575763EB",
-            "7B7112F4-F3B6-42F8-9036-E4EEDFF993A5",
-            "905882CE-9BD8-4D02-A542-FFB3EB5AC03A",
-            "BD01288F-9E50-4879-8106-CAC82D8A0D0D",
-            "AA6265E7-8AA2-41D8-BF51-0B3883B1A8F2",
-            "261A2339-269A-47C9-BC32-F457F0B15370",
-            "13EF38D3-F9F5-4653-AA83-23561D8065E2"
+            "A8539600-A3C1-4384-B211-525768C0005A",
+            "114FD879-F2DC-4909-8951-22140677082B",
+            "FC1DB4E2-6AB4-43F2-A62F-3B000DFE1A98",
+            "CF4D5D7A-303A-428B-B7CE-5FE49E1D074F",
+            "B83DE39F-81D8-47CD-8C6D-BE521BA8FD1F",
+            "CEB57AD0-898D-4A5B-B6FD-1E735A2FCDBE",
+            "583B0826-D3E3-4FB6-8CC8-5C6783216455"
           ],
           "render_index": 0,
           "keyframe_refs": [],
@@ -338,14 +338,14 @@
           "source": "segmentsourcenormal"
         },
         {
-          "id": "58BED55D-7FD7-428B-B6D6-0F62255F3955",
+          "id": "627782EF-BEA8-4A00-A067-48DB21345F2B",
           "source_timerange": {
             "start": 0,
-            "duration": 7875000
+            "duration": 8000000
           },
           "target_timerange": {
-            "start": 23625000,
-            "duration": 7875000
+            "start": 26666667,
+            "duration": 8888889
           },
           "render_timerange": {
             "start": 0,
@@ -353,7 +353,7 @@
           },
           "desc": "",
           "state": 0,
-          "speed": 1.0,
+          "speed": 0.9,
           "is_loop": false,
           "is_tone_modify": false,
           "reverse": false,
@@ -381,15 +381,15 @@
             "on": true,
             "value": 1.0
           },
-          "material_id": "FDA42F88-E3D6-4447-B000-5C6384A76F59",
+          "material_id": "B31E289C-226D-420B-A2CB-ADAEFE7F6846",
           "extra_material_refs": [
-            "0F2A3B9B-DAB5-4AB2-9431-169B7F0A2A63",
-            "CDB2CF49-80CC-477A-8A79-906431F1B96C",
-            "1C13548A-590D-4E23-92ED-AD412214E394",
-            "884EC804-A91D-4CF8-821D-22EC9C8CC082",
-            "0F384F3C-321A-4C98-80D8-6A1403BFE2EC",
-            "83460184-91AD-4950-BDAA-AF0B3AF37EAE",
-            "C7B10908-123A-4592-963C-FE7EB70A71D6"
+            "0A9C4A27-D3E5-4151-97F7-C190018099B4",
+            "2C6E3FEF-A992-4135-8D9A-4A58A415D806",
+            "492E4D0C-6033-4797-91A2-8D20AAE8D5E3",
+            "B216F48B-E184-45BE-BA89-A30F1119AE7B",
+            "19173872-5410-4B8C-819D-62F95FE7E90F",
+            "DB1FB361-B102-4E0B-A0B7-0E0F5FE062D5",
+            "6745B826-F75B-4334-B468-5BB3395E4590"
           ],
           "render_index": 0,
           "keyframe_refs": [],
@@ -432,14 +432,14 @@
           "source": "segmentsourcenormal"
         },
         {
-          "id": "90B24DE7-1326-44B3-B1A1-E48C8187AE68",
+          "id": "42C2792D-5BA3-43CF-883D-99856EF1E1E2",
           "source_timerange": {
             "start": 0,
-            "duration": 7875000
+            "duration": 8000000
           },
           "target_timerange": {
-            "start": 31500000,
-            "duration": 7875000
+            "start": 35555556,
+            "duration": 8888889
           },
           "render_timerange": {
             "start": 0,
@@ -447,7 +447,7 @@
           },
           "desc": "",
           "state": 0,
-          "speed": 1.0,
+          "speed": 0.9,
           "is_loop": false,
           "is_tone_modify": false,
           "reverse": false,
@@ -475,15 +475,15 @@
             "on": true,
             "value": 1.0
           },
-          "material_id": "833B92B8-6E1D-47A0-A83B-429A8431B7F2",
+          "material_id": "93F90B3C-9018-4948-BBDF-42E255CFFE74",
           "extra_material_refs": [
-            "1131C81D-CC4F-42A3-9CDE-F3EE2BA37CB6",
-            "1D9C821E-2FAE-4C6F-93CB-E6A30010A79E",
-            "E8D8FCC6-75AA-4650-A363-11D2FA9E1B54",
-            "0BA739BF-050F-4894-8143-6108100BC4FE",
-            "F71ADF43-9ABE-47FA-A1FC-BAED83E7E0FA",
-            "6C12DAF7-8C84-41CE-95E1-28466D0BD757",
-            "99C2697B-D8C6-4866-9AF2-93516FDCF8CA"
+            "E528E74C-D399-4CFB-AC5F-B7DEF6BC6EE1",
+            "5BD42103-F2BA-460E-8569-4AD4E43FA2FA",
+            "BA962A55-5689-4BA9-AD21-F728ECCBE821",
+            "34BA61FB-E5E9-459B-89CB-B6810F6C0336",
+            "1D82A3D4-4A0E-4D20-8554-9CD62A5F0771",
+            "14E43A37-F67A-43B7-83DD-2625B3327A75",
+            "8C88584F-14E0-453E-86CD-8AED3A6D93AB"
           ],
           "render_index": 0,
           "keyframe_refs": [],
@@ -526,14 +526,14 @@
           "source": "segmentsourcenormal"
         },
         {
-          "id": "00B19730-7C89-4A7B-BC62-CB3E6DA48F6F",
+          "id": "ED82BC1C-8446-4AE5-B37D-191FB20E4E07",
           "source_timerange": {
             "start": 0,
-            "duration": 7875000
+            "duration": 8000000
           },
           "target_timerange": {
-            "start": 39375000,
-            "duration": 7875000
+            "start": 44444445,
+            "duration": 8888889
           },
           "render_timerange": {
             "start": 0,
@@ -541,7 +541,7 @@
           },
           "desc": "",
           "state": 0,
-          "speed": 1.0,
+          "speed": 0.9,
           "is_loop": false,
           "is_tone_modify": false,
           "reverse": false,
@@ -569,15 +569,15 @@
             "on": true,
             "value": 1.0
           },
-          "material_id": "3842EDA7-AC89-492F-AA0C-D661024EF331",
+          "material_id": "375E4605-93A4-496C-A9A5-310FE5C0F624",
           "extra_material_refs": [
-            "7DEF905E-4612-4A3B-AACA-936CD63DFE6C",
-            "743BEE1C-1241-416A-A1A3-105E2B7334DB",
-            "E1EB9525-DAE6-42B6-9E5B-7251338C67B8",
-            "BE0E97D7-CF6C-44AC-8455-8E89E06E404D",
-            "58EC54FB-6E7C-4F6E-8D66-8AABD26A8159",
-            "DB52F322-9315-4ED0-90B6-067490E4FFA5",
-            "E59F3EE5-FD3D-4D4B-BDE5-CFB1A4813BED"
+            "D16EC7C3-0C04-41BB-A896-67CC90D1481B",
+            "E0B1F850-05CA-4D4C-A537-A6991A0592A8",
+            "614D4784-DF98-455F-AA8A-900F908EB613",
+            "0218CA64-7991-4B0F-AD19-4416C60BCBE2",
+            "FB4C3FC4-1E61-4744-8499-29B7E94A72CB",
+            "626EA471-2F2A-483C-A62A-B20EB8F5E4E1",
+            "BE3F227A-4AF5-48B4-AAAC-CE50AD226A4E"
           ],
           "render_index": 0,
           "keyframe_refs": [],
@@ -622,7 +622,7 @@
       ]
     },
     {
-      "id": "5AE45A50-88D5-4DF5-86DB-3EB77792C2C8",
+      "id": "46B304F6-168F-435D-9056-CB0D9FB96D66",
       "type": "video",
       "flag": 0,
       "attribute": 0,
@@ -630,14 +630,14 @@
       "is_default_name": false,
       "segments": [
         {
-          "id": "F8B51729-F16D-4962-9368-756036BD0AF7",
+          "id": "C355DD33-3413-43E5-B399-3DC4D1BEB683",
           "source_timerange": {
             "start": 0,
-            "duration": 4500000
+            "duration": 6000000
           },
           "target_timerange": {
-            "start": 42750000,
-            "duration": 4500000
+            "start": 47333334,
+            "duration": 6000000
           },
           "render_timerange": {
             "start": 0,
@@ -673,15 +673,15 @@
             "on": true,
             "value": 1.0
           },
-          "material_id": "7CEDBCED-9BAB-41EF-B1E5-1CA10C5A74F9",
+          "material_id": "E740D75F-AE27-41E2-824D-B26FB8BFF74A",
           "extra_material_refs": [
-            "AC58EA0A-3FF0-4431-9BAF-CAB3BA736DF5",
-            "76EADA44-3FE4-4339-958E-6C761CC6B330",
-            "BB635778-2F4F-4AAC-BECB-7E226FF107E8",
-            "B5DB32A6-1765-4F6B-AD65-D66471D20992",
-            "916EA169-1F1B-43BD-A611-DF4A852F94E9",
-            "C7DE3CCA-FC24-4688-A098-9563B9AB9822",
-            "014547FC-BDB2-4F32-B2A2-BED15E6AA519"
+            "9A89314D-3BBB-41F9-975F-CF969BAE533B",
+            "9985F14C-8D8A-47BD-BC1C-D40925CCC109",
+            "08032ED5-63D1-41EA-9952-F1DE19B3C633",
+            "7BB1D0FA-B800-47DC-B2EB-8C09A8D7F327",
+            "3A1897E9-F847-4D9F-9708-E24EE49775F4",
+            "56EFF01D-4D2B-466B-B72B-F6229E39DE91",
+            "10DB17AC-7413-435F-8CAF-4A1CB32A32A7"
           ],
           "render_index": 1,
           "keyframe_refs": [],
@@ -726,7 +726,86 @@
       ]
     },
     {
-      "id": "365402F1-480A-48F2-8E14-4E301C9D6007",
+      "id": "BA617B91-A7FE-4CDE-9715-21816A51EB5A",
+      "type": "audio",
+      "flag": 0,
+      "attribute": 0,
+      "name": "",
+      "is_default_name": true,
+      "segments": [
+        {
+          "id": "8E0C237F-6869-41AA-B984-4CB68A5DF49E",
+          "source_timerange": {
+            "start": 0,
+            "duration": 49619500
+          },
+          "target_timerange": {
+            "start": 400000,
+            "duration": 49619500
+          },
+          "render_timerange": {
+            "start": 0,
+            "duration": 0
+          },
+          "desc": "",
+          "state": 0,
+          "speed": 1.0,
+          "is_loop": false,
+          "is_tone_modify": false,
+          "reverse": false,
+          "intensifies_audio": false,
+          "cartoon": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "clip": null,
+          "uniform_scale": null,
+          "material_id": "A6E2FDB5-3B7A-4A3C-8D78-2E4641A03234",
+          "extra_material_refs": [
+            "C9537B54-BBAC-469A-B489-4CB689859678",
+            "14166081-8501-41F4-B392-696DB9E7EF40",
+            "D5EAFE48-31D1-4286-B4E6-F59CA86B46B5",
+            "E34F7166-B7CD-4F1E-857B-3FA7F5A663BE"
+          ],
+          "render_index": 0,
+          "keyframe_refs": [],
+          "enable_lut": false,
+          "enable_adjust": false,
+          "enable_hsl": false,
+          "visible": true,
+          "group_id": "",
+          "enable_color_curves": true,
+          "enable_hsl_curves": true,
+          "track_render_index": 2,
+          "hdr_settings": null,
+          "enable_color_wheels": true,
+          "track_attribute": 0,
+          "is_placeholder": false,
+          "template_id": "",
+          "enable_smart_color_adjust": false,
+          "template_scene": "default",
+          "common_keyframes": [],
+          "caption_info": null,
+          "responsive_layout": {
+            "enable": false,
+            "target_follow": "",
+            "size_layout": 0,
+            "horizontal_pos_layout": 0,
+            "vertical_pos_layout": 0
+          },
+          "enable_color_match_adjust": false,
+          "enable_color_correct_adjust": false,
+          "enable_adjust_mask": false,
+          "raw_segment_id": "",
+          "lyric_keyframes": null,
+          "enable_video_mask": true,
+          "digital_human_template_group_id": "",
+          "color_correct_alg_result": "",
+          "source": "segmentsourcenormal"
+        }
+      ]
+    },
+    {
+      "id": "132D2788-F49E-4840-99CF-283F6C43C944",
       "type": "audio",
       "flag": 0,
       "attribute": 0,
@@ -734,14 +813,14 @@
       "is_default_name": false,
       "segments": [
         {
-          "id": "C597273A-D592-48E0-B12C-6B02820424D1",
+          "id": "F478CF3E-0848-42B0-858A-164C89BE080E",
           "source_timerange": {
             "start": 0,
-            "duration": 47250000
+            "duration": 52000000
           },
           "target_timerange": {
             "start": 0,
-            "duration": 47250000
+            "duration": 52000000
           },
           "render_timerange": {
             "start": 0,
@@ -759,12 +838,12 @@
           "last_nonzero_volume": 0.28,
           "clip": null,
           "uniform_scale": null,
-          "material_id": "19D77BF7-C8A6-4324-BC5D-FD7E8FF63D4C",
+          "material_id": "0FBC79A3-9E1D-45CC-A76C-8A0F80B70BE8",
           "extra_material_refs": [
-            "1DBE0C75-5200-4ACF-A7A8-EA2468CB4B40",
-            "B4F46E31-323E-4DEE-A8B0-E2886CD1357A",
-            "09EFDF1D-B65D-4917-BC48-D29E78FF5FEC",
-            "3135517B-2B00-4175-B4F1-608471344E38"
+            "81B5A118-BADF-4116-830F-927844D5E486",
+            "1F922F13-5316-457D-9D73-9CF494DD614E",
+            "967927E4-6A54-46D7-A5D1-8735EBCFDC89",
+            "13174FEB-DBA7-4AC7-A9B5-3554C8953C81"
           ],
           "render_index": 0,
           "keyframe_refs": [],
@@ -810,7 +889,7 @@
     "flowers": [],
     "videos": [
       {
-        "id": "52F9AC77-7900-413F-9307-A43273B7A9D3",
+        "id": "DCF4BD14-B73C-4D52-BD22-FD83AE418C0E",
         "type": "video",
         "duration": 8000000,
         "path": "d:/AMUSE GROUP website/video-production/media/clip_01.mp4",
@@ -907,7 +986,7 @@
         "picture_set_category_id": "",
         "picture_set_category_name": "",
         "team_id": "",
-        "local_material_id": "E6CB4281-6674-4D81-B686-3A67851CA51A",
+        "local_material_id": "071B617A-96B8-42E3-B228-B1F4C460536B",
         "origin_material_id": "",
         "request_id": "",
         "has_sound_separated": false,
@@ -935,7 +1014,7 @@
         "corner_pin": null
       },
       {
-        "id": "AC048E73-3206-437E-801B-B9A858689E12",
+        "id": "5F64B385-B0E6-4C40-8550-E7807A002BD2",
         "type": "video",
         "duration": 8000000,
         "path": "d:/AMUSE GROUP website/video-production/media/clip_02.mp4",
@@ -1032,7 +1111,7 @@
         "picture_set_category_id": "",
         "picture_set_category_name": "",
         "team_id": "",
-        "local_material_id": "830FA931-9F38-43E0-B165-AAC69E9DDBAA",
+        "local_material_id": "D77EA826-51BB-4B79-BEBE-F53372B88D73",
         "origin_material_id": "",
         "request_id": "",
         "has_sound_separated": false,
@@ -1060,7 +1139,7 @@
         "corner_pin": null
       },
       {
-        "id": "5D21AE4D-D300-4BA8-85DA-B8A7FB1B986C",
+        "id": "BE379361-8472-457A-A922-890EBBAFCF34",
         "type": "video",
         "duration": 8000000,
         "path": "d:/AMUSE GROUP website/video-production/media/clip_03.mp4",
@@ -1157,7 +1236,7 @@
         "picture_set_category_id": "",
         "picture_set_category_name": "",
         "team_id": "",
-        "local_material_id": "8DF9EE6F-9E24-4980-9DC4-B8604EBCD281",
+        "local_material_id": "B46C6571-5292-4DEA-BD2D-22D8FE88B795",
         "origin_material_id": "",
         "request_id": "",
         "has_sound_separated": false,
@@ -1185,7 +1264,7 @@
         "corner_pin": null
       },
       {
-        "id": "FDA42F88-E3D6-4447-B000-5C6384A76F59",
+        "id": "B31E289C-226D-420B-A2CB-ADAEFE7F6846",
         "type": "video",
         "duration": 8000000,
         "path": "d:/AMUSE GROUP website/video-production/media/clip_04.mp4",
@@ -1282,7 +1361,7 @@
         "picture_set_category_id": "",
         "picture_set_category_name": "",
         "team_id": "",
-        "local_material_id": "722F67C8-8D24-4F45-88BB-C474D907B761",
+        "local_material_id": "F690EB3F-BC4F-4177-9AF5-E0B4777E2451",
         "origin_material_id": "",
         "request_id": "",
         "has_sound_separated": false,
@@ -1310,7 +1389,7 @@
         "corner_pin": null
       },
       {
-        "id": "833B92B8-6E1D-47A0-A83B-429A8431B7F2",
+        "id": "93F90B3C-9018-4948-BBDF-42E255CFFE74",
         "type": "video",
         "duration": 8000000,
         "path": "d:/AMUSE GROUP website/video-production/media/clip_05.mp4",
@@ -1407,7 +1486,7 @@
         "picture_set_category_id": "",
         "picture_set_category_name": "",
         "team_id": "",
-        "local_material_id": "3FCCD8CA-A09D-4780-9F0D-2A77C938C9AB",
+        "local_material_id": "C6E420BB-DB79-4375-9F7D-E39B09430C46",
         "origin_material_id": "",
         "request_id": "",
         "has_sound_separated": false,
@@ -1435,7 +1514,7 @@
         "corner_pin": null
       },
       {
-        "id": "3842EDA7-AC89-492F-AA0C-D661024EF331",
+        "id": "375E4605-93A4-496C-A9A5-310FE5C0F624",
         "type": "video",
         "duration": 8000000,
         "path": "d:/AMUSE GROUP website/video-production/media/clip_06.mp4",
@@ -1532,7 +1611,7 @@
         "picture_set_category_id": "",
         "picture_set_category_name": "",
         "team_id": "",
-        "local_material_id": "BEB41560-6EDF-4938-BF26-3C87D1F31DF3",
+        "local_material_id": "E8A57C48-8959-4997-A617-F800AFB2A14A",
         "origin_material_id": "",
         "request_id": "",
         "has_sound_separated": false,
@@ -1560,7 +1639,7 @@
         "corner_pin": null
       },
       {
-        "id": "7CEDBCED-9BAB-41EF-B1E5-1CA10C5A74F9",
+        "id": "E740D75F-AE27-41E2-824D-B26FB8BFF74A",
         "type": "photo",
         "duration": 10800000000,
         "path": "d:/AMUSE GROUP website/video-production/media/amuse-endcard-overlay.png",
@@ -1657,7 +1736,7 @@
         "picture_set_category_id": "",
         "picture_set_category_name": "",
         "team_id": "",
-        "local_material_id": "ABB965AB-060F-449E-A47F-983DB3874CA0",
+        "local_material_id": "DD72C89D-45EB-4832-8647-E542656AE0DE",
         "origin_material_id": "",
         "request_id": "",
         "has_sound_separated": false,
@@ -1688,7 +1767,71 @@
     "tail_leaders": [],
     "audios": [
       {
-        "id": "19D77BF7-C8A6-4324-BC5D-FD7E8FF63D4C",
+        "id": "A6E2FDB5-3B7A-4A3C-8D78-2E4641A03234",
+        "type": "extract_music",
+        "name": "voiceover-kore.wav",
+        "duration": 49619500,
+        "path": "d:/AMUSE GROUP website/video-production/media/voiceover-kore.wav",
+        "category_name": "",
+        "wave_points": [],
+        "music_id": "",
+        "app_id": 0,
+        "text_id": "",
+        "tone_type": "",
+        "source_platform": 0,
+        "video_id": "",
+        "effect_id": "",
+        "resource_id": "",
+        "third_resource_id": "",
+        "category_id": "",
+        "intensifies_path": "",
+        "formula_id": "",
+        "check_flag": 1,
+        "team_id": "",
+        "local_material_id": "EE51DF75-8AE1-4DD2-B86D-4351A06684D5",
+        "tone_speaker": "",
+        "mock_tone_speaker": "",
+        "tone_effect_id": "",
+        "tone_effect_name": "",
+        "tone_platform": "",
+        "cloned_model_type": "",
+        "tone_category_id": "",
+        "tone_category_name": "",
+        "tone_second_category_id": "",
+        "tone_second_category_name": "",
+        "tone_emotion_name_key": "",
+        "tone_emotion_style": "",
+        "tone_emotion_role": "",
+        "tone_emotion_selection": "",
+        "tone_emotion_scale": 0.0,
+        "moyin_emotion": "",
+        "request_id": "",
+        "query": "",
+        "search_id": "",
+        "sound_separate_type": "",
+        "is_text_edit_overdub": false,
+        "is_ugc": false,
+        "is_ai_clone_tone": false,
+        "is_ai_clone_tone_post": false,
+        "source_from": "",
+        "copyright_limit_type": "none",
+        "aigc_history_id": "",
+        "aigc_item_id": "",
+        "music_source": "",
+        "pgc_id": "",
+        "pgc_name": "",
+        "similiar_music_info": {
+          "original_song_id": "",
+          "original_song_name": ""
+        },
+        "ai_music_type": 0,
+        "lyric_type": 0,
+        "tts_task_id": "",
+        "tts_generate_scene": "",
+        "ai_music_generate_scene": 0
+      },
+      {
+        "id": "0FBC79A3-9E1D-45CC-A76C-8A0F80B70BE8",
         "type": "extract_music",
         "name": "ambient-luxury-bed.mp3",
         "duration": 52000000,
@@ -1709,7 +1852,7 @@
         "formula_id": "",
         "check_flag": 1,
         "team_id": "",
-        "local_material_id": "F86374F9-D580-44ED-93E2-3D288C40D821",
+        "local_material_id": "18A1CAE0-D11B-43E5-860C-17E63142727A",
         "tone_speaker": "",
         "mock_tone_speaker": "",
         "tone_effect_id": "",
@@ -1758,7 +1901,7 @@
     "stickers": [],
     "canvases": [
       {
-        "id": "77DFEA5F-E05A-452F-973A-271C3495E809",
+        "id": "86AEA133-996F-4656-97C3-E3A741D2714A",
         "type": "canvas_color",
         "color": "",
         "blur": 0.0,
@@ -1770,7 +1913,7 @@
         "team_id": ""
       },
       {
-        "id": "03290B54-565F-4634-B74E-66D1D5FAAA91",
+        "id": "9287343F-72BA-48E9-8F91-367AAB4E40C8",
         "type": "canvas_color",
         "color": "",
         "blur": 0.0,
@@ -1782,7 +1925,7 @@
         "team_id": ""
       },
       {
-        "id": "905882CE-9BD8-4D02-A542-FFB3EB5AC03A",
+        "id": "FC1DB4E2-6AB4-43F2-A62F-3B000DFE1A98",
         "type": "canvas_color",
         "color": "",
         "blur": 0.0,
@@ -1794,7 +1937,7 @@
         "team_id": ""
       },
       {
-        "id": "1C13548A-590D-4E23-92ED-AD412214E394",
+        "id": "492E4D0C-6033-4797-91A2-8D20AAE8D5E3",
         "type": "canvas_color",
         "color": "",
         "blur": 0.0,
@@ -1806,7 +1949,7 @@
         "team_id": ""
       },
       {
-        "id": "E8D8FCC6-75AA-4650-A363-11D2FA9E1B54",
+        "id": "BA962A55-5689-4BA9-AD21-F728ECCBE821",
         "type": "canvas_color",
         "color": "",
         "blur": 0.0,
@@ -1818,7 +1961,7 @@
         "team_id": ""
       },
       {
-        "id": "E1EB9525-DAE6-42B6-9E5B-7251338C67B8",
+        "id": "614D4784-DF98-455F-AA8A-900F908EB613",
         "type": "canvas_color",
         "color": "",
         "blur": 0.0,
@@ -1830,7 +1973,7 @@
         "team_id": ""
       },
       {
-        "id": "BB635778-2F4F-4AAC-BECB-7E226FF107E8",
+        "id": "08032ED5-63D1-41EA-9952-F1DE19B3C633",
         "type": "canvas_color",
         "color": "",
         "blur": 0.0,
@@ -1848,43 +1991,43 @@
     "beats": [],
     "material_animations": [
       {
-        "id": "E6FA348D-7324-411B-8916-AE8CF4A7D9D7",
+        "id": "15EC4ACB-3FB1-4C19-AD3D-426704747C76",
         "type": "sticker_animation",
         "animations": [],
         "multi_language_current": "none"
       },
       {
-        "id": "11E4E689-B0F5-43E5-883D-14412FD100AA",
+        "id": "B93CB5B8-6FB3-493A-B03B-A0399CD78B17",
         "type": "sticker_animation",
         "animations": [],
         "multi_language_current": "none"
       },
       {
-        "id": "BD01288F-9E50-4879-8106-CAC82D8A0D0D",
+        "id": "CF4D5D7A-303A-428B-B7CE-5FE49E1D074F",
         "type": "sticker_animation",
         "animations": [],
         "multi_language_current": "none"
       },
       {
-        "id": "884EC804-A91D-4CF8-821D-22EC9C8CC082",
+        "id": "B216F48B-E184-45BE-BA89-A30F1119AE7B",
         "type": "sticker_animation",
         "animations": [],
         "multi_language_current": "none"
       },
       {
-        "id": "0BA739BF-050F-4894-8143-6108100BC4FE",
+        "id": "34BA61FB-E5E9-459B-89CB-B6810F6C0336",
         "type": "sticker_animation",
         "animations": [],
         "multi_language_current": "none"
       },
       {
-        "id": "BE0E97D7-CF6C-44AC-8455-8E89E06E404D",
+        "id": "0218CA64-7991-4B0F-AD19-4416C60BCBE2",
         "type": "sticker_animation",
         "animations": [],
         "multi_language_current": "none"
       },
       {
-        "id": "B5DB32A6-1765-4F6B-AD65-D66471D20992",
+        "id": "7BB1D0FA-B800-47DC-B2EB-8C09A8D7F327",
         "type": "sticker_animation",
         "animations": [],
         "multi_language_current": "none"
@@ -1893,7 +2036,7 @@
     "placeholders": [],
     "placeholder_infos": [
       {
-        "id": "A6A1AB12-4370-41DC-95FF-E7FE00123D7C",
+        "id": "02D015BC-AB0F-414B-891F-B8C78C5A20EC",
         "type": "placeholder_info",
         "meta_type": "none",
         "res_path": "",
@@ -1902,7 +2045,7 @@
         "error_text": ""
       },
       {
-        "id": "7D7106B0-1FB4-4A93-8586-D83491DBDEBB",
+        "id": "67BAF45C-8B1F-4B1B-AA12-3CC0EA1B96C8",
         "type": "placeholder_info",
         "meta_type": "none",
         "res_path": "",
@@ -1911,7 +2054,7 @@
         "error_text": ""
       },
       {
-        "id": "7B7112F4-F3B6-42F8-9036-E4EEDFF993A5",
+        "id": "114FD879-F2DC-4909-8951-22140677082B",
         "type": "placeholder_info",
         "meta_type": "none",
         "res_path": "",
@@ -1920,7 +2063,7 @@
         "error_text": ""
       },
       {
-        "id": "CDB2CF49-80CC-477A-8A79-906431F1B96C",
+        "id": "2C6E3FEF-A992-4135-8D9A-4A58A415D806",
         "type": "placeholder_info",
         "meta_type": "none",
         "res_path": "",
@@ -1929,7 +2072,7 @@
         "error_text": ""
       },
       {
-        "id": "1D9C821E-2FAE-4C6F-93CB-E6A30010A79E",
+        "id": "5BD42103-F2BA-460E-8569-4AD4E43FA2FA",
         "type": "placeholder_info",
         "meta_type": "none",
         "res_path": "",
@@ -1938,7 +2081,7 @@
         "error_text": ""
       },
       {
-        "id": "743BEE1C-1241-416A-A1A3-105E2B7334DB",
+        "id": "E0B1F850-05CA-4D4C-A537-A6991A0592A8",
         "type": "placeholder_info",
         "meta_type": "none",
         "res_path": "",
@@ -1947,7 +2090,7 @@
         "error_text": ""
       },
       {
-        "id": "76EADA44-3FE4-4339-958E-6C761CC6B330",
+        "id": "9985F14C-8D8A-47BD-BC1C-D40925CCC109",
         "type": "placeholder_info",
         "meta_type": "none",
         "res_path": "",
@@ -1956,7 +2099,16 @@
         "error_text": ""
       },
       {
-        "id": "B4F46E31-323E-4DEE-A8B0-E2886CD1357A",
+        "id": "14166081-8501-41F4-B392-696DB9E7EF40",
+        "type": "placeholder_info",
+        "meta_type": "none",
+        "res_path": "",
+        "res_text": "",
+        "error_path": "",
+        "error_text": ""
+      },
+      {
+        "id": "1F922F13-5316-457D-9D73-9CF494DD614E",
         "type": "placeholder_info",
         "meta_type": "none",
         "res_path": "",
@@ -1967,56 +2119,63 @@
     ],
     "speeds": [
       {
-        "id": "A4A6CAC5-4031-4AA9-88C5-461C090BD544",
+        "id": "3AA8BB86-A092-4167-BDA8-592E12435C24",
+        "type": "speed",
+        "mode": 0,
+        "speed": 0.9,
+        "curve_speed": null
+      },
+      {
+        "id": "B26EF646-23AA-4882-8BEE-2CE2A77072EE",
+        "type": "speed",
+        "mode": 0,
+        "speed": 0.9,
+        "curve_speed": null
+      },
+      {
+        "id": "A8539600-A3C1-4384-B211-525768C0005A",
+        "type": "speed",
+        "mode": 0,
+        "speed": 0.9,
+        "curve_speed": null
+      },
+      {
+        "id": "0A9C4A27-D3E5-4151-97F7-C190018099B4",
+        "type": "speed",
+        "mode": 0,
+        "speed": 0.9,
+        "curve_speed": null
+      },
+      {
+        "id": "E528E74C-D399-4CFB-AC5F-B7DEF6BC6EE1",
+        "type": "speed",
+        "mode": 0,
+        "speed": 0.9,
+        "curve_speed": null
+      },
+      {
+        "id": "D16EC7C3-0C04-41BB-A896-67CC90D1481B",
+        "type": "speed",
+        "mode": 0,
+        "speed": 0.9,
+        "curve_speed": null
+      },
+      {
+        "id": "9A89314D-3BBB-41F9-975F-CF969BAE533B",
         "type": "speed",
         "mode": 0,
         "speed": 1.0,
         "curve_speed": null
       },
       {
-        "id": "47751CCE-2622-4324-B9F5-F3FA2029F5D8",
+        "id": "C9537B54-BBAC-469A-B489-4CB689859678",
         "type": "speed",
         "mode": 0,
         "speed": 1.0,
         "curve_speed": null
       },
       {
-        "id": "313A848F-FB37-40F0-9B05-BF1E575763EB",
-        "type": "speed",
-        "mode": 0,
-        "speed": 1.0,
-        "curve_speed": null
-      },
-      {
-        "id": "0F2A3B9B-DAB5-4AB2-9431-169B7F0A2A63",
-        "type": "speed",
-        "mode": 0,
-        "speed": 1.0,
-        "curve_speed": null
-      },
-      {
-        "id": "1131C81D-CC4F-42A3-9CDE-F3EE2BA37CB6",
-        "type": "speed",
-        "mode": 0,
-        "speed": 1.0,
-        "curve_speed": null
-      },
-      {
-        "id": "7DEF905E-4612-4A3B-AACA-936CD63DFE6C",
-        "type": "speed",
-        "mode": 0,
-        "speed": 1.0,
-        "curve_speed": null
-      },
-      {
-        "id": "AC58EA0A-3FF0-4431-9BAF-CAB3BA736DF5",
-        "type": "speed",
-        "mode": 0,
-        "speed": 1.0,
-        "curve_speed": null
-      },
-      {
-        "id": "1DBE0C75-5200-4ACF-A7A8-EA2468CB4B40",
+        "id": "81B5A118-BADF-4116-830F-927844D5E486",
         "type": "speed",
         "mode": 0,
         "speed": 1.0,
@@ -2044,49 +2203,55 @@
     "plugin_effects": [],
     "sound_channel_mappings": [
       {
-        "id": "83A20EA5-193F-4FAF-B427-B774ABEC6AAA",
+        "id": "2285F564-765C-46E7-BC39-FB790E1426C9",
         "type": "none",
         "audio_channel_mapping": 0,
         "is_config_open": false
       },
       {
-        "id": "81857B6A-29E2-4740-9AA6-7833F3F835EE",
+        "id": "AC1BCBC6-9498-4FFE-BD46-553F07AD7517",
         "type": "none",
         "audio_channel_mapping": 0,
         "is_config_open": false
       },
       {
-        "id": "261A2339-269A-47C9-BC32-F457F0B15370",
+        "id": "CEB57AD0-898D-4A5B-B6FD-1E735A2FCDBE",
         "type": "none",
         "audio_channel_mapping": 0,
         "is_config_open": false
       },
       {
-        "id": "83460184-91AD-4950-BDAA-AF0B3AF37EAE",
+        "id": "DB1FB361-B102-4E0B-A0B7-0E0F5FE062D5",
         "type": "none",
         "audio_channel_mapping": 0,
         "is_config_open": false
       },
       {
-        "id": "6C12DAF7-8C84-41CE-95E1-28466D0BD757",
+        "id": "14E43A37-F67A-43B7-83DD-2625B3327A75",
         "type": "none",
         "audio_channel_mapping": 0,
         "is_config_open": false
       },
       {
-        "id": "DB52F322-9315-4ED0-90B6-067490E4FFA5",
+        "id": "626EA471-2F2A-483C-A62A-B20EB8F5E4E1",
         "type": "none",
         "audio_channel_mapping": 0,
         "is_config_open": false
       },
       {
-        "id": "C7DE3CCA-FC24-4688-A098-9563B9AB9822",
+        "id": "56EFF01D-4D2B-466B-B72B-F6229E39DE91",
         "type": "none",
         "audio_channel_mapping": 0,
         "is_config_open": false
       },
       {
-        "id": "09EFDF1D-B65D-4917-BC48-D29E78FF5FEC",
+        "id": "D5EAFE48-31D1-4286-B4E6-F59CA86B46B5",
+        "type": "none",
+        "audio_channel_mapping": 0,
+        "is_config_open": false
+      },
+      {
+        "id": "967927E4-6A54-46D7-A5D1-8735EBCFDC89",
         "type": "none",
         "audio_channel_mapping": 0,
         "is_config_open": false
@@ -2096,7 +2261,7 @@
     "shapes": [],
     "material_colors": [
       {
-        "id": "1D3AC086-EACC-432A-A308-EACAC834490B",
+        "id": "E4EB243C-9879-4AB7-B977-BF1CE3245905",
         "is_color_clip": false,
         "is_gradient": false,
         "solid_color": "",
@@ -2107,7 +2272,7 @@
         "height": 0.0
       },
       {
-        "id": "FAE00DE8-8FAF-49DA-BB9D-B2EC7CC219F2",
+        "id": "001A0983-B311-4AB5-A758-8B8F0128379A",
         "is_color_clip": false,
         "is_gradient": false,
         "solid_color": "",
@@ -2118,7 +2283,7 @@
         "height": 0.0
       },
       {
-        "id": "AA6265E7-8AA2-41D8-BF51-0B3883B1A8F2",
+        "id": "B83DE39F-81D8-47CD-8C6D-BE521BA8FD1F",
         "is_color_clip": false,
         "is_gradient": false,
         "solid_color": "",
@@ -2129,7 +2294,7 @@
         "height": 0.0
       },
       {
-        "id": "0F384F3C-321A-4C98-80D8-6A1403BFE2EC",
+        "id": "19173872-5410-4B8C-819D-62F95FE7E90F",
         "is_color_clip": false,
         "is_gradient": false,
         "solid_color": "",
@@ -2140,7 +2305,7 @@
         "height": 0.0
       },
       {
-        "id": "F71ADF43-9ABE-47FA-A1FC-BAED83E7E0FA",
+        "id": "1D82A3D4-4A0E-4D20-8554-9CD62A5F0771",
         "is_color_clip": false,
         "is_gradient": false,
         "solid_color": "",
@@ -2151,7 +2316,7 @@
         "height": 0.0
       },
       {
-        "id": "58EC54FB-6E7C-4F6E-8D66-8AABD26A8159",
+        "id": "FB4C3FC4-1E61-4744-8499-29B7E94A72CB",
         "is_color_clip": false,
         "is_gradient": false,
         "solid_color": "",
@@ -2162,7 +2327,7 @@
         "height": 0.0
       },
       {
-        "id": "916EA169-1F1B-43BD-A611-DF4A852F94E9",
+        "id": "3A1897E9-F847-4D9F-9708-E24EE49775F4",
         "is_color_clip": false,
         "is_gradient": false,
         "solid_color": "",
@@ -2182,7 +2347,7 @@
     "vocal_beautifys": [],
     "vocal_separations": [
       {
-        "id": "D1754885-C250-44EE-98AA-7CAE33477D77",
+        "id": "2F271D61-CF70-4EE6-BFA9-419445DCCE4A",
         "type": "vocal_separation",
         "choice": 0,
         "removed_sounds": [],
@@ -2192,7 +2357,7 @@
         "enter_from": ""
       },
       {
-        "id": "4FF4485A-4985-4231-BFF8-0FE8B49810F4",
+        "id": "E3FD04F8-E7CF-41E7-AC42-F5227B34BE80",
         "type": "vocal_separation",
         "choice": 0,
         "removed_sounds": [],
@@ -2202,7 +2367,7 @@
         "enter_from": ""
       },
       {
-        "id": "13EF38D3-F9F5-4653-AA83-23561D8065E2",
+        "id": "583B0826-D3E3-4FB6-8CC8-5C6783216455",
         "type": "vocal_separation",
         "choice": 0,
         "removed_sounds": [],
@@ -2212,7 +2377,7 @@
         "enter_from": ""
       },
       {
-        "id": "C7B10908-123A-4592-963C-FE7EB70A71D6",
+        "id": "6745B826-F75B-4334-B468-5BB3395E4590",
         "type": "vocal_separation",
         "choice": 0,
         "removed_sounds": [],
@@ -2222,7 +2387,7 @@
         "enter_from": ""
       },
       {
-        "id": "99C2697B-D8C6-4866-9AF2-93516FDCF8CA",
+        "id": "8C88584F-14E0-453E-86CD-8AED3A6D93AB",
         "type": "vocal_separation",
         "choice": 0,
         "removed_sounds": [],
@@ -2232,7 +2397,7 @@
         "enter_from": ""
       },
       {
-        "id": "E59F3EE5-FD3D-4D4B-BDE5-CFB1A4813BED",
+        "id": "BE3F227A-4AF5-48B4-AAAC-CE50AD226A4E",
         "type": "vocal_separation",
         "choice": 0,
         "removed_sounds": [],
@@ -2242,7 +2407,7 @@
         "enter_from": ""
       },
       {
-        "id": "014547FC-BDB2-4F32-B2A2-BED15E6AA519",
+        "id": "10DB17AC-7413-435F-8CAF-4A1CB32A32A7",
         "type": "vocal_separation",
         "choice": 0,
         "removed_sounds": [],
@@ -2252,7 +2417,17 @@
         "enter_from": ""
       },
       {
-        "id": "3135517B-2B00-4175-B4F1-608471344E38",
+        "id": "E34F7166-B7CD-4F1E-857B-3FA7F5A663BE",
+        "type": "vocal_separation",
+        "choice": 0,
+        "removed_sounds": [],
+        "time_range": null,
+        "production_path": "",
+        "final_algorithm": "",
+        "enter_from": ""
+      },
+      {
+        "id": "13174FEB-DBA7-4AC7-A9B5-3554C8953C81",
         "type": "vocal_separation",
         "choice": 0,
         "removed_sounds": [],
