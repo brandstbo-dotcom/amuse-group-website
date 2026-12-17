@@ -8,22 +8,22 @@ import { SignatureGallerySection } from "@/components/sections/SignatureGalleryS
 import { FactoriesSection } from "@/components/sections/FactoriesSection";
 import { GlobalNetworkSection } from "@/components/sections/GlobalNetworkSection";
 import { FaqAndContactSection } from "@/components/sections/FaqAndContactSection";
-import { WoodSvgDefs } from "@/components/ui/WoodenIcon";
-import { LiquidAmberBackground } from "@/components/ui/LiquidAmberBackground";
 
 export default function HomePage() {
   return (
     <>
-      <LiquidAmberBackground />
+      {/* Fixed crisp whitewashed-oak architectural background canvas (matches reference texture, GPU-safe on iOS) */}
+      <div aria-hidden="true" className="white-oak-canvas" />
+
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-[#d4a14b] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#1a0f07]"
+        className="wood-btn-primary sr-only rounded-xl px-4 py-2 text-sm focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100]"
       >
         Skip to main content
       </a>
-      <WoodSvgDefs />
+
       <Navbar />
-      <main id="main-content" className="relative z-10">
+      <main id="main-content" className="relative">
         <HeroSection />
         <ClientsMarquee />
         <DivisionsShowcase />
@@ -33,7 +33,7 @@ export default function HomePage() {
         <GlobalNetworkSection />
         <FaqAndContactSection />
       </main>
-      <div className="relative z-10">
+      <div className="relative">
         <Footer />
       </div>
     </>

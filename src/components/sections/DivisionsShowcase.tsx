@@ -17,18 +17,17 @@ import {
   X,
 } from "lucide-react";
 import { DIVISIONS, type Division, type DivisionId } from "@/lib/data";
-import { WoodenIcon } from "@/components/ui/WoodenIcon";
-import { cn } from "@/lib/utils";
+import { asset, cn } from "@/lib/utils";
 
 const MaterialTurntable3D = dynamic(
   () => import("@/components/three/MaterialTurntable3D").then((m) => m.MaterialTurntable3D),
   {
     ssr: false,
     loading: () => (
-      <div className="surface-walnut wood-panel-extruded flex min-h-[440px] items-center justify-center rounded-3xl lg:min-h-[600px]">
+      <div className="gallery-card flex h-[450px] items-center justify-center rounded-2xl bg-[#f3f0ea] sm:h-[530px] sm:rounded-3xl lg:h-[620px]">
         <div className="text-center">
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-[#d4a14b]/30 border-t-[#e8be72]" />
-          <p className="mt-3 text-xs text-[#b9a486]">Preparing 3D material turntable…</p>
+          <div className="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-[#14100c]/15 border-t-[#7e5b24]" />
+          <p className="mt-3 text-xs text-[#574f47]">Preparing 3D material turntable…</p>
         </div>
       </div>
     ),
@@ -52,7 +51,6 @@ export function DivisionsShowcase() {
 
   const active = DIVISIONS.find((d) => d.id === activeId) ?? DIVISIONS[0];
 
-  // Allow other sections (like Flooring exploded plank CTA) to select a division cleanly
   useEffect(() => {
     const handler = (e: Event) => {
       const id = (e as CustomEvent<DivisionId>).detail;
@@ -66,30 +64,37 @@ export function DivisionsShowcase() {
 
   useEffect(() => {
     if (!detailDivision) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setDetailDivision(null);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [detailDivision]);
 
   return (
-    <section id="collections" className="relative py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="collections" className="relative py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         {/* Header */}
-        <div className="amber-heading max-w-3xl">
-          <p className="text-sm font-medium text-[#f2c97d]">Eight integrated architectural divisions</p>
-          <h2 className="mt-2 font-display text-[clamp(2.25rem,4.6vw,3.85rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-[#f4e6ce]">
-            Interiors &amp; surfaces crafted with precision
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#dfd0b8] sm:text-lg">
-            Select any division below to rotate its interactive 3D architectural model on our walnut-and-brass turntable, or open the complete specification sheet.
+        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <p className="eyebrow-label">Eight integrated architectural divisions</p>
+            <h2 className="mt-3 font-display text-[clamp(2.25rem,4.4vw,3.75rem)] font-medium leading-[1.04] tracking-[-0.02em] text-[#14100c]">
+              Interiors &amp; surfaces crafted with precision
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-[#4a433c] sm:text-[15px]">
+            Select any timber veneer sample tab to inspect its interactive 3D architectural model on our sunlit studio plinth, or open its full project specification.
           </p>
         </div>
 
-        {/* Main Split Grid: 3D Turntable + 3D Extruded Wooden Division Tabs */}
+        {/* Main Split Grid: Sticky 3D Turntable + Wooden Veneer Selector Tabs + Clean Editorial Card */}
         <div className="mt-12 grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
-          {/* Sticky 3D Turntable Stage (right on desktop, top on mobile) */}
+          {/* 3D Turntable Stage (right on desktop, top on mobile) */}
           <div className="min-w-0 lg:sticky lg:top-24 lg:order-2 lg:col-span-6">
             <MaterialTurntable3D
               activeId={active.id}
@@ -99,8 +104,8 @@ export function DivisionsShowcase() {
             />
           </div>
 
-          {/* Interactive 3D Wooden Tabs Index + Active 3D Spec Card */}
-          <div className="perspective-stage min-w-0 lg:order-1 lg:col-span-6">
+          {/* Interactive Wooden Veneer Tabs + Active Spec Card */}
+          <div className="min-w-0 lg:order-1 lg:col-span-6">
             <div
               role="tablist"
               aria-label="Amuse Group architectural divisions"
@@ -124,23 +129,29 @@ export function DivisionsShowcase() {
                         setActiveId(div.id);
                       }
                     }}
-                    className="wood-tab-3d flex items-center gap-3 rounded-2xl px-3.5 py-3 text-left"
+                    className="wood-tab-3d flex items-center gap-3 rounded-xl px-3.5 py-3 text-left"
                   >
-                    <WoodenIcon
-                      icon={Icon}
-                      size="sm"
-                      variant={isSelected ? "oak" : "walnut"}
-                    />
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors",
+                        isSelected
+                          ? "border-white/22 bg-white/10 text-[#f1cb84]"
+                          : "border-[#2a1a0e]/18 bg-white/55 text-[#2d1c10]"
+                      )}
+                    >
+                      <Icon size={15} strokeWidth={1.75} />
+                    </span>
                     <div className="min-w-0 flex-1">
                       <span
                         className={cn(
-                          "block text-[11px] font-semibold tabular-nums",
-                          isSelected ? "text-[#341c09]" : "text-[#d4a14b]"
+                          "block text-[10.5px] font-semibold tracking-[0.12em] tabular-nums",
+                          isSelected ? "text-[#f0c97f]" : "text-[#5a3b18]"
                         )}
                       >
                         {div.index}
                       </span>
-                      <span className="block truncate text-sm font-semibold leading-tight">
+                      <span className="block truncate text-[13.5px] font-semibold leading-tight">
                         {div.shortTitle}
                       </span>
                     </div>
@@ -149,23 +160,22 @@ export function DivisionsShowcase() {
               })}
             </div>
 
-            {/* 3D Perspective-Transitioning Active Division Panel */}
+            {/* Clean White Architectural Division Panel */}
             <AnimatePresence mode="wait" initial={false}>
               <motion.article
                 key={active.id}
                 role="tabpanel"
                 id={`panel-${active.id}`}
                 aria-labelledby={`tab-${active.id}`}
-                initial={{ opacity: 0, rotateX: -4, y: 8, scale: 0.99 }}
-                animate={{ opacity: 1, rotateX: 0, y: 0, scale: 1 }}
-                exit={{ opacity: 0, rotateX: 3, y: -4, scale: 0.99 }}
-                transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-                className="surface-teak wood-panel-extruded mt-6 min-w-0 overflow-hidden rounded-3xl"
-                style={{ transformOrigin: "50% 0%" }}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+                className="surface-gallery gallery-card-elevated mt-6 min-w-0 overflow-hidden rounded-2xl sm:rounded-3xl"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#d4a14b]/25">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#14100c]/10 bg-[#ece8e1]">
                   <img
-                    src={active.image}
+                    src={asset(active.image)}
                     alt={active.imageAlt}
                     width={960}
                     height={600}
@@ -174,13 +184,13 @@ export function DivisionsShowcase() {
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160d07]/85 via-transparent to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120e0b]/68 via-transparent to-transparent"
                   />
                   <div className="absolute bottom-3.5 left-4 right-4 flex flex-wrap gap-1.5">
                     {active.originsOrTypes.slice(0, 5).map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-lg border border-[#d4a14b]/35 bg-[#180e08]/85 px-2.5 py-1 text-[11px] font-medium text-[#f4e6ce] backdrop-blur-sm"
+                        className="rounded-md border border-white/25 bg-white/92 px-2.5 py-1 text-[11px] font-medium text-[#14100c] shadow-sm backdrop-blur-sm"
                       >
                         {tag}
                       </span>
@@ -188,38 +198,40 @@ export function DivisionsShowcase() {
                   </div>
                 </div>
 
-                <div className="p-6 sm:p-7">
-                  <p className="text-xs font-medium text-[#e8be72]">{active.subtitle}</p>
-                  <h3 className="mt-1 font-display text-2xl font-semibold leading-tight text-[#f4e6ce] sm:text-3xl">
+                <div className="p-6 sm:p-8">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7e5b24]">
+                    {active.index} · {active.subtitle}
+                  </p>
+                  <h3 className="mt-1.5 font-display text-2xl font-semibold leading-tight text-[#14100c] sm:text-3xl">
                     {active.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#dfd0b8]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#4a433c] sm:text-[15px]">
                     {active.description}
                   </p>
 
-                  <ul className="mt-4 space-y-2">
+                  <ul className="mt-5 space-y-2.5">
                     {active.highlights.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2.5 text-xs leading-relaxed text-[#f4e6ce] sm:text-sm">
-                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-[#d4a14b]/60 bg-[#180e08] text-[#e8be72]">
-                          <Check size={10} strokeWidth={3} />
+                      <li key={pt} className="flex items-start gap-2.5 text-xs leading-relaxed text-[#2c251f] sm:text-sm">
+                        <span className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border border-[#7e5b24]/35 bg-[#f7f2e8] text-[#7e5b24]">
+                          <Check size={10} strokeWidth={2.75} aria-hidden="true" />
                         </span>
                         <span>{pt}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#d4a14b]/20 pt-5">
+                  <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[#14100c]/10 pt-5">
                     <button
                       type="button"
                       onClick={() => setDetailDivision(active)}
                       className="wood-btn-primary rounded-xl px-5 py-2.5 text-sm"
                     >
                       <span>View project references</span>
-                      <ArrowUpRight size={15} />
+                      <ArrowUpRight size={15} aria-hidden="true" />
                     </button>
                     <a
                       href="#contact"
-                      className="wood-btn-secondary rounded-xl px-4 py-2.5 text-sm"
+                      className="wood-btn-secondary rounded-xl px-4.5 py-2.5 text-sm"
                     >
                       Enquire for this line
                     </a>
@@ -231,41 +243,41 @@ export function DivisionsShowcase() {
         </div>
       </div>
 
-      {/* Division Detail Wooden Modal */}
+      {/* Division Detail Light Gallery Modal */}
       {detailDivision && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#060301]/88 p-5 sm:p-10 backdrop-blur-md"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#14100c]/65 p-4 backdrop-blur-md sm:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={detailDivision.title}
           onClick={() => setDetailDivision(null)}
         >
           <div
-            className="surface-walnut wood-panel-extruded my-auto max-h-[82vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-5 sm:p-7"
+            className="my-auto max-h-[86svh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#14100c]/12 bg-white p-5 shadow-2xl sm:rounded-3xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold text-[#d4a14b]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7e5b24]">
                   Division {detailDivision.index} · {detailDivision.subtitle}
                 </p>
-                <h3 className="mt-1 font-display text-3xl font-semibold text-[#f4e6ce]">
+                <h3 className="mt-1 font-display text-3xl font-semibold text-[#14100c]">
                   {detailDivision.title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setDetailDivision(null)}
-                className="wood-btn-secondary h-10 w-10 shrink-0 rounded-xl p-0"
+                className="wood-btn-secondary h-11 w-11 shrink-0 rounded-xl p-0"
                 aria-label="Close modal"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div className="mt-5 overflow-hidden rounded-2xl border border-[#d4a14b]/30">
+            <div className="mt-5 overflow-hidden rounded-xl border border-[#14100c]/10 bg-[#f0ece5]">
               <img
-                src={detailDivision.image}
+                src={asset(detailDivision.image)}
                 alt={detailDivision.imageAlt}
                 width={960}
                 height={720}
@@ -273,19 +285,19 @@ export function DivisionsShowcase() {
               />
             </div>
 
-            <p className="mt-5 text-sm leading-relaxed text-[#dfd0b8]">
+            <p className="mt-5 text-sm leading-relaxed text-[#4a433c] sm:text-[15px]">
               {detailDivision.description}
             </p>
 
-            <div className="wood-well mt-5 rounded-2xl p-4 sm:p-5">
-              <h4 className="text-xs font-semibold text-[#e8be72]">
+            <div className="surface-stone mt-5 rounded-xl border border-[#14100c]/8 p-4 sm:p-5">
+              <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7e5b24]">
                 Range &amp; sourcing origins
               </h4>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {detailDivision.originsOrTypes.map((o) => (
                   <span
                     key={o}
-                    className="surface-teak rounded-lg border border-[#d4a14b]/35 px-3 py-1 text-xs font-medium text-[#f4e6ce]"
+                    className="rounded-md border border-[#14100c]/10 bg-white px-3 py-1 text-xs font-medium text-[#14100c]"
                   >
                     {o}
                   </span>
@@ -293,15 +305,15 @@ export function DivisionsShowcase() {
               </div>
             </div>
 
-            <div className="wood-well mt-4 rounded-2xl p-4 sm:p-5">
-              <h4 className="text-xs font-semibold text-[#e8be72]">
+            <div className="surface-stone mt-3.5 rounded-xl border border-[#14100c]/8 p-4 sm:p-5">
+              <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7e5b24]">
                 Landmark developments &amp; applications
               </h4>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {detailDivision.notableClients.map((c) => (
                   <span
                     key={c}
-                    className="rounded-lg border border-[#d4a14b]/25 bg-[#1b110a] px-3 py-1 text-xs text-[#dfd0b8]"
+                    className="rounded-md border border-[#14100c]/10 bg-white px-3 py-1 text-xs text-[#3f3933]"
                   >
                     {c}
                   </span>
@@ -309,11 +321,11 @@ export function DivisionsShowcase() {
               </div>
             </div>
 
-            <div className="mt-6 flex justify-end gap-3">
+            <div className="mt-6 flex flex-wrap justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setDetailDivision(null)}
-                className="wood-btn-secondary rounded-xl px-4 py-2.5 text-sm"
+                className="wood-btn-secondary rounded-xl px-4.5 py-2.5 text-sm"
               >
                 Close
               </button>

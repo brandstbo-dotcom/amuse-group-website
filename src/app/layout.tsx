@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
+import type React from "react";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { FAQS, SITE_INFO } from "@/lib/data";
+import { asset } from "@/lib/utils";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
 });
@@ -18,9 +21,10 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#1b110a",
+  themeColor: "#f8f7f4",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -63,6 +67,11 @@ export const metadata: Metadata = {
   publisher: "Amuse Group",
   alternates: {
     canonical: "/",
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Amuse Group",
   },
   openGraph: {
     type: "website",
@@ -172,7 +181,7 @@ function StructuredData() {
         "@type": "VideoObject",
         name: "Amuse Group — Building Tomorrow's Luxury Today",
         description:
-          "45-second brand film showcasing Amuse Group's imported exotic marble, CNC Cut-to-Size stone processing, modular wooden doors, bespoke kitchens, wardrobes, engineered flooring, chandeliers, facades, and 8-nation sourcing network.",
+          "Brand film with voiceover and original cinematic score showcasing Amuse Group's imported exotic marble, CNC Cut-to-Size stone processing, modular wooden doors, bespoke kitchens, wardrobes, engineered flooring, chandeliers, facades, and 8-nation sourcing network.",
         thumbnailUrl: `${SITE_INFO.url}/images/hero-poster.webp`,
         contentUrl: `${SITE_INFO.url}/video/amuse-intro.mp4`,
         uploadDate: "2026-12-17T00:00:00+05:30",
@@ -206,14 +215,25 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const textureVars = {
+    "--tex-white-oak": `url("${asset("/textures/white-oak-wash.webp")}")`,
+    "--tex-walnut": `url("${asset("/textures/walnut-dark.webp")}")`,
+    "--tex-teak": `url("${asset("/textures/teak-veneer.webp")}")`,
+    "--tex-oak": `url("${asset("/textures/honey-oak.webp")}")`,
+  } as React.CSSProperties;
+
   return (
-    <html lang="en-IN" className={`${cormorant.variable} ${plusJakarta.variable}`}>
+    <html
+      lang="en-IN"
+      className={`${cormorant.variable} ${plusJakarta.variable}`}
+      style={textureVars}
+    >
       <head>
-        <link rel="preload" as="image" href="/images/hero-poster.webp" type="image/webp" />
-        <link rel="preload" as="image" href="/textures/walnut-dark.webp" type="image/webp" />
+        <link rel="preload" as="image" href={asset("/images/hero-poster.webp")} type="image/webp" />
+        <link rel="preload" as="image" href={asset("/textures/white-oak-wash.webp")} type="image/webp" />
         <StructuredData />
       </head>
-      <body className="antialiased selection:bg-[#d4a14b]/35 selection:text-[#fff6e6]">
+      <body className="antialiased selection:bg-[#8c662e]/20 selection:text-[#14100c]">
         {children}
       </body>
     </html>

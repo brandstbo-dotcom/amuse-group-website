@@ -12,17 +12,14 @@ import {
   Send,
   Copy,
   Check,
-  HelpCircle,
 } from "lucide-react";
 import { DIVISIONS, FAQS, SITE_INFO } from "@/lib/data";
-import { WoodenIcon } from "@/components/ui/WoodenIcon";
 import { cn } from "@/lib/utils";
 
 export function FaqAndContactSection() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [officeId, setOfficeId] = useState(SITE_INFO.offices[0].id);
 
-  // Quote inquiry form state
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [phone, setPhone] = useState("");
@@ -95,22 +92,17 @@ export function FaqAndContactSection() {
   return (
     <section
       id="contact"
-      className="surface-fluted relative border-t border-[#d4a14b]/25 py-20 sm:py-28"
+      className="surface-band relative border-b-0 py-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* ============================================================
-            FAQ ACCORDION
-           ============================================================ */}
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="amber-heading lg:col-span-4">
-            <div className="flex items-center gap-3">
-              <WoodenIcon icon={HelpCircle} size="md" variant="brass" shape="circle" />
-              <p className="text-sm font-medium text-[#f2c97d]">Common questions</p>
-            </div>
-            <h2 className="mt-3 font-display text-4xl font-semibold leading-tight text-[#f4e6ce]">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
+        {/* FAQ ACCORDION */}
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <p className="eyebrow-label">Common questions</p>
+            <h2 className="mt-3 font-display text-[clamp(2.1rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.02em] text-[#14100c]">
               Before you specify
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#dfd0b8]">
+            <p className="mt-3 text-sm leading-relaxed text-[#4a433c]">
               Clear answers for architects, procurement heads, developers, and private homeowners planning with Amuse Group.
             </p>
           </div>
@@ -121,24 +113,24 @@ export function FaqAndContactSection() {
               return (
                 <div
                   key={item.q}
-                  className="surface-walnut wood-panel overflow-hidden rounded-2xl"
+                  className="surface-gallery gallery-card overflow-hidden rounded-2xl"
                 >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#faf8f4] sm:px-6 sm:py-5"
                   >
-                    <span className="font-display text-xl font-semibold leading-snug text-[#f4e6ce] sm:text-2xl">
+                    <span className="font-display text-xl font-semibold leading-snug text-[#14100c] sm:text-[1.4rem]">
                       {item.q}
                     </span>
                     <span
                       className={cn(
-                        "wood-icon-medallion h-9 w-9 shrink-0 rounded-full text-[#e8be72] transition-transform duration-200",
-                        isOpen && "rotate-180"
+                        "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#14100c]/12 bg-[#f5f2ed] text-[#14100c] transition-transform duration-200",
+                        isOpen && "rotate-180 border-[#7e5b24]/40 bg-[#2f1d11] text-[#fbf8f3]"
                       )}
                     >
-                      <ChevronDown size={17} />
+                      <ChevronDown size={17} aria-hidden="true" />
                     </span>
                   </button>
                   <AnimatePresence initial={false}>
@@ -147,8 +139,8 @@ export function FaqAndContactSection() {
                         initial={{ opacity: 0, y: -4 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
-                        transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-                        className="border-t border-[#d4a14b]/18 px-5 pb-5 pt-3.5 text-sm leading-relaxed text-[#dfd0b8] sm:px-6"
+                        transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+                        className="border-t border-[#14100c]/8 px-5 pb-5 pt-4 text-sm leading-relaxed text-[#4a433c] sm:px-6 sm:text-[15px]"
                       >
                         {item.a}
                       </motion.div>
@@ -160,35 +152,33 @@ export function FaqAndContactSection() {
           </div>
         </div>
 
-        <div className="brass-groove my-16 sm:my-20" aria-hidden="true" />
+        <div className="hairline-rule my-16 sm:my-20" aria-hidden="true" />
 
-        {/* ============================================================
-            CTA, PROJECT INQUIRY FORM & DUAL GOOGLE MAPS LOCATIONS
-           ============================================================ */}
-        <div className="amber-heading max-w-3xl">
-          <p className="text-sm font-medium text-[#f2c97d]">Begin your sourcing journey</p>
-          <h2 className="mt-2 font-display text-[clamp(2.3rem,4.8vw,4rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-[#f4e6ce]">
-            Let&apos;s build something timeless together
+        {/* CTA, PROJECT INQUIRY FORM & DUAL GOOGLE MAPS LOCATIONS */}
+        <div className="max-w-3xl">
+          <p className="eyebrow-label">Begin your sourcing journey</p>
+          <h2 className="mt-3 font-display text-[clamp(2.3rem,4.6vw,3.9rem)] font-medium leading-[1.04] tracking-[-0.02em] text-[#14100c]">
+            Let&apos;s build something <span className="italic font-normal">timeless</span> together
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#dfd0b8]">
+          <p className="mt-3.5 text-sm leading-relaxed text-[#4a433c] sm:text-base">
             Share your project brief to request stone &amp; timber samples, Cut-to-Size estimates, or a private visit to our Faridabad headquarters or Gurugram office.
           </p>
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
           {/* Left: Project Inquiry Form */}
-          <div className="surface-walnut wood-panel-extruded brass-corner-pins rounded-3xl p-6 sm:p-8 lg:col-span-6">
-            <h3 className="font-display text-2xl font-semibold text-[#f4e6ce] sm:text-3xl">
+          <div className="surface-gallery gallery-card-elevated rounded-2xl p-6 sm:rounded-3xl sm:p-8 lg:col-span-6">
+            <h3 className="font-display text-2xl font-semibold text-[#14100c] sm:text-3xl">
               Request samples or a quote
             </h3>
-            <p className="mt-1 text-xs text-[#b9a486]">
+            <p className="mt-1 text-xs text-[#645c53]">
               Submitting prepares a pre-filled email directly to {SITE_INFO.email} with your full brief.
             </p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="q-name" className="mb-1.5 block text-xs font-medium text-[#dfd0b8]">
+                  <label htmlFor="q-name" className="mb-1.5 block text-xs font-semibold text-[#2a221c]">
                     Full name *
                   </label>
                   <input
@@ -198,11 +188,11 @@ export function FaqAndContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Aarav Mehta"
-                    className="wood-well w-full rounded-xl px-4 py-3 text-sm text-[#f4e6ce] placeholder:text-[#8c775c] focus:border-[#e8be72] focus:outline-none"
+                    className="gallery-input w-full rounded-xl px-4 py-3"
                   />
                 </div>
                 <div>
-                  <label htmlFor="q-company" className="mb-1.5 block text-xs font-medium text-[#dfd0b8]">
+                  <label htmlFor="q-company" className="mb-1.5 block text-xs font-semibold text-[#2a221c]">
                     Company / Architecture firm
                   </label>
                   <input
@@ -211,14 +201,14 @@ export function FaqAndContactSection() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="e.g. Studio Mehta"
-                    className="wood-well w-full rounded-xl px-4 py-3 text-sm text-[#f4e6ce] placeholder:text-[#8c775c] focus:border-[#e8be72] focus:outline-none"
+                    className="gallery-input w-full rounded-xl px-4 py-3"
                   />
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="q-phone" className="mb-1.5 block text-xs font-medium text-[#dfd0b8]">
+                  <label htmlFor="q-phone" className="mb-1.5 block text-xs font-semibold text-[#2a221c]">
                     Phone / WhatsApp *
                   </label>
                   <input
@@ -228,11 +218,11 @@ export function FaqAndContactSection() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98XXX XXXXX"
-                    className="wood-well w-full rounded-xl px-4 py-3 text-sm text-[#f4e6ce] placeholder:text-[#8c775c] focus:border-[#e8be72] focus:outline-none"
+                    className="gallery-input w-full rounded-xl px-4 py-3"
                   />
                 </div>
                 <div>
-                  <label htmlFor="q-email" className="mb-1.5 block text-xs font-medium text-[#dfd0b8]">
+                  <label htmlFor="q-email" className="mb-1.5 block text-xs font-semibold text-[#2a221c]">
                     Work email *
                   </label>
                   <input
@@ -242,13 +232,13 @@ export function FaqAndContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="wood-well w-full rounded-xl px-4 py-3 text-sm text-[#f4e6ce] placeholder:text-[#8c775c] focus:border-[#e8be72] focus:outline-none"
+                    className="gallery-input w-full rounded-xl px-4 py-3"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="q-city" className="mb-1.5 block text-xs font-medium text-[#dfd0b8]">
+                <label htmlFor="q-city" className="mb-1.5 block text-xs font-semibold text-[#2a221c]">
                   Project city &amp; scale
                 </label>
                 <input
@@ -257,12 +247,12 @@ export function FaqAndContactSection() {
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="e.g. Gurugram — 240 residential apartments / Private villa"
-                  className="wood-well w-full rounded-xl px-4 py-3 text-sm text-[#f4e6ce] placeholder:text-[#8c775c] focus:border-[#e8be72] focus:outline-none"
+                  className="gallery-input w-full rounded-xl px-4 py-3"
                 />
               </div>
 
               <div>
-                <span className="mb-2 block text-xs font-medium text-[#dfd0b8]">
+                <span className="mb-2 block text-xs font-semibold text-[#2a221c]">
                   Divisions of interest
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -274,7 +264,7 @@ export function FaqAndContactSection() {
                         type="button"
                         onClick={() => toggleDivision(d.shortTitle)}
                         data-active={active ? "true" : "false"}
-                        className="wood-tab-3d rounded-lg px-3 py-1.5 text-xs font-medium"
+                        className="wood-tab-3d rounded-lg px-3 py-2 text-xs font-semibold"
                       >
                         {d.shortTitle}
                       </button>
@@ -284,7 +274,7 @@ export function FaqAndContactSection() {
               </div>
 
               <div>
-                <label htmlFor="q-msg" className="mb-1.5 block text-xs font-medium text-[#dfd0b8]">
+                <label htmlFor="q-msg" className="mb-1.5 block text-xs font-semibold text-[#2a221c]">
                   Project brief &amp; timeline
                 </label>
                 <textarea
@@ -293,14 +283,14 @@ export function FaqAndContactSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell us about estimated quantities, finishes, Cut-to-Size needs, or target delivery dates…"
-                  className="wood-well w-full resize-y rounded-xl px-4 py-3 text-sm text-[#f4e6ce] placeholder:text-[#8c775c] focus:border-[#e8be72] focus:outline-none"
+                  className="gallery-input w-full resize-y rounded-xl px-4 py-3"
                 />
               </div>
 
               {error && (
                 <p
                   role="alert"
-                  className="rounded-xl border border-[#e07a5f]/50 bg-[#3a160d]/80 px-4 py-2.5 text-xs text-[#ffd7c9]"
+                  className="rounded-xl border border-red-700/25 bg-red-50 px-4 py-2.5 text-xs font-medium text-red-900"
                 >
                   {error}
                 </p>
@@ -309,17 +299,17 @@ export function FaqAndContactSection() {
               {submitted && (
                 <div
                   role="status"
-                  className="wood-well flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#d4a14b]/50 px-4 py-3 text-xs text-[#f4e6ce]"
+                  className="surface-stone flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#7e5b24]/30 px-4 py-3 text-xs text-[#261f19]"
                 >
                   <span>
-                    Email draft opened for <strong className="text-[#e8be72]">{SITE_INFO.email}</strong>. Need to paste into webmail or WhatsApp instead?
+                    Email draft opened for <strong className="text-[#14100c]">{SITE_INFO.email}</strong>. Need to paste into webmail or WhatsApp instead?
                   </span>
                   <button
                     type="button"
                     onClick={copyBrief}
                     className="wood-btn-secondary rounded-lg px-3 py-1.5 text-xs"
                   >
-                    {copied ? <Check size={13} className="text-[#e8be72]" /> : <Copy size={13} />}
+                    {copied ? <Check size={13} /> : <Copy size={13} />}
                     <span>{copied ? "Copied brief" : "Copy brief"}</span>
                   </button>
                 </div>
@@ -327,15 +317,15 @@ export function FaqAndContactSection() {
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button type="submit" className="wood-btn-primary rounded-xl px-6 py-3.5 text-sm">
-                  <Send size={15} />
+                  <Send size={15} aria-hidden="true" />
                   <span>Open email draft &amp; send</span>
                 </button>
                 <button
                   type="button"
                   onClick={copyBrief}
-                  className="wood-btn-secondary rounded-xl px-4 py-3.5 text-sm"
+                  className="wood-btn-secondary rounded-xl px-5 py-3.5 text-sm"
                 >
-                  {copied ? <Check size={15} className="text-[#e8be72]" /> : <Copy size={15} />}
+                  {copied ? <Check size={15} /> : <Copy size={15} />}
                   <span>{copied ? "Copied" : "Copy brief"}</span>
                 </button>
               </div>
@@ -344,18 +334,21 @@ export function FaqAndContactSection() {
 
           {/* Right: Direct Contacts + Dual Interactive Google Maps */}
           <div className="flex flex-col gap-5 lg:col-span-6">
-            {/* Direct phone & email carved teak card */}
-            <div className="surface-teak wood-panel-extruded grid gap-4 rounded-3xl p-6 sm:grid-cols-2">
+            <div className="surface-gallery gallery-card-elevated grid gap-5 rounded-2xl p-6 sm:grid-cols-2 sm:rounded-3xl">
               <div className="flex items-start gap-3.5">
-                <WoodenIcon icon={Phone} size="md" shape="circle" />
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#7e5b24]/25 bg-[#f7f2e8] text-[#7e5b24]">
+                  <Phone size={17} strokeWidth={1.7} aria-hidden="true" />
+                </span>
                 <div>
-                  <p className="text-xs font-semibold text-[#e8be72]">Speak with our desk</p>
-                  <div className="mt-1.5 flex flex-col gap-1 text-sm font-medium text-[#f4e6ce]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7e5b24]">
+                    Speak with our desk
+                  </p>
+                  <div className="mt-1.5 flex flex-col gap-1 text-sm font-medium text-[#14100c]">
                     {SITE_INFO.phones.map((ph) => (
                       <a
                         key={ph}
                         href={`tel:${ph.replace(/\s+/g, "")}`}
-                        className="transition-colors hover:text-[#e8be72]"
+                        className="tabular-nums transition-colors hover:text-[#7e5b24]"
                       >
                         {ph}
                       </a>
@@ -365,25 +358,29 @@ export function FaqAndContactSection() {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <WoodenIcon icon={Mail} size="md" shape="circle" />
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#7e5b24]/25 bg-[#f7f2e8] text-[#7e5b24]">
+                  <Mail size={17} strokeWidth={1.7} aria-hidden="true" />
+                </span>
                 <div>
-                  <p className="text-xs font-semibold text-[#e8be72]">Email &amp; hours</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7e5b24]">
+                    Email &amp; hours
+                  </p>
                   <a
                     href={`mailto:${SITE_INFO.email}`}
-                    className="mt-1.5 block text-sm font-medium text-[#f4e6ce] transition-colors hover:text-[#e8be72]"
+                    className="mt-1.5 block text-sm font-medium text-[#14100c] transition-colors hover:text-[#7e5b24]"
                   >
                     {SITE_INFO.email}
                   </a>
-                  <p className="mt-2 flex items-center gap-1.5 text-xs text-[#dfd0b8]">
-                    <Clock size={13} className="text-[#d4a14b]" />
+                  <p className="mt-2 flex items-center gap-1.5 text-xs text-[#574f47]">
+                    <Clock size={13} className="text-[#7e5b24]" aria-hidden="true" />
                     <span>{activeOffice.hours}</span>
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Interactive 3D Wooden Office Switcher + Live Google Maps Embed */}
-            <div className="surface-walnut wood-panel-extruded flex flex-1 flex-col overflow-hidden rounded-3xl p-5 sm:p-6">
+            {/* Interactive Office Switcher + Live Google Maps Embed (solid backing avoids OOPIF + backdrop-filter glitches) */}
+            <div className="gallery-card-elevated flex flex-1 flex-col overflow-hidden rounded-2xl bg-white/95 p-5 sm:rounded-3xl sm:p-6">
               <div
                 role="tablist"
                 aria-label="Select Amuse Group office location"
@@ -409,11 +406,11 @@ export function FaqAndContactSection() {
               </div>
 
               <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <p className="font-display text-xl font-semibold text-[#f4e6ce]">
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-xl font-semibold text-[#14100c]">
                     {activeOffice.label}
                   </p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#dfd0b8] sm:text-sm">
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#574f47] sm:text-sm">
                     {activeOffice.address}
                   </p>
                 </div>
@@ -421,21 +418,21 @@ export function FaqAndContactSection() {
                   href={activeOffice.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="wood-btn-secondary shrink-0 rounded-xl px-3.5 py-2 text-xs"
+                  className="wood-btn-secondary shrink-0 rounded-xl px-4 py-2 text-xs"
                 >
                   <span>Directions</span>
-                  <ExternalLink size={13} />
+                  <ExternalLink size={13} aria-hidden="true" />
                 </a>
               </div>
 
-              {/* Embedded Google Map framed in recessed brass well (no CSS filter on cross-origin iframe to avoid Chromium OOPIF compositor offset) */}
-              <div className="wood-well relative mt-4 h-[310px] w-full overflow-hidden rounded-2xl p-1">
+              {/* Embedded Google Map (no CSS filter on cross-origin iframe to avoid Chromium OOPIF offset) */}
+              <div className="relative mt-4 h-[310px] w-full flex-1 min-h-[280px] overflow-hidden rounded-xl border border-[#14100c]/12 bg-[#ece8e1]">
                 <iframe
                   title={`Google Maps location for ${activeOffice.label}`}
                   src={activeOffice.mapEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="block h-full w-full rounded-xl border-0 bg-[#e8e0d2]"
+                  className="block h-full w-full border-0"
                 />
               </div>
             </div>

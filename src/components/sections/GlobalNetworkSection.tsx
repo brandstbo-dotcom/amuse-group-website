@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { Globe2, MapPin, UserCheck } from "lucide-react";
 import { GLOBAL_HUBS } from "@/lib/data";
-import { WoodenIcon } from "@/components/ui/WoodenIcon";
+import { asset } from "@/lib/utils";
 
 const GlobalSourcingGlobe3D = dynamic(
   () =>
@@ -15,8 +15,8 @@ const GlobalSourcingGlobe3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[380px] items-center justify-center sm:h-[440px] lg:h-[500px]">
-        <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#d4a14b]/30 border-t-[#e8be72]" />
+      <div className="flex h-[320px] items-center justify-center sm:h-[400px] lg:h-[460px]">
+        <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#14100c]/15 border-t-[#7e5b24]" />
       </div>
     ),
   }
@@ -26,31 +26,31 @@ export function GlobalNetworkSection() {
   const [activeHub, setActiveHub] = useState(GLOBAL_HUBS[0]);
 
   return (
-    <section id="global-network" className="relative py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="amber-heading max-w-3xl">
-          <p className="text-sm font-medium text-[#f2c97d]">
-            Today &amp; tomorrow · Global sourcing footprint
-          </p>
-          <h2 className="mt-2 font-display text-[clamp(2.2rem,4.5vw,3.65rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-[#f4e6ce]">
-            On-ground partners across eight nations
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#dfd0b8]">
+    <section id="global-network" className="relative py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
+        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <p className="eyebrow-label">Today &amp; tomorrow · Global sourcing footprint</p>
+            <h2 className="mt-3 font-display text-[clamp(2.2rem,4.3vw,3.6rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#14100c]">
+              On-ground partners across eight nations
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-[#4a433c] sm:text-[15px]">
             Rather than relying on distant brokers, Amuse Group places dedicated specialists directly at quarries, kilns, and millworks across India, China, Italy, Spain, Greece, Turkey, Oman, and Malaysia — inspecting every block and batch before dispatch.
           </p>
         </div>
 
-        <div className="surface-walnut wood-panel-extruded brass-corner-pins mt-12 grid min-w-0 grid-cols-1 gap-6 overflow-hidden rounded-3xl p-5 sm:p-8 lg:grid-cols-12 lg:items-center">
-          {/* Interactive 3D Carved Walnut Globe */}
-          <div className="min-w-0 lg:col-span-6">
+        <div className="surface-gallery gallery-card-elevated mt-12 grid min-w-0 grid-cols-1 gap-8 overflow-hidden rounded-2xl p-5 sm:rounded-3xl sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+          {/* Interactive 3D Alabaster & Bronze Globe */}
+          <div className="min-w-0 rounded-2xl border border-[#14100c]/8 bg-[#f6f3ee] p-3 lg:col-span-6">
             <GlobalSourcingGlobe3D activeHub={activeHub} onSelectHub={setActiveHub} />
-            <p className="mt-1 text-center text-xs text-[#b9a486]">
-              Drag the carved walnut globe or choose a country tab to trace our direct sourcing arc to India.
+            <p className="pb-2 text-center text-xs text-[#645c53]">
+              Drag the 3D globe or choose a country tab to trace our direct sourcing arc to India.
             </p>
           </div>
 
-          {/* 3D Wooden Country Tabs + Active On-Ground Team Panel */}
-          <div className="perspective-stage min-w-0 lg:col-span-6">
+          {/* Wooden Veneer Country Tabs + Active On-Ground Team Panel */}
+          <div className="min-w-0 lg:col-span-6">
             <div
               role="tablist"
               aria-label="Global sourcing hubs"
@@ -78,34 +78,38 @@ export function GlobalNetworkSection() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activeHub.id}
-                initial={{ opacity: 0, rotateX: -4, y: 6 }}
-                animate={{ opacity: 1, rotateX: 0, y: 0 }}
-                exit={{ opacity: 0, rotateX: 3, y: -4 }}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-                className="surface-teak wood-panel-extruded mt-6 rounded-2xl p-6"
+                className="surface-stone mt-6 rounded-2xl border border-[#14100c]/8 p-6"
               >
                 <div className="flex items-start gap-4">
-                  <WoodenIcon icon={Globe2} size="md" variant="brass" shape="circle" />
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#7e5b24]/28 bg-white text-[#7e5b24]">
+                    <Globe2 size={19} strokeWidth={1.7} aria-hidden="true" />
+                  </span>
                   <div>
-                    <p className="text-xs font-semibold text-[#e8be72]">{activeHub.role}</p>
-                    <h3 className="mt-0.5 font-display text-3xl font-semibold text-[#f4e6ce]">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7e5b24]">
+                      {activeHub.role}
+                    </p>
+                    <h3 className="mt-0.5 font-display text-3xl font-semibold text-[#14100c]">
                       {activeHub.country}
                     </h3>
                   </div>
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-[#dfd0b8]">{activeHub.focus}</p>
+                <p className="mt-4 text-sm leading-relaxed text-[#4a433c]">{activeHub.focus}</p>
 
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                   {activeHub.members.map((m) => (
                     <div
                       key={m.name}
-                      className="wood-well flex items-center gap-3.5 rounded-2xl p-3"
+                      className="flex items-center gap-3.5 rounded-xl border border-[#14100c]/8 bg-white p-3 shadow-[0_6px_18px_-14px_rgba(20,15,10,0.2)]"
                     >
                       {m.photo ? (
-                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-[#d4a14b]/70 bg-[#1a1009] shadow-[0_4px_12px_rgba(0,0,0,0.75)]">
+                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-[#7e5b24]/35 bg-[#f3f0ea]">
                           <img
-                            src={m.photo}
+                            src={asset(m.photo)}
                             alt={`${m.name} — ${m.title}`}
                             width={56}
                             height={56}
@@ -114,16 +118,17 @@ export function GlobalNetworkSection() {
                           />
                         </div>
                       ) : (
-                        <WoodenIcon
-                          icon={activeHub.id === "india" ? MapPin : UserCheck}
-                          size="lg"
-                          variant="walnut"
-                          shape="circle"
-                        />
+                        <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#14100c]/10 bg-[#f5f2ed] text-[#7e5b24]">
+                          {activeHub.id === "india" ? (
+                            <MapPin size={19} strokeWidth={1.7} aria-hidden="true" />
+                          ) : (
+                            <UserCheck size={19} strokeWidth={1.7} aria-hidden="true" />
+                          )}
+                        </span>
                       )}
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold leading-snug text-[#f4e6ce]">{m.name}</p>
-                        <p className="text-xs text-[#b9a486]">{m.title}</p>
+                        <p className="text-sm font-semibold leading-snug text-[#14100c]">{m.name}</p>
+                        <p className="text-xs text-[#645c53]">{m.title}</p>
                       </div>
                     </div>
                   ))}

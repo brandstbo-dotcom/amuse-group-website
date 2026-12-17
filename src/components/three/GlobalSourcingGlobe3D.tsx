@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLOBAL_HUBS, type GlobalHub } from "@/lib/data";
+import { asset } from "@/lib/utils";
 
 interface GlobalSourcingGlobe3DProps {
   activeHub: GlobalHub;
@@ -30,23 +31,16 @@ function createWoodGlobeTexture(): THREE.CanvasTexture {
   canvas.height = h;
   const ctx = canvas.getContext("2d")!;
 
-  // Deep smoked walnut ocean base
+  // Refined honed-alabaster & warm-stone ocean base for sunlit gallery aesthetic
   const grad = ctx.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0, "#140b06");
-  grad.addColorStop(0.5, "#23140b");
-  grad.addColorStop(1, "#120905");
+  grad.addColorStop(0, "#ece7df");
+  grad.addColorStop(0.5, "#f7f4ef");
+  grad.addColorStop(1, "#e7e1d7");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
 
-  // Fine organic wood-grain horizontal striations
-  for (let y = 0; y < h; y += 2) {
-    const alpha = 0.035 + 0.025 * Math.sin(y * 0.14) * Math.cos(y * 0.037);
-    ctx.fillStyle = `rgba(184, 138, 86, ${alpha.toFixed(3)})`;
-    ctx.fillRect(0, y, w, 1);
-  }
-
-  // Brass cartographic graticule lines
-  ctx.strokeStyle = "rgba(212, 161, 75, 0.22)";
+  // Fine architectural cartographic graticule lines
+  ctx.strokeStyle = "rgba(42, 32, 22, 0.09)";
   ctx.lineWidth = 1;
   for (let lng = -180; lng <= 180; lng += 15) {
     const x = ((lng + 180) / 360) * w;
@@ -64,8 +58,8 @@ function createWoodGlobeTexture(): THREE.CanvasTexture {
   }
 
   // Equator emphasis
-  ctx.strokeStyle = "rgba(232, 190, 114, 0.45)";
-  ctx.lineWidth = 1.6;
+  ctx.strokeStyle = "rgba(126, 91, 36, 0.34)";
+  ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.moveTo(0, h / 2);
   ctx.lineTo(w, h / 2);
@@ -99,13 +93,13 @@ function createWoodGlobeTexture(): THREE.CanvasTexture {
   ];
 
   const landGrad = ctx.createLinearGradient(0, 0, w, h);
-  landGrad.addColorStop(0, "rgba(184, 138, 86, 0.72)");
-  landGrad.addColorStop(0.5, "rgba(218, 168, 84, 0.82)");
-  landGrad.addColorStop(1, "rgba(154, 108, 52, 0.74)");
+  landGrad.addColorStop(0, "rgba(72, 54, 38, 0.88)");
+  landGrad.addColorStop(0.5, "rgba(104, 78, 50, 0.92)");
+  landGrad.addColorStop(1, "rgba(62, 46, 32, 0.88)");
 
   ctx.fillStyle = landGrad;
-  ctx.strokeStyle = "rgba(247, 220, 160, 0.65)";
-  ctx.lineWidth = 1.4;
+  ctx.strokeStyle = "rgba(154, 118, 62, 0.65)";
+  ctx.lineWidth = 1.2;
 
   for (const poly of continents) {
     ctx.beginPath();
@@ -157,7 +151,7 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.04;
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
@@ -170,11 +164,11 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
     );
     camera.position.set(0, 0.2, 6.25);
 
-    scene.add(new THREE.AmbientLight(0xffe6bf, 0.9));
-    const key = new THREE.DirectionalLight(0xfff1d6, 2.0);
-    key.position.set(4, 4, 5);
+    scene.add(new THREE.AmbientLight(0xffffff, 1.25));
+    const key = new THREE.DirectionalLight(0xfffaf0, 1.75);
+    key.position.set(4, 5, 5);
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0xd4a14b, 1.3);
+    const rim = new THREE.DirectionalLight(0xd9c29e, 0.95);
     rim.position.set(-4, -2, -4);
     scene.add(rim);
 
@@ -183,7 +177,7 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
 
     const R = 1.56;
     const globeTex = createWoodGlobeTexture();
-    const bumpTex = new THREE.TextureLoader().load("/textures/wood-bump.webp");
+    const bumpTex = new THREE.TextureLoader().load(asset("/textures/wood-bump.webp"));
     bumpTex.wrapS = THREE.RepeatWrapping;
     bumpTex.wrapT = THREE.RepeatWrapping;
     bumpTex.repeat.set(2, 1);
@@ -192,24 +186,24 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
     const sphereMat = new THREE.MeshStandardMaterial({
       map: globeTex,
       bumpMap: bumpTex,
-      bumpScale: 0.015,
-      roughness: 0.44,
-      metalness: 0.26,
+      bumpScale: 0.004,
+      roughness: 0.58,
+      metalness: 0.08,
     });
     globeGroup.add(new THREE.Mesh(sphereGeo, sphereMat));
 
-    // Outer antique brass armillary meridian rings (stationary tilt)
-    const brassMat = new THREE.MeshStandardMaterial({ color: 0xdcb05c, roughness: 0.26, metalness: 0.9 });
-    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(R + 0.16, 0.018, 12, 96), brassMat);
+    // Outer antique brushed-bronze armillary meridian rings (stationary tilt)
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0x8f6b32, roughness: 0.34, metalness: 0.78 });
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(R + 0.16, 0.015, 12, 96), brassMat);
     ring1.rotation.y = Math.PI / 6;
     ring1.rotation.x = 0.22;
     scene.add(ring1);
 
-    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(R + 0.26, 0.009, 10, 96), brassMat);
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(R + 0.26, 0.008, 10, 96), brassMat);
     ring2.rotation.x = Math.PI / 2 - 0.18;
     scene.add(ring2);
 
-    // Pins & glowing trade arcs from India HQ to every global sourcing hub
+    // Pins & refined trade arcs from India HQ to every global sourcing hub
     const india = GLOBAL_HUBS[0];
     const indiaVec = latLngToVec3(india.lat, india.lng, R + 0.02);
 
@@ -217,34 +211,34 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
     const pulseRings = new Map<string, THREE.Mesh>();
     const travelers: { mesh: THREE.Mesh; curve: THREE.QuadraticBezierCurve3; speed: number; offset: number }[] = [];
 
-    const pinGeo = new THREE.SphereGeometry(0.052, 16, 16);
-    const ringGeo = new THREE.RingGeometry(0.068, 0.095, 28);
-    const travGeo = new THREE.SphereGeometry(0.032, 12, 12);
-    const travMat = new THREE.MeshBasicMaterial({ color: 0xfff3cf });
+    const pinGeo = new THREE.SphereGeometry(0.056, 16, 16);
+    const ringGeo = new THREE.RingGeometry(0.072, 0.102, 28);
+    const travGeo = new THREE.SphereGeometry(0.036, 12, 12);
+    const travMat = new THREE.MeshBasicMaterial({ color: 0x2a1a0e });
 
     GLOBAL_HUBS.forEach((hub, idx) => {
       const pos = latLngToVec3(hub.lat, hub.lng, R + 0.02);
       const isIndia = hub.id === "india";
       const pMat = new THREE.MeshStandardMaterial({
-        color: isIndia ? 0xfff0c2 : 0xe8be72,
-        emissive: 0xffb84d,
-        emissiveIntensity: isIndia ? 2.2 : 1.0,
-        roughness: 0.2,
+        color: isIndia ? 0x1f140b : 0x9c7230,
+        emissive: isIndia ? 0x8c5e1c : 0xc69644,
+        emissiveIntensity: isIndia ? 0.9 : 0.45,
+        roughness: 0.24,
       });
       const pin = new THREE.Mesh(pinGeo, pMat);
       pin.position.copy(pos);
-      if (isIndia) pin.scale.setScalar(1.35);
+      if (isIndia) pin.scale.setScalar(1.38);
       globeGroup.add(pin);
       pinMeshes.set(hub.id, pin);
 
       const haloMat = new THREE.MeshBasicMaterial({
-        color: 0xf4cf84,
+        color: 0x7e5b24,
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: isIndia ? 0.85 : 0.4,
+        opacity: isIndia ? 0.8 : 0.4,
       });
       const halo = new THREE.Mesh(ringGeo, haloMat);
-      halo.position.copy(pos.clone().multiplyScalar(1.01));
+      halo.position.copy(pos.clone().multiplyScalar(1.015));
       halo.lookAt(pos.clone().multiplyScalar(2));
       globeGroup.add(halo);
       pulseRings.set(hub.id, halo);
@@ -257,9 +251,9 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
         const pts = curve.getPoints(48);
         const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
         const lineMat = new THREE.LineBasicMaterial({
-          color: 0xe8be72,
+          color: 0x8c662e,
           transparent: true,
-          opacity: 0.62,
+          opacity: 0.72,
         });
         globeGroup.add(new THREE.Line(lineGeo, lineMat));
 
@@ -399,23 +393,22 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
   }, []);
 
   return (
-    <div className="relative h-[340px] w-full min-w-0 overflow-hidden sm:h-[420px] lg:h-[480px]">
+    <div className="relative h-[320px] w-full min-w-0 overflow-hidden sm:h-[400px] lg:h-[460px]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(212,161,75,0.22) 0%, rgba(74,47,28,0.08) 44%, transparent 72%)",
+            "radial-gradient(circle at 50% 52%, rgba(140,102,46,0.12) 0%, rgba(232,226,216,0.18) 42%, transparent 72%)",
         }}
       />
       <div
         ref={mountRef}
-        data-no-bg-stretch="true"
         className="relative z-10 h-full w-full"
         aria-label={`Interactive 3D global sourcing globe focused on ${activeHub.country}`}
       >
         {webglFailed && (
-          <div className="flex h-full items-center justify-center text-sm text-[#dfd0b8]">
+          <div className="flex h-full items-center justify-center p-6 text-center text-sm text-[#4a433c]">
             Global sourcing network spanning India, China, Italy, Spain, Greece, Turkey, Oman, and Malaysia.
           </div>
         )}

@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { DivisionId } from "@/lib/data";
+import { asset } from "@/lib/utils";
 
 interface MaterialTurntable3DProps {
   activeId: DivisionId;
@@ -40,19 +41,19 @@ function makeDialTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext("2d")!;
   const c = size / 2;
 
-  ctx.fillStyle = "#1c1109";
+  ctx.fillStyle = "#f1ede6";
   ctx.fillRect(0, 0, size, size);
 
-  // Subtle concentric lathe rings
+  // Subtle concentric architectural compass rings on honed travertine
   for (let r = 80; r < 490; r += 16) {
     ctx.beginPath();
     ctx.arc(c, c, r, 0, Math.PI * 2);
-    ctx.strokeStyle = r % 64 === 0 ? "rgba(212,161,75,0.28)" : "rgba(255,228,180,0.05)";
-    ctx.lineWidth = r % 64 === 0 ? 2 : 1;
+    ctx.strokeStyle = r % 64 === 0 ? "rgba(126,91,36,0.28)" : "rgba(28,22,18,0.05)";
+    ctx.lineWidth = r % 64 === 0 ? 1.8 : 1;
     ctx.stroke();
   }
 
-  // Degree calibration ticks along outer brass track
+  // Degree calibration ticks along outer bronze track
   for (let i = 0; i < 72; i++) {
     const a = (i / 72) * Math.PI * 2;
     const major = i % 9 === 0;
@@ -61,14 +62,14 @@ function makeDialTexture(): THREE.CanvasTexture {
     ctx.beginPath();
     ctx.moveTo(c + Math.cos(a) * r0, c + Math.sin(a) * r0);
     ctx.lineTo(c + Math.cos(a) * r1, c + Math.sin(a) * r1);
-    ctx.strokeStyle = major ? "rgba(232,190,114,0.78)" : "rgba(212,161,75,0.28)";
-    ctx.lineWidth = major ? 3 : 1.5;
+    ctx.strokeStyle = major ? "rgba(126,91,36,0.72)" : "rgba(28,22,18,0.22)";
+    ctx.lineWidth = major ? 2.6 : 1.3;
     ctx.stroke();
   }
 
   // Crosshair axes
-  ctx.strokeStyle = "rgba(212,161,75,0.16)";
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = "rgba(126,91,36,0.16)";
+  ctx.lineWidth = 1.2;
   ctx.beginPath();
   ctx.moveTo(c - 400, c);
   ctx.lineTo(c + 400, c);
@@ -491,7 +492,7 @@ export function MaterialTurntable3D({
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
+    renderer.toneMappingExposure = 1.06;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.innerHTML = "";
@@ -499,11 +500,11 @@ export function MaterialTurntable3D({
 
     const scene = new THREE.Scene();
 
-    // Offline studio environment reflections for brushed brass & marble
+    // Offline sunlit studio environment reflections for marble & brushed brass
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
-    scene.environmentIntensity = 0.65;
+    scene.environmentIntensity = 0.85;
 
     const camera = new THREE.PerspectiveCamera(
       initW < 420 ? 41 : 34,
@@ -514,12 +515,12 @@ export function MaterialTurntable3D({
     camera.position.set(0, 2.95, 7.25);
     camera.lookAt(0, 0.98, 0);
 
-    // Warm architectural gallery lighting
-    const hemi = new THREE.HemisphereLight(0xffe7c2, 0x261409, 0.75);
+    // Bright museum-grade architectural gallery daylight lighting
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xd8cfc2, 1.15);
     scene.add(hemi);
 
-    const key = new THREE.DirectionalLight(0xfff0d4, 2.2);
-    key.position.set(4.5, 7.2, 5.2);
+    const key = new THREE.DirectionalLight(0xfffaf0, 2.1);
+    key.position.set(4.5, 7.6, 5.2);
     key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024);
     key.shadow.camera.near = 1;
@@ -529,17 +530,17 @@ export function MaterialTurntable3D({
     key.shadow.camera.right = d;
     key.shadow.camera.top = d;
     key.shadow.camera.bottom = -d;
-    key.shadow.bias = -0.0006;
+    key.shadow.bias = -0.0005;
     scene.add(key);
 
-    const rim = new THREE.DirectionalLight(0xd4a14b, 1.1);
-    rim.position.set(-5.0, 3.6, -4.2);
+    const rim = new THREE.DirectionalLight(0xf3e5ce, 0.85);
+    rim.position.set(-5.0, 3.8, -4.2);
     scene.add(rim);
 
-    // Load local WebP PBR textures
+    // Load local WebP PBR textures (basePath-aware for GitHub Pages)
     const loader = new THREE.TextureLoader();
     const loadTex = (url: string, isColor = true, repeat = 1) => {
-      const tex = loader.load(url);
+      const tex = loader.load(asset(url));
       if (isColor) tex.colorSpace = THREE.SRGBColorSpace;
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.RepeatWrapping;
@@ -582,47 +583,63 @@ export function MaterialTurntable3D({
     const turntable = new THREE.Group();
     scene.add(turntable);
 
-    // Calibrated solid-walnut & engraved brass circular plinth
-    const plinthBody = new THREE.Mesh(new THREE.CylinderGeometry(2.05, 2.22, 0.26, 64), bank.walnutDark);
-    plinthBody.position.y = -0.14;
+    // Calibrated honed-limestone & brushed-bronze circular gallery plinth
+    const plinthStoneMat = new THREE.MeshStandardMaterial({
+      color: 0xe6e0d6,
+      roughness: 0.62,
+      metalness: 0.04,
+    });
+    const plinthBody = new THREE.Mesh(new THREE.CylinderGeometry(2.05, 2.2, 0.24, 64), plinthStoneMat);
+    plinthBody.position.y = -0.13;
+    plinthBody.castShadow = true;
     plinthBody.receiveShadow = true;
     turntable.add(plinthBody);
 
     const plinthTop = new THREE.Mesh(
       new THREE.CylinderGeometry(1.98, 1.98, 0.03, 64),
-      new THREE.MeshStandardMaterial({ map: dialTex, roughness: 0.42, metalness: 0.35 })
+      new THREE.MeshStandardMaterial({ map: dialTex, roughness: 0.54, metalness: 0.08 })
     );
     plinthTop.position.y = -0.005;
     plinthTop.receiveShadow = true;
     turntable.add(plinthTop);
 
-    const outerBrassRing = new THREE.Mesh(new THREE.TorusGeometry(2.02, 0.032, 14, 72), bank.brass);
+    const outerBrassRing = new THREE.Mesh(new THREE.TorusGeometry(2.02, 0.022, 14, 72), bank.brassMatte);
     outerBrassRing.rotation.x = Math.PI / 2;
     outerBrassRing.position.y = 0.005;
     turntable.add(outerBrassRing);
 
-    const lowerBrassRing = new THREE.Mesh(new THREE.TorusGeometry(2.21, 0.024, 12, 72), bank.brassMatte);
+    const lowerBrassRing = new THREE.Mesh(new THREE.TorusGeometry(2.19, 0.016, 12, 72), bank.brassMatte);
     lowerBrassRing.rotation.x = Math.PI / 2;
-    lowerBrassRing.position.y = -0.26;
+    lowerBrassRing.position.y = -0.25;
     turntable.add(lowerBrassRing);
 
-    // Subtle floating golden sawdust motes
-    const moteCount = 46;
+    // Subtle soft contact shadow disc beneath the plinth on the sunlit studio floor
+    const shadowFloor = new THREE.Mesh(
+      new THREE.CircleGeometry(3.4, 48),
+      new THREE.ShadowMaterial({ opacity: 0.14 })
+    );
+    shadowFloor.rotation.x = -Math.PI / 2;
+    shadowFloor.position.y = -0.27;
+    shadowFloor.receiveShadow = true;
+    scene.add(shadowFloor);
+
+    // Whisper-subtle architectural dust motes (kept minimal & refined for museum light)
+    const moteCount = 24;
     const motePos = new Float32Array(moteCount * 3);
     for (let i = 0; i < moteCount; i++) {
       const a = Math.random() * Math.PI * 2;
-      const r = 0.9 + Math.random() * 1.9;
+      const r = 1.1 + Math.random() * 1.8;
       motePos[i * 3] = Math.cos(a) * r;
-      motePos[i * 3 + 1] = 0.2 + Math.random() * 2.8;
+      motePos[i * 3 + 1] = 0.3 + Math.random() * 2.6;
       motePos[i * 3 + 2] = Math.sin(a) * r;
     }
     const moteGeo = new THREE.BufferGeometry();
     moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
     const moteMat = new THREE.PointsMaterial({
-      color: 0xf4cf84,
-      size: 0.035,
+      color: 0x9c783e,
+      size: 0.026,
       transparent: true,
-      opacity: 0.48,
+      opacity: 0.22,
       depthWrite: false,
     });
     const motes = new THREE.Points(moteGeo, moteMat);
@@ -790,6 +807,9 @@ export function MaterialTurntable3D({
       pmrem.dispose();
       [bump, walnutTex, teakTex, oakTex, flutedTex, calTex, neroTex, rossoTex, dialTex].forEach((tx) => tx.dispose());
       Object.values(bank).forEach((mat) => mat.dispose());
+      plinthStoneMat.dispose();
+      shadowFloor.geometry.dispose();
+      (shadowFloor.material as THREE.Material).dispose();
       moteGeo.dispose();
       moteMat.dispose();
       renderer.dispose();
@@ -797,49 +817,53 @@ export function MaterialTurntable3D({
   }, []);
 
   return (
-    <div className="surface-walnut wood-panel-extruded brass-corner-pins relative flex h-[470px] w-full min-w-0 flex-col overflow-hidden rounded-3xl sm:h-[540px] lg:h-[620px]">
-      {/* Warm radial spotlight glow behind 3D sculpture */}
+    <div className="gallery-card-elevated relative flex h-[450px] w-full min-w-0 flex-col overflow-hidden rounded-2xl bg-[#f3f0ea] sm:h-[530px] sm:rounded-3xl lg:h-[620px]">
+      {/* Soft sunlit studio cyclorama backdrop behind 3D sculpture */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 42%, rgba(212,161,75,0.22) 0%, rgba(95,61,36,0.14) 36%, rgba(12,7,3,0.72) 78%)",
+            "radial-gradient(ellipse 80% 68% at 50% 42%, #ffffff 0%, #f5f2ec 52%, #e8e2d8 100%)",
         }}
       />
 
-      {/* Top carved calibration bar */}
-      <div className="relative z-20 flex shrink-0 flex-wrap items-center justify-between gap-2 px-5 pt-5 text-xs text-[#dfd0b8] sm:px-6">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#d4a14b]/35 bg-[#160d07]/90 px-3.5 py-1.5 font-medium tracking-wide text-[#e8be72]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#e8be72]" />
-          Division {activeIndex} of 08
+      {/* Top minimal gallery calibration bar */}
+      <div className="relative z-20 flex shrink-0 flex-wrap items-center justify-between gap-2 px-5 pt-5 text-xs sm:px-6">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#14100c]/12 bg-white/92 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#14100c]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#7e5b24]" />
+          Division {activeIndex} / 08
         </span>
-        <span className="rounded-full border border-[#d4a14b]/25 bg-[#160d07]/85 px-3 py-1.5 text-[11px] tracking-wide text-[#b9a486]">
-          Drag to rotate
+        <span className="rounded-full border border-[#14100c]/10 bg-white/85 px-3 py-1.5 text-[11px] font-medium tracking-[0.04em] text-[#574f47]">
+          Drag to rotate 360°
         </span>
       </div>
 
       {/* Subtle architectural watermark numeral */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-6 top-16 select-none font-display text-[7rem] font-light leading-none text-[#d4a14b]/[0.07] sm:text-[10rem]"
+        className="pointer-events-none absolute right-6 top-14 select-none font-display text-[7rem] font-light leading-none text-[#14100c]/[0.05] sm:text-[10.5rem]"
       >
         {activeIndex}
       </div>
 
       {/* WebGL Canvas mount (position-absolute child avoids grid min-width expansion on mobile) */}
-      <div ref={mountRef} data-no-bg-stretch="true" className="relative z-10 min-h-0 w-full min-w-0 flex-1 overflow-hidden" aria-label={`Interactive 3D architectural model: ${caption}`}>
+      <div
+        ref={mountRef}
+        className="relative z-10 min-h-0 w-full min-w-0 flex-1 overflow-hidden"
+        aria-label={`Interactive 3D architectural model: ${caption}`}
+      >
         {webglFailed && (
-          <div className="flex h-full items-center justify-center p-8 text-center text-sm text-[#dfd0b8]">
+          <div className="flex h-full items-center justify-center p-8 text-center text-sm text-[#4a433c]">
             Interactive 3D preview requires WebGL. Explore the architectural specifications and gallery beside this panel.
           </div>
         )}
       </div>
 
-      {/* Bottom brass-inlaid caption strip (solid backing prevents Chromium sticky+WebGL blur flash) */}
-      <div className="relative z-20 shrink-0 border-t border-[#d4a14b]/25 bg-[#140b06] px-5 py-4 sm:px-6">
-        <p className="font-display text-xl font-semibold text-[#f4e6ce]">{caption}</p>
-        <p className="mt-0.5 text-xs leading-relaxed text-[#b9a486]">{detail}</p>
+      {/* Bottom crisp solid-white caption strip */}
+      <div className="relative z-20 shrink-0 border-t border-[#14100c]/10 bg-white px-5 py-4 sm:px-6 sm:py-5">
+        <p className="font-display text-xl font-semibold text-[#14100c] sm:text-2xl">{caption}</p>
+        <p className="mt-0.5 text-xs leading-relaxed text-[#574f47] sm:text-[13px]">{detail}</p>
       </div>
     </div>
   );

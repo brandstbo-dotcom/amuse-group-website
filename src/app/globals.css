@@ -2,486 +2,418 @@
 
 @theme inline {
   --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Architectural Timber & Brass Palette */
-  --color-ebony: #110a06;
-  --color-walnut-deep: #1b110a;
-  --color-walnut: #26170e;
-  --color-walnut-mid: #342013;
-  --color-teak: #4a2f1c;
-  --color-teak-warm: #5f3d24;
-  --color-oak: #8c6239;
-  --color-oak-light: #b88a56;
-  --color-brass-dark: #8e6728;
-  --color-brass: #d4a14b;
-  --color-brass-bright: #e8be72;
-  --color-parchment: #f4e6ce;
-  --color-parchment-soft: #dfd0b8;
-  --color-parchment-muted: #b9a486;
-  --color-terracotta: #a35232;
+  /* Editorial White Architectural Gallery + Tactile Timber Accent Tokens */
+  --color-canvas: #f8f7f4;
+  --color-paper: #ffffff;
+  --color-alabaster: #faf9f6;
+  --color-stone: #f3f0ea;
+  --color-stone-deep: #e7e2d9;
+  --color-ink: #14100c;
+  --color-ink-body: #3f3933;
+  --color-ink-muted: #645c53;
+  --color-bronze: #7e5b24;
+  --color-bronze-soft: #b28a4c;
 
-  /* Emil Kowalski custom physics curves */
+  /* Timber tones reserved strictly for interactive buttons & tactile selector tabs */
+  --color-walnut-deep: #1e130b;
+  --color-walnut: #2d1c11;
+  --color-teak: #462c1a;
+  --color-oak: #b68c5a;
+  --color-oak-pale: #e8dcc8;
+
   --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-expo: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 :root {
-  color-scheme: dark;
-  --wood-shadow-deep: rgba(7, 4, 2, 0.78);
-  --wood-shadow-mid: rgba(10, 5, 2, 0.56);
-  --brass-glow: rgba(212, 161, 75, 0.28);
-  --brass-line: rgba(212, 161, 75, 0.34);
-  --brass-line-strong: rgba(232, 190, 114, 0.68);
+  color-scheme: light;
+  --hairline: rgba(24, 18, 13, 0.1);
+  --hairline-strong: rgba(24, 18, 13, 0.2);
+  --bronze-hairline: rgba(126, 91, 36, 0.28);
+  --shadow-card:
+    0 1px 2px rgba(20, 15, 10, 0.04),
+    0 16px 40px -28px rgba(20, 15, 10, 0.18);
+  --shadow-elevated:
+    0 2px 6px rgba(20, 15, 10, 0.05),
+    0 28px 60px -30px rgba(20, 15, 10, 0.22);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #050100;
-  color: #f4e6ce;
+  background-color: #f8f7f4;
+  color: #14100c;
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   font-family: var(--font-sans);
   background-color: transparent;
-  color: #f4e6ce;
-  min-height: 100vh;
+  color: #14100c;
+  min-height: 100svh;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
-/* Custom wooden & brass scrollbar */
+/* Fixed whitewashed-oak architectural background (avoids iOS background-attachment:fixed bugs) */
+.white-oak-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #f9f8f5;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(250, 249, 246, 0.08) 50%,
+      rgba(246, 244, 239, 0.18) 100%
+    ),
+    var(--tex-white-oak, url("/textures/white-oak-wash.webp"));
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 540px 512px;
+  background-position: center top, center top;
+  transform: translateZ(0);
+}
+
+@media (min-width: 1024px) {
+  .white-oak-canvas {
+    background-size: 100% 100%, 680px 644px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .white-oak-canvas {
+    background-size: 100% 100%, 820px 776px;
+  }
+}
+
+/* Refined light architectural scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #030100;
-  border-left: 1px solid rgba(212, 161, 75, 0.1);
+  background: #f4f2ee;
+  border-left: 1px solid rgba(24, 18, 13, 0.06);
 }
 ::-webkit-scrollbar-thumb {
-  background-image: linear-gradient(180deg, #5f3d24, #342013);
-  border: 1px solid rgba(212, 161, 75, 0.45);
+  background: #c7bfb3;
+  border: 2px solid #f4f2ee;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background-image: linear-gradient(180deg, #8c6239, #4a2f1c);
+  background: #8f8476;
 }
 
 ::selection {
-  background: rgba(212, 161, 75, 0.35);
-  color: #fff6e6;
+  background: rgba(126, 91, 36, 0.18);
+  color: #14100c;
 }
 
-/* =========================================================
-   ARCHITECTURAL WOOD TEXTURE SURFACES & 3D COMPONENTS
-   (Inside @layer components so Tailwind v4 utilities like
-    lg:hidden, padding, and display overrides always win.)
-   ========================================================= */
+/* =====================================================================
+   GALLERY SURFACES & EDITORIAL CONTAINERS (PURE LIGHT ARCHITECTURAL)
+   Inside @layer components so Tailwind v4 utilities always take priority.
+   ===================================================================== */
 
 @layer components {
-.surface-walnut {
-  background-color: #1f130b;
-  background-image:
-    linear-gradient(160deg, rgba(255, 224, 175, 0.05) 0%, rgba(14, 8, 4, 0.42) 100%),
-    url("/textures/walnut-dark.webp");
-  background-size: 100% 100%, 480px 480px;
-  background-repeat: no-repeat, repeat;
-}
+  .surface-gallery {
+    background-color: rgba(255, 255, 255, 0.94);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
 
-.surface-teak {
-  background-color: #362214;
-  background-image:
-    linear-gradient(145deg, rgba(255, 228, 184, 0.09) 0%, rgba(20, 11, 6, 0.48) 100%),
-    url("/textures/teak-veneer.webp");
-  background-size: 100% 100%, 440px 440px;
-  background-repeat: no-repeat, repeat;
-}
+  .surface-stone {
+    background-color: rgba(244, 241, 235, 0.92);
+  }
 
-.surface-oak {
-  background-color: #7c5631;
-  background-image:
-    linear-gradient(145deg, rgba(255, 240, 210, 0.14) 0%, rgba(36, 20, 9, 0.36) 100%),
-    url("/textures/honey-oak.webp");
-  background-size: 100% 100%, 420px 420px;
-  background-repeat: no-repeat, repeat;
-}
+  .surface-band {
+    background-color: rgba(252, 251, 248, 0.72);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
 
-.surface-fluted {
-  background-color: rgba(4, 1, 0, 0.48);
-  background-image:
-    linear-gradient(180deg, rgba(2, 0, 0, 0.72) 0%, rgba(5, 1, 0, 0.42) 50%, rgba(2, 0, 0, 0.74) 100%);
-}
+  .gallery-card {
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-card);
+  }
 
-/* Feather-soft, borderless smoked-obsidian aura behind bare editorial headings so cream & brass
-   copy stays crisp (>= 8:1) even when the bright ivory silk ribbon is dragged directly beneath it. */
-.amber-heading {
-  position: relative;
-  isolation: isolate;
-}
-.amber-heading::before {
-  content: "";
-  position: absolute;
-  inset: -4.5rem -8.5rem -2.75rem -8.5rem;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse closest-side at 50% 50%,
-    rgba(2, 0, 0, 0.88) 0%,
-    rgba(3, 1, 0, 0.68) 40%,
-    rgba(3, 1, 0, 0.28) 68%,
-    rgba(3, 1, 0, 0.06) 86%,
-    rgba(3, 1, 0, 0) 100%
-  );
-}
-.amber-heading-center::before {
-  inset: -3.5rem -7.5rem -2rem -7.5rem;
-}
-.amber-heading h2,
-.amber-heading p,
-p.amber-heading {
-  text-shadow:
-    0 2px 18px rgba(0, 0, 0, 0.96),
-    0 1px 4px rgba(0, 0, 0, 1);
-}
+  .gallery-card-elevated {
+    border: 1px solid rgba(24, 18, 13, 0.12);
+    box-shadow: var(--shadow-elevated);
+  }
 
-.surface-brass-inlay {
-  background-color: #c89643;
-  background-image:
-    linear-gradient(135deg, rgba(255, 244, 214, 0.38) 0%, rgba(132, 92, 32, 0.26) 52%, rgba(255, 232, 178, 0.28) 100%),
-    url("/textures/brushed-brass.webp");
-  background-size: 100% 100%, 260px 260px;
-  background-repeat: no-repeat, repeat;
-}
+  .gallery-input {
+    background-color: #f6f4ef;
+    border: 1px solid rgba(24, 18, 13, 0.14);
+    color: #14100c;
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+    line-height: 1.45;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
 
-/* =========================================================
-   3D BEVELED TIMBER JOINERY PANELS & RECESSED WELLS
-   ========================================================= */
+  @media (min-width: 640px) {
+    .gallery-input {
+      font-size: 0.9375rem;
+    }
+  }
 
-.wood-panel {
-  position: relative;
-  border: 1px solid rgba(212, 161, 75, 0.28);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 232, 190, 0.22),
-    inset 0 -2px 4px rgba(8, 4, 2, 0.62),
-    0 18px 40px -16px rgba(6, 3, 1, 0.82),
-    0 4px 12px -2px rgba(6, 3, 1, 0.55);
-}
+  .gallery-input::placeholder {
+    color: #847b70;
+  }
 
-.wood-panel-extruded {
-  position: relative;
-  border: 1px solid rgba(212, 161, 75, 0.34);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 234, 196, 0.28),
-    inset 1px 0 0 rgba(255, 224, 170, 0.1),
-    inset -1px 0 0 rgba(8, 4, 2, 0.45),
-    inset 0 -2px 5px rgba(8, 4, 2, 0.65),
-    0 5px 0 #140b05,
-    0 6px 0 rgba(212, 161, 75, 0.22),
-    0 18px 34px -10px rgba(5, 2, 1, 0.85);
-}
+  .gallery-input:focus {
+    background-color: #ffffff;
+    border-color: #5c3c24;
+    box-shadow: 0 0 0 3px rgba(126, 91, 36, 0.14);
+    outline: none;
+  }
 
-.wood-well {
-  background-color: #130b06;
-  background-image:
-    linear-gradient(180deg, rgba(6, 3, 1, 0.7) 0%, rgba(20, 12, 7, 0.42) 100%),
-    url("/textures/walnut-dark.webp");
-  background-size: 100% 100%, 400px 400px;
-  border: 1px solid rgba(212, 161, 75, 0.2);
-  box-shadow:
-    inset 0 4px 12px rgba(4, 2, 1, 0.88),
-    inset 0 1px 2px rgba(0, 0, 0, 0.9),
-    0 1px 0 rgba(255, 226, 176, 0.12);
-}
+  .hairline-rule {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(24, 18, 13, 0.12) 0%,
+      rgba(24, 18, 13, 0.12) 72%,
+      transparent 100%
+    );
+  }
 
-/* =========================================================
-   3D MECHANICAL ENGRAVED WOODEN BUTTONS & TABS
-   (Inspired by Uiverse tactile hardware bevels)
-   ========================================================= */
+  .eyebrow-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7e5b24;
+  }
 
-.wood-btn-primary {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
-  color: #1a0f07;
-  font-weight: 600;
-  cursor: pointer;
-  background-color: #d4a14b;
-  background-image:
-    linear-gradient(180deg, rgba(255, 244, 214, 0.55) 0%, rgba(212, 161, 75, 0.2) 48%, rgba(126, 86, 28, 0.38) 100%),
-    url("/textures/honey-oak.webp");
-  background-size: 100% 100%, 260px 260px;
-  background-blend-mode: overlay, normal;
-  border: 1px solid #f0cb82;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 250, 232, 0.85),
-    inset 0 -3px 6px rgba(96, 62, 18, 0.5),
-    0 4px 0 #5b3b12,
-    0 5px 0 #160c05,
-    0 14px 26px -8px rgba(4, 2, 1, 0.82),
-    0 0 24px -6px rgba(212, 161, 75, 0.36);
-  transform: translateY(0);
-  transition:
-    transform 150ms var(--ease-out-expo),
-    box-shadow 150ms var(--ease-out-expo),
-    filter 180ms ease;
-}
+  .eyebrow-label::before {
+    content: "";
+    display: inline-block;
+    width: 1.75rem;
+    height: 1px;
+    background-color: #9e783c;
+    flex-shrink: 0;
+  }
 
-@media (hover: hover) and (pointer: fine) {
-  .wood-btn-primary:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.06);
+  /* ===================================================================
+     TACTILE WOODEN-TEXTURED BUTTONS & SELECTOR TABS (SIGNATURE ACCENT)
+     The ONLY wood-textured UI elements on the white gallery canvas.
+     =================================================================== */
+
+  .wood-btn-primary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    color: #fbf8f3;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    background-color: #362214;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(255, 232, 196, 0.18) 0%,
+        rgba(64, 38, 20, 0.12) 48%,
+        rgba(18, 10, 5, 0.56) 100%
+      ),
+      var(--tex-teak, url("/textures/teak-veneer.webp"));
+    background-size: 100% 100%, 280px 280px;
+    background-repeat: no-repeat, repeat;
+    border: 1px solid rgba(114, 79, 44, 0.75);
     box-shadow:
-      inset 0 1px 1px rgba(255, 252, 238, 0.92),
-      inset 0 -3px 6px rgba(96, 62, 18, 0.45),
-      0 6px 0 #5b3b12,
-      0 7px 0 #160c05,
-      0 20px 32px -10px rgba(4, 2, 1, 0.9),
-      0 0 32px -4px rgba(232, 190, 114, 0.52);
+      inset 0 1px 0 rgba(255, 236, 204, 0.34),
+      inset 0 -2px 5px rgba(10, 5, 2, 0.62),
+      0 3px 0 #1b1008,
+      0 14px 28px -12px rgba(24, 14, 7, 0.42);
+    transform: translateY(0);
+    transition:
+      transform 160ms var(--ease-out-expo),
+      box-shadow 160ms var(--ease-out-expo),
+      filter 180ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .wood-btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 240, 214, 0.44),
+        inset 0 -2px 5px rgba(10, 5, 2, 0.58),
+        0 5px 0 #1b1008,
+        0 20px 34px -12px rgba(24, 14, 7, 0.48);
+    }
+  }
+
+  .wood-btn-primary:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 2px 6px rgba(8, 4, 1, 0.78),
+      0 1px 0 #1b1008,
+      0 6px 12px -6px rgba(24, 14, 7, 0.36);
+  }
+
+  .wood-btn-secondary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    color: #1c120a;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    background-color: #c8a06b;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(255, 246, 228, 0.58) 0%,
+        rgba(222, 184, 128, 0.24) 52%,
+        rgba(138, 96, 46, 0.34) 100%
+      ),
+      var(--tex-oak, url("/textures/honey-oak.webp"));
+    background-size: 100% 100%, 260px 260px;
+    background-repeat: no-repeat, repeat;
+    border: 1px solid rgba(132, 92, 46, 0.52);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 250, 238, 0.8),
+      inset 0 -2px 5px rgba(108, 72, 28, 0.36),
+      0 3px 0 #7b562b,
+      0 12px 24px -12px rgba(48, 30, 12, 0.32);
+    transform: translateY(0);
+    transition:
+      transform 160ms var(--ease-out-expo),
+      box-shadow 160ms var(--ease-out-expo),
+      filter 180ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .wood-btn-secondary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 252, 244, 0.9),
+        inset 0 -2px 5px rgba(108, 72, 28, 0.32),
+        0 5px 0 #7b562b,
+        0 18px 30px -12px rgba(48, 30, 12, 0.38);
+    }
+  }
+
+  .wood-btn-secondary:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 2px 5px rgba(88, 56, 20, 0.5),
+      0 1px 0 #7b562b,
+      0 5px 10px -6px rgba(48, 30, 12, 0.28);
+  }
+
+  /* Tactile architectural veneer-sample selector tabs (pale brushed oak -> rich smoked walnut active) */
+  .wood-tab-3d {
+    position: relative;
+    cursor: pointer;
+    min-height: 44px;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    color: #21160e;
+    background-color: #dfd0b8;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(255, 250, 242, 0.72) 0%,
+        rgba(236, 218, 190, 0.42) 55%,
+        rgba(176, 140, 94, 0.34) 100%
+      ),
+      var(--tex-oak, url("/textures/honey-oak.webp"));
+    background-size: 100% 100%, 280px 280px;
+    background-repeat: no-repeat, repeat;
+    border: 1px solid rgba(128, 92, 50, 0.34);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 252, 246, 0.85),
+      inset 0 -2px 4px rgba(112, 78, 38, 0.22),
+      0 2px 0 #9d7a4f,
+      0 8px 18px -12px rgba(34, 20, 8, 0.26);
+    transform: translateY(0);
+    transition:
+      transform 160ms var(--ease-out-expo),
+      box-shadow 160ms var(--ease-out-expo),
+      border-color 180ms ease,
+      color 180ms ease,
+      filter 180ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .wood-tab-3d:hover:not([data-active="true"]) {
+      transform: translateY(-2px);
+      border-color: rgba(112, 76, 36, 0.6);
+      filter: brightness(1.02);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 253, 248, 0.92),
+        inset 0 -2px 4px rgba(112, 78, 38, 0.22),
+        0 4px 0 #9d7a4f,
+        0 14px 24px -12px rgba(34, 20, 8, 0.32);
+    }
+  }
+
+  .wood-tab-3d[data-active="true"] {
+    color: #fbf8f3;
+    background-color: #2f1d11;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(255, 232, 194, 0.16) 0%,
+        rgba(46, 27, 14, 0.18) 52%,
+        rgba(14, 8, 4, 0.6) 100%
+      ),
+      var(--tex-teak, url("/textures/teak-veneer.webp"));
+    background-size: 100% 100%, 280px 280px;
+    border-color: rgba(126, 91, 44, 0.85);
+    transform: translateY(1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 204, 0.3),
+      inset 0 -2px 5px rgba(8, 4, 2, 0.68),
+      0 2px 0 #180e07,
+      0 14px 26px -12px rgba(24, 14, 7, 0.44);
+  }
+
+  .wood-tab-3d:active {
+    transform: translateY(2px);
   }
 }
 
-.wood-btn-primary:active {
-  transform: translateY(3px) scale(0.99);
-  box-shadow:
-    inset 0 2px 6px rgba(72, 44, 10, 0.65),
-    0 1px 0 #5b3b12,
-    0 2px 0 #160c05,
-    0 4px 10px -2px rgba(4, 2, 1, 0.78);
-}
-
-.wood-btn-secondary {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
-  color: #f4e6ce;
-  font-weight: 500;
-  cursor: pointer;
-  background-color: #2f1d11;
-  background-image:
-    linear-gradient(180deg, rgba(255, 224, 172, 0.14) 0%, rgba(16, 9, 4, 0.55) 100%),
-    url("/textures/teak-veneer.webp");
-  background-size: 100% 100%, 280px 280px;
-  border: 1px solid rgba(212, 161, 75, 0.46);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 232, 190, 0.28),
-    inset 0 -3px 8px rgba(7, 4, 2, 0.72),
-    0 4px 0 #140b05,
-    0 5px 0 rgba(212, 161, 75, 0.2),
-    0 12px 24px -8px rgba(4, 2, 1, 0.8);
-  transform: translateY(0);
-  transition:
-    transform 150ms var(--ease-out-expo),
-    box-shadow 150ms var(--ease-out-expo),
-    border-color 180ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .wood-btn-secondary:hover {
-    transform: translateY(-2px);
-    border-color: rgba(232, 190, 114, 0.82);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 236, 198, 0.36),
-      inset 0 -3px 8px rgba(7, 4, 2, 0.72),
-      0 6px 0 #140b05,
-      0 7px 0 rgba(232, 190, 114, 0.34),
-      0 18px 28px -10px rgba(4, 2, 1, 0.88);
-  }
-}
-
-.wood-btn-secondary:active {
-  transform: translateY(3px) scale(0.99);
-  box-shadow:
-    inset 0 3px 8px rgba(4, 2, 1, 0.88),
-    0 1px 0 #140b05,
-    0 4px 10px -2px rgba(4, 2, 1, 0.72);
-}
-
-/* 3D Extruded Wooden Tab */
-.wood-tab-3d {
-  position: relative;
-  cursor: pointer;
-  transform-style: preserve-3d;
-  background-color: #29190e;
-  background-image:
-    linear-gradient(180deg, rgba(255, 224, 175, 0.08) 0%, rgba(12, 7, 3, 0.56) 100%),
-    url("/textures/teak-veneer.webp");
-  background-size: 100% 100%, 300px 300px;
-  border: 1px solid rgba(212, 161, 75, 0.24);
-  color: #dfd0b8;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 228, 184, 0.18),
-    inset 0 -2px 5px rgba(6, 3, 1, 0.7),
-    0 4px 0 #130a04,
-    0 8px 16px -6px rgba(4, 2, 1, 0.75);
-  transition:
-    transform 180ms var(--ease-out-expo),
-    box-shadow 180ms var(--ease-out-expo),
-    border-color 180ms ease,
-    color 180ms ease,
-    filter 180ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .wood-tab-3d:hover:not([data-active="true"]) {
-    transform: translateY(-2px) rotateX(4deg);
-    border-color: rgba(212, 161, 75, 0.52);
-    color: #f4e6ce;
-    filter: brightness(1.08);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 232, 190, 0.28),
-      inset 0 -2px 5px rgba(6, 3, 1, 0.7),
-      0 6px 0 #130a04,
-      0 14px 22px -8px rgba(4, 2, 1, 0.85);
-  }
-}
-
-.wood-tab-3d[data-active="true"] {
-  color: #190e06;
-  background-color: #c89545;
-  background-image:
-    linear-gradient(180deg, rgba(255, 244, 212, 0.52) 0%, rgba(206, 152, 66, 0.18) 55%, rgba(112, 74, 22, 0.34) 100%),
-    url("/textures/honey-oak.webp");
-  background-size: 100% 100%, 260px 260px;
-  background-blend-mode: overlay, normal;
-  border-color: #f2cf88;
-  transform: translateY(2px);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 250, 230, 0.85),
-    inset 0 -2px 5px rgba(92, 58, 16, 0.5),
-    0 2px 0 #5b3b12,
-    0 3px 0 #120904,
-    0 10px 22px -6px rgba(212, 161, 75, 0.35);
-}
-
-.wood-tab-3d:active {
-  transform: translateY(3px) scale(0.985);
-}
-
-/* Engraved brass groove divider */
-.brass-groove {
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(212, 161, 75, 0.2) 12%,
-    rgba(232, 190, 114, 0.72) 50%,
-    rgba(212, 161, 75, 0.2) 88%,
-    transparent 100%
-  );
-  box-shadow: 0 1px 0 rgba(7, 4, 2, 0.9);
-}
-
-/* Carved corner brass pins for monumental plaques */
-.brass-corner-pins {
-  position: relative;
-}
-.brass-corner-pins::before,
-.brass-corner-pins::after {
-  content: "";
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: radial-gradient(circle at 30% 30%, #f7dca0, #9a6e28 70%, #4b310c 100%);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-  pointer-events: none;
-  z-index: 3;
-}
-.brass-corner-pins::before {
-  top: 10px;
-  left: 10px;
-}
-.brass-corner-pins::after {
-  top: 10px;
-  right: 10px;
-}
-
-/* Wooden carved medallion housing for icons */
-.wood-icon-medallion {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #26160c;
-  background-image:
-    radial-gradient(circle at 30% 25%, rgba(255, 224, 170, 0.16), transparent 62%),
-    linear-gradient(160deg, rgba(255, 220, 165, 0.08), rgba(8, 4, 2, 0.68)),
-    url("/textures/teak-veneer.webp");
-  background-size: 100% 100%, 100% 100%, 180px 180px;
-  border: 1px solid rgba(212, 161, 75, 0.42);
-  box-shadow:
-    inset 0 2px 5px rgba(5, 2, 1, 0.82),
-    inset 0 -1px 1px rgba(255, 224, 172, 0.2),
-    0 3px 0 #120904,
-    0 6px 12px -4px rgba(0, 0, 0, 0.72);
-}
-
-.wood-icon-medallion-light {
-  background-color: #5b3b1e;
-  background-image:
-    radial-gradient(circle at 30% 25%, rgba(255, 240, 204, 0.28), transparent 62%),
-    linear-gradient(160deg, rgba(255, 232, 188, 0.15), rgba(32, 18, 8, 0.45)),
-    url("/textures/honey-oak.webp");
-  border-color: rgba(44, 26, 10, 0.55);
-  box-shadow:
-    inset 0 2px 4px rgba(24, 12, 4, 0.55),
-    inset 0 -1px 1px rgba(255, 238, 200, 0.42),
-    0 2px 0 rgba(40, 22, 8, 0.6);
-}
+/* Keep display serif numerals aligned crisply on the architectural baseline (no bouncing oldstyle figures) */
+.font-display {
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 section[id] {
-  scroll-margin-top: 84px;
-}
-
-/* Marquee animation (GPU-only, constant linear speed) */
-@keyframes marquee-scroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 38s linear infinite;
-}
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-.animate-marquee-reverse {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 44s linear infinite reverse;
-}
-.animate-marquee-reverse:hover {
-  animation-play-state: paused;
+  scroll-margin-top: 88px;
 }
 
 /* Focus visibility */
 :focus-visible {
-  outline: 2px solid #e8be72;
+  outline: 2px solid #7e5b24;
   outline-offset: 3px;
-}
-
-/* Perspective helpers */
-.perspective-stage {
-  perspective: 1400px;
-}
-.preserve-3d {
-  transform-style: preserve-3d;
 }
 
 /* Reduced motion */
@@ -489,13 +421,12 @@ section[id] {
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee,
-  .animate-marquee-reverse {
-    animation: none;
-  }
   .wood-btn-primary,
   .wood-btn-secondary,
-  .wood-tab-3d {
+  .wood-tab-3d,
+  .gallery-card,
+  .gallery-card-elevated {
     transition: opacity 150ms ease, border-color 150ms ease;
+    transform: none !important;
   }
 }

@@ -22,9 +22,8 @@ import {
   FACADE_TABS,
   type DivisionId,
 } from "@/lib/data";
-import { WoodenIcon } from "@/components/ui/WoodenIcon";
 import { TiltWoodCard } from "@/components/ui/TiltWoodCard";
-import { cn } from "@/lib/utils";
+import { asset, cn } from "@/lib/utils";
 
 const STEP_ICONS = [ScanSearch, Wind, Scissors, Flame, Sparkles, PackageCheck];
 
@@ -52,40 +51,33 @@ export function CraftEngineeringSection() {
   };
 
   return (
-    <section
-      id="engineering"
-      className="surface-fluted relative border-y border-[#d4a14b]/25 py-20 sm:py-28"
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* ============================================================
-            PART A: THE MARBLE JOURNEY — CUT-TO-SIZE (C2S) 6-STAGE FLOW
-           ============================================================ */}
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="amber-heading lg:col-span-8">
-            <p className="text-sm font-medium text-[#f2c97d]">
-              The marble journey · From quarry to tile
-            </p>
-            <h2 className="mt-2 font-display text-[clamp(2.15rem,4.4vw,3.6rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-[#f4e6ce]">
+    <section id="engineering" className="surface-band relative py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
+        {/* PART A: THE MARBLE JOURNEY — CUT-TO-SIZE (C2S) 6-STAGE FLOW */}
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <p className="eyebrow-label">The marble journey · From quarry to tile</p>
+            <h2 className="mt-3 font-display text-[clamp(2.15rem,4.2vw,3.55rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#14100c]">
               Precision Cut-to-Size (C2S) model
             </h2>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#dfd0b8]">
+            <p className="mt-3.5 text-sm leading-relaxed text-[#4a433c] sm:text-base">
               Engineered to compress project timelines and eliminate site wastage. Using proactive block size verification and water-cooled CNC cutting, Botticino and exotic marble arrives calibrated and ready to lay.
             </p>
           </div>
-          <div className="flex lg:col-span-4 lg:justify-end">
+          <div className="flex shrink-0">
             <button
               type="button"
               onClick={() => jumpToTurntable("marble")}
-              className="wood-btn-secondary rounded-xl px-4 py-2.5 text-sm"
+              className="wood-btn-secondary rounded-xl px-5 py-2.5 text-sm"
             >
-              <Rotate3d size={16} className="text-[#e8be72]" />
+              <Rotate3d size={16} aria-hidden="true" />
               <span>Inspect 3D marble rack</span>
             </button>
           </div>
         </div>
 
-        {/* 6 Interactive 3D Wooden Step Tabs */}
-        <div className="perspective-stage mt-10">
+        {/* 6 Interactive Wooden Veneer Step Tabs */}
+        <div className="mt-10">
           <div
             role="tablist"
             aria-label="Marble Cut-to-Size stages"
@@ -102,25 +94,35 @@ export function CraftEngineeringSection() {
                   aria-selected={active}
                   data-active={active ? "true" : "false"}
                   onClick={() => setMarbleStep(idx)}
-                  className="wood-tab-3d flex flex-col items-start gap-2.5 rounded-2xl p-3.5 text-left"
+                  className="wood-tab-3d flex flex-col items-start gap-2.5 rounded-xl p-3.5 text-left"
                 >
                   <div className="flex w-full items-center justify-between">
-                    <WoodenIcon icon={Icon} size="sm" variant={active ? "oak" : "walnut"} />
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "inline-flex h-8 w-8 items-center justify-center rounded-lg border",
+                        active
+                          ? "border-white/22 bg-white/10 text-[#f1cb84]"
+                          : "border-[#2a1a0e]/18 bg-white/55 text-[#2d1c10]"
+                      )}
+                    >
+                      <Icon size={15} strokeWidth={1.75} />
+                    </span>
                     <span
                       className={cn(
                         "font-display text-lg font-semibold tabular-nums",
-                        active ? "text-[#2c1707]" : "text-[#d4a14b]"
+                        active ? "text-[#f0c97f]" : "text-[#5a3b18]"
                       )}
                     >
                       {st.step}
                     </span>
                   </div>
                   <div>
-                    <span className="block text-sm font-semibold leading-tight">{st.title}</span>
+                    <span className="block text-[13.5px] font-semibold leading-tight">{st.title}</span>
                     <span
                       className={cn(
                         "mt-0.5 block text-[11px] leading-snug",
-                        active ? "text-[#3a200b]" : "text-[#b9a486]"
+                        active ? "text-[#e5dbc9]" : "text-[#4a321a]"
                       )}
                     >
                       {st.metric}
@@ -131,40 +133,41 @@ export function CraftEngineeringSection() {
             })}
           </div>
 
-          {/* 3D Perspective Stage Detail Panel */}
+          {/* Stage Detail Panel */}
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeMarble.step}
-              initial={{ opacity: 0, rotateX: -4, y: 6 }}
-              animate={{ opacity: 1, rotateX: 0, y: 0 }}
-              exit={{ opacity: 0, rotateX: 3, y: -4 }}
-              transition={{ duration: 0.15, ease: [0.23, 1, 0.32, 1] }}
-              className="surface-walnut wood-panel-extruded mt-6 grid gap-6 rounded-3xl p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
-              style={{ transformOrigin: "50% 0%" }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+              className="surface-gallery gallery-card-elevated mt-6 grid gap-7 rounded-2xl p-6 sm:rounded-3xl sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10"
             >
               <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#d4a14b]/40 bg-[#26170e] px-3.5 py-1 text-xs font-semibold text-[#e8be72]">
+                <p className="inline-flex items-center gap-2 rounded-full border border-[#7e5b24]/25 bg-[#f7f2e8] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7e5b24]">
                   Stage {activeMarble.step} of 06 · {activeMarble.metric}
-                </div>
-                <h3 className="mt-3 font-display text-3xl font-semibold text-[#f4e6ce] sm:text-4xl">
+                </p>
+                <h3 className="mt-3.5 font-display text-3xl font-semibold text-[#14100c] sm:text-4xl">
                   {activeMarble.title}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-[#d4a14b]">
+                <p className="mt-1 text-sm font-medium text-[#7e5b24]">
                   {activeMarble.subtitle}
                 </p>
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#dfd0b8]">
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#4a433c] sm:text-base">
                   {activeMarble.summary}
                 </p>
-                <div className="wood-well mt-5 inline-flex items-center gap-3 rounded-xl px-4 py-3 text-xs text-[#f4e6ce] sm:text-sm">
-                  <WoodenIcon icon={Check} size="sm" variant="brass" shape="circle" />
+                <div className="surface-stone mt-5 inline-flex items-center gap-3 rounded-xl border border-[#14100c]/8 px-4 py-3 text-xs text-[#261f19] sm:text-sm">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#7e5b24]/30 bg-white text-[#7e5b24]">
+                    <Check size={13} strokeWidth={2.5} aria-hidden="true" />
+                  </span>
                   <span>{activeMarble.detail}</span>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3 lg:col-span-5">
-                <div className="overflow-hidden rounded-2xl border border-[#d4a14b]/30">
+                <div className="overflow-hidden rounded-xl border border-[#14100c]/10 bg-[#ece8e1]">
                   <img
-                    src="/images/cat-marble.webp"
+                    src={asset("/images/cat-marble.webp")}
                     alt="Selected exotic marble slabs racked in Amuse Group gallery"
                     width={520}
                     height={390}
@@ -172,9 +175,9 @@ export function CraftEngineeringSection() {
                     className="aspect-[4/3] h-full w-full object-cover"
                   />
                 </div>
-                <div className="overflow-hidden rounded-2xl border border-[#d4a14b]/30">
+                <div className="overflow-hidden rounded-xl border border-[#14100c]/10 bg-[#ece8e1]">
                   <img
-                    src="/images/authentic/marble-onyx-project.webp"
+                    src={asset("/images/authentic/marble-onyx-project.webp")}
                     alt="Installed backlit natural onyx marble feature wall by Amuse Group"
                     width={520}
                     height={390}
@@ -182,8 +185,8 @@ export function CraftEngineeringSection() {
                     className="aspect-[4/3] h-full w-full object-cover"
                   />
                 </div>
-                <div className="wood-well col-span-2 flex items-center justify-between rounded-xl px-4 py-2.5 text-xs text-[#dfd0b8]">
-                  <span>Stage progression</span>
+                <div className="surface-stone col-span-2 flex items-center justify-between rounded-xl border border-[#14100c]/8 px-4 py-2.5 text-xs text-[#574f47]">
+                  <span className="font-medium">Stage progression</span>
                   <div className="flex items-center gap-1.5">
                     {MARBLE_C2S_STEPS.map((s, i) => (
                       <button
@@ -193,7 +196,7 @@ export function CraftEngineeringSection() {
                         aria-label={`Go to stage ${s.step}: ${s.title}`}
                         className={cn(
                           "h-2 cursor-pointer rounded-full transition-all duration-200",
-                          i === marbleStep ? "w-7 bg-[#e8be72]" : i < marbleStep ? "w-2.5 bg-[#8e6728]" : "w-2.5 bg-[#4a2f1c]"
+                          i === marbleStep ? "w-7 bg-[#2f1d11]" : i < marbleStep ? "w-2.5 bg-[#9e783c]" : "w-2.5 bg-[#d5cec3]"
                         )}
                       />
                     ))}
@@ -204,26 +207,21 @@ export function CraftEngineeringSection() {
           </AnimatePresence>
         </div>
 
-        <div className="brass-groove my-16 sm:my-20" aria-hidden="true" />
+        <div className="hairline-rule my-16 sm:my-20" aria-hidden="true" />
 
-        {/* ============================================================
-            PART B: 3D-TABBED ARCHITECTURAL ENGINEERING EXPLORER
-           ============================================================ */}
+        {/* PART B: TABBED ARCHITECTURAL ENGINEERING EXPLORER */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="amber-heading max-w-2xl">
-            <p className="text-sm font-medium text-[#f2c97d]">
-              Inside the specification
-            </p>
-            <h2 className="mt-2 font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-[#f4e6ce]">
+          <div className="max-w-2xl">
+            <p className="eyebrow-label">Inside the specification</p>
+            <h2 className="mt-3 font-display text-[clamp(2rem,3.9vw,3.25rem)] font-medium leading-[1.06] tracking-[-0.02em] text-[#14100c]">
               Doors, timber flooring &amp; facade systems
             </h2>
           </div>
 
-          {/* Master 3-Way 3D Wooden Switcher */}
           <div
             role="tablist"
             aria-label="Engineering deep-dive categories"
-            className="wood-well inline-flex shrink-0 flex-wrap gap-2 rounded-2xl p-2 lg:flex-nowrap"
+            className="surface-stone inline-flex shrink-0 flex-wrap gap-2 rounded-2xl border border-[#14100c]/10 p-2 lg:flex-nowrap"
           >
             {[
               { id: "doors" as const, label: "Door Engineering", icon: DoorOpen },
@@ -239,7 +237,7 @@ export function CraftEngineeringSection() {
                   aria-selected={active}
                   data-active={active ? "true" : "false"}
                   onClick={() => setPillarTab(t.id)}
-                  className="wood-tab-3d inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-xs font-semibold sm:text-sm"
+                  className="wood-tab-3d inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-semibold sm:text-sm"
                 >
                   <t.icon size={15} aria-hidden="true" />
                   <span>{t.label}</span>
@@ -249,18 +247,18 @@ export function CraftEngineeringSection() {
           </div>
         </div>
 
-        <div className="perspective-stage mt-8">
+        <div className="mt-8">
           <AnimatePresence mode="wait" initial={false}>
             {pillarTab === "doors" && (
               <motion.div
                 key="doors"
-                initial={{ opacity: 0, rotateX: -4, y: 6 }}
-                animate={{ opacity: 1, rotateX: 0, y: 0 }}
-                exit={{ opacity: 0, rotateX: 3, y: -4 }}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-                className="surface-walnut wood-panel-extruded rounded-3xl p-5 sm:p-8"
+                className="surface-gallery gallery-card-elevated rounded-2xl p-5 sm:rounded-3xl sm:p-8"
               >
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2">
                   {DOOR_SPECS_TABS.map((sub) => {
                     const isSel = sub.id === activeDoor.id;
                     return (
@@ -279,29 +277,29 @@ export function CraftEngineeringSection() {
 
                 <div className="mt-7 grid gap-8 lg:grid-cols-12 lg:items-center">
                   <div className="lg:col-span-6">
-                    <h3 className="font-display text-3xl font-semibold text-[#f4e6ce]">
+                    <h3 className="font-display text-3xl font-semibold text-[#14100c]">
                       {activeDoor.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#dfd0b8] sm:text-base">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#4a433c] sm:text-base">
                       {activeDoor.description}
                     </p>
                     <div className="mt-6 grid gap-3 sm:grid-cols-2">
                       {activeDoor.specs.map((sp) => (
                         <div
                           key={sp.name}
-                          className="surface-teak wood-panel rounded-2xl p-4"
+                          className="surface-stone rounded-xl border border-[#14100c]/8 p-4"
                         >
-                          <p className="text-sm font-semibold text-[#e8be72]">{sp.name}</p>
-                          <p className="mt-1 text-xs leading-relaxed text-[#dfd0b8]">{sp.note}</p>
+                          <p className="text-sm font-semibold text-[#14100c]">{sp.name}</p>
+                          <p className="mt-1 text-xs leading-relaxed text-[#574f47]">{sp.note}</p>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
-                    <TiltWoodCard surface="teak" className="p-2">
+                    <TiltWoodCard className="p-2">
                       <img
-                        src={activeDoor.image}
+                        src={asset(activeDoor.image)}
                         alt={`${activeDoor.title} — factory detail`}
                         width={640}
                         height={480}
@@ -309,9 +307,9 @@ export function CraftEngineeringSection() {
                         className="aspect-[4/3] w-full rounded-xl object-cover"
                       />
                     </TiltWoodCard>
-                    <TiltWoodCard surface="teak" className="p-2">
+                    <TiltWoodCard className="p-2">
                       <img
-                        src={activeDoor.imageSecondary}
+                        src={asset(activeDoor.imageSecondary)}
                         alt={`${activeDoor.title} — cross-section and fabrication`}
                         width={640}
                         height={480}
@@ -319,7 +317,7 @@ export function CraftEngineeringSection() {
                         className="aspect-[4/3] w-full rounded-xl object-cover"
                       />
                     </TiltWoodCard>
-                    <p className="text-xs text-[#b9a486] sm:col-span-2">
+                    <p className="text-xs text-[#645c53] sm:col-span-2">
                       Authentic fabrication &amp; profile photography from Amuse Group&apos;s modular door millworks.
                     </p>
                   </div>
@@ -330,26 +328,26 @@ export function CraftEngineeringSection() {
             {pillarTab === "flooring" && (
               <motion.div
                 key="flooring"
-                initial={{ opacity: 0, rotateX: -4, y: 6 }}
-                animate={{ opacity: 1, rotateX: 0, y: 0 }}
-                exit={{ opacity: 0, rotateX: 3, y: -4 }}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
                 className="space-y-6"
               >
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {FLOORING_TYPES.map((fl) => (
-                    <TiltWoodCard key={fl.id} surface="teak" className="flex flex-col p-5">
-                      <span className="inline-block w-fit rounded-lg border border-[#d4a14b]/40 bg-[#180e08] px-2.5 py-1 text-[11px] font-semibold text-[#e8be72]">
+                    <TiltWoodCard key={fl.id} className="flex flex-col p-6">
+                      <span className="inline-block w-fit rounded-md border border-[#7e5b24]/25 bg-[#f7f2e8] px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#7e5b24]">
                         {fl.badge}
                       </span>
-                      <h3 className="mt-3 font-display text-2xl font-semibold text-[#f4e6ce]">
+                      <h3 className="mt-3.5 font-display text-2xl font-semibold text-[#14100c]">
                         {fl.name}
                       </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-[#dfd0b8]">{fl.summary}</p>
-                      <ul className="mt-4 space-y-2 border-t border-[#d4a14b]/20 pt-3">
+                      <p className="mt-2 text-xs leading-relaxed text-[#4a433c]">{fl.summary}</p>
+                      <ul className="mt-4 space-y-2 border-t border-[#14100c]/10 pt-4">
                         {fl.points.map((pt) => (
-                          <li key={pt} className="flex items-start gap-2 text-xs text-[#f4e6ce]">
-                            <Check size={13} className="mt-0.5 shrink-0 text-[#d4a14b]" />
+                          <li key={pt} className="flex items-start gap-2 text-xs text-[#261f19]">
+                            <Check size={13} className="mt-0.5 shrink-0 text-[#7e5b24]" aria-hidden="true" />
                             <span>{pt}</span>
                           </li>
                         ))}
@@ -359,10 +357,10 @@ export function CraftEngineeringSection() {
                 </div>
 
                 {/* Timber Finish Swatch Bar + Jump to 3D Exploded 3-Ply Plank */}
-                <div className="surface-walnut wood-panel-extruded flex flex-col items-start justify-between gap-5 rounded-3xl p-6 sm:flex-row sm:items-center">
+                <div className="surface-gallery gallery-card-elevated flex flex-col items-start justify-between gap-5 rounded-2xl p-6 sm:flex-row sm:items-center sm:rounded-3xl">
                   <div>
-                    <p className="text-xs font-semibold text-[#d4a14b]">
-                      Popular architectural timber tones · Selected: <span className="text-[#f4e6ce]">{selectedSwatch}</span>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7e5b24]">
+                      Architectural timber tones · <span className="text-[#14100c]">{selectedSwatch}</span>
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2.5">
                       {FLOOR_SWATCHES.map((sw) => {
@@ -373,14 +371,14 @@ export function CraftEngineeringSection() {
                             type="button"
                             onClick={() => setSelectedSwatch(sw.name)}
                             className={cn(
-                              "inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium transition-all",
+                              "inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-all",
                               isSel
-                                ? "border-[#e8be72] bg-[#342013] text-[#f4e6ce] shadow-[0_0_0_1px_#e8be72]"
-                                : "border-[#d4a14b]/25 bg-[#1a1009] text-[#dfd0b8] hover:border-[#d4a14b]/60"
+                                ? "border-[#2f1d11] bg-[#2f1d11] text-[#fbf8f3] shadow-sm"
+                                : "border-[#14100c]/14 bg-[#f6f4ef] text-[#261f19] hover:border-[#14100c]/35"
                             )}
                           >
                             <span
-                              className="h-4 w-4 rounded-full border border-white/25"
+                              className="h-4 w-4 rounded-full border border-black/15"
                               style={{ background: `linear-gradient(135deg, ${sw.color}, ${sw.accent})` }}
                             />
                             {sw.name}
@@ -394,7 +392,7 @@ export function CraftEngineeringSection() {
                     onClick={() => jumpToTurntable("flooring")}
                     className="wood-btn-primary shrink-0 rounded-xl px-5 py-3 text-sm"
                   >
-                    <Rotate3d size={16} />
+                    <Rotate3d size={16} aria-hidden="true" />
                     <span>Inspect 3D exploded 3-ply plank</span>
                   </button>
                 </div>
@@ -404,13 +402,13 @@ export function CraftEngineeringSection() {
             {pillarTab === "facades" && (
               <motion.div
                 key="facades"
-                initial={{ opacity: 0, rotateX: -4, y: 6 }}
-                animate={{ opacity: 1, rotateX: 0, y: 0 }}
-                exit={{ opacity: 0, rotateX: 3, y: -4 }}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-                className="surface-walnut wood-panel-extruded rounded-3xl p-5 sm:p-8"
+                className="surface-gallery gallery-card-elevated rounded-2xl p-5 sm:rounded-3xl sm:p-8"
               >
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2">
                   {FACADE_TABS.map((sub) => {
                     const isSel = sub.id === activeFacade.id;
                     return (
@@ -429,25 +427,28 @@ export function CraftEngineeringSection() {
 
                 <div className="mt-7 grid gap-8 lg:grid-cols-12 lg:items-center">
                   <div className="lg:col-span-5">
-                    <h3 className="font-display text-3xl font-semibold text-[#f4e6ce]">
+                    <h3 className="font-display text-3xl font-semibold text-[#14100c]">
                       {activeFacade.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#dfd0b8] sm:text-base">
+                    <p className="mt-3 text-sm leading-relaxed text-[#4a433c] sm:text-base">
                       {activeFacade.description}
                     </p>
-                    <ul className="mt-5 space-y-3">
+                    <ul className="mt-5 space-y-2.5">
                       {activeFacade.specs.map((s) => (
-                        <li key={s} className="wood-well flex items-start gap-3 rounded-xl px-4 py-3 text-xs text-[#f4e6ce] sm:text-sm">
-                          <Check size={15} className="mt-0.5 shrink-0 text-[#e8be72]" />
+                        <li
+                          key={s}
+                          className="surface-stone flex items-start gap-3 rounded-xl border border-[#14100c]/8 px-4 py-3 text-xs text-[#261f19] sm:text-sm"
+                        >
+                          <Check size={15} className="mt-0.5 shrink-0 text-[#7e5b24]" aria-hidden="true" />
                           <span>{s}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                   <div className="lg:col-span-7">
-                    <TiltWoodCard surface="teak" className="p-2.5">
+                    <TiltWoodCard className="p-2">
                       <img
-                        src={activeFacade.image}
+                        src={asset(activeFacade.image)}
                         alt={activeFacade.title}
                         width={960}
                         height={720}
