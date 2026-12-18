@@ -96,12 +96,12 @@ export function SignatureGallerySection() {
   const current = lightboxIdx !== null ? GALLERY_ITEMS[lightboxIdx] : null;
 
   return (
-    <section id="gallery" className="relative py-20 sm:py-24 lg:py-28">
+    <section id="gallery" className="relative py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="eyebrow-label">Curated architectural lookbook</p>
-            <h2 className="mt-3 font-display text-[clamp(2.2rem,4.3vw,3.65rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#14100c]">
+            <h2 className="mt-2.5 font-display text-[clamp(2.1rem,4vw,3.45rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#14100c]">
               Every surface, every room, one cohesive hand
             </h2>
           </div>
@@ -110,7 +110,7 @@ export function SignatureGallerySection() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
           {GALLERY_ITEMS.map((item, idx) => (
             <div
               key={item.title}

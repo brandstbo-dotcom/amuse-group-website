@@ -26,12 +26,12 @@ export function GlobalNetworkSection() {
   const [activeHub, setActiveHub] = useState(GLOBAL_HUBS[0]);
 
   return (
-    <section id="global-network" className="relative py-20 sm:py-24 lg:py-28">
+    <section id="global-network" className="relative py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="eyebrow-label">Today &amp; tomorrow · Global sourcing footprint</p>
-            <h2 className="mt-3 font-display text-[clamp(2.2rem,4.3vw,3.6rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#14100c]">
+            <h2 className="mt-2.5 font-display text-[clamp(2.05rem,4vw,3.45rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#14100c]">
               On-ground partners across eight nations
             </h2>
           </div>
@@ -40,12 +40,12 @@ export function GlobalNetworkSection() {
           </p>
         </div>
 
-        <div className="surface-gallery gallery-card-elevated mt-12 grid min-w-0 grid-cols-1 gap-8 overflow-hidden rounded-2xl p-5 sm:rounded-3xl sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-          {/* Interactive 3D Alabaster & Bronze Globe */}
-          <div className="min-w-0 rounded-2xl border border-[#14100c]/8 bg-[#f6f3ee] p-3 lg:col-span-6">
+        <div className="surface-gallery gallery-card-elevated mt-8 grid min-w-0 grid-cols-1 gap-7 overflow-hidden rounded-2xl p-5 sm:rounded-3xl sm:p-7 lg:grid-cols-12 lg:items-center lg:gap-9">
+          {/* Interactive 3D Realistic Blue & Green Earth Globe */}
+          <div className="min-w-0 rounded-2xl border border-[#14100c]/8 bg-white p-3 lg:col-span-6">
             <GlobalSourcingGlobe3D activeHub={activeHub} onSelectHub={setActiveHub} />
-            <p className="pb-2 text-center text-xs text-[#645c53]">
-              Drag the 3D globe or choose a country tab to trace our direct sourcing arc to India.
+            <p className="pb-1.5 text-center text-xs text-[#645c53]">
+              Drag to orbit or scroll/pinch to zoom · Choose a country tab to trace our direct sourcing arc to India.
             </p>
           </div>
 

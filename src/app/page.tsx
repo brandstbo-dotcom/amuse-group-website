@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { AboutSection } from "@/components/sections/AboutSection";
 import { ClientsMarquee } from "@/components/sections/ClientsMarquee";
 import { DivisionsShowcase } from "@/components/sections/DivisionsShowcase";
 import { CraftEngineeringSection } from "@/components/sections/CraftEngineeringSection";
@@ -12,7 +13,7 @@ import { FaqAndContactSection } from "@/components/sections/FaqAndContactSection
 export default function HomePage() {
   return (
     <>
-      {/* Fixed crisp whitewashed-oak architectural background canvas (matches reference texture, GPU-safe on iOS) */}
+      {/* Fixed crisp whitewashed-oak architectural background canvas (GPU-safe on iOS) */}
       <div aria-hidden="true" className="white-oak-canvas" />
 
       <a
@@ -25,6 +26,7 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content" className="relative">
         <HeroSection />
+        <AboutSection />
         <ClientsMarquee />
         <DivisionsShowcase />
         <CraftEngineeringSection />

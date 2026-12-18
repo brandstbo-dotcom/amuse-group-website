@@ -92,7 +92,7 @@ export function FaqAndContactSection() {
   return (
     <section
       id="contact"
-      className="surface-band relative border-b-0 py-20 sm:py-24 lg:py-28"
+      className="surface-band relative border-b-0 py-10 sm:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         {/* FAQ ACCORDION */}
@@ -152,7 +152,7 @@ export function FaqAndContactSection() {
           </div>
         </div>
 
-        <div className="hairline-rule my-16 sm:my-20" aria-hidden="true" />
+        <div className="hairline-rule my-10 sm:my-12" aria-hidden="true" />
 
         {/* CTA, PROJECT INQUIRY FORM & DUAL GOOGLE MAPS LOCATIONS */}
         <div className="max-w-3xl">
@@ -165,7 +165,7 @@ export function FaqAndContactSection() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-12">
+        <div className="mt-8 grid gap-7 lg:grid-cols-12">
           {/* Left: Project Inquiry Form */}
           <div className="surface-gallery gallery-card-elevated rounded-2xl p-6 sm:rounded-3xl sm:p-8 lg:col-span-6">
             <h3 className="font-display text-2xl font-semibold text-[#14100c] sm:text-3xl">

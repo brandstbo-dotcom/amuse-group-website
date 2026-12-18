@@ -14,12 +14,12 @@ export function FactoriesSection() {
   const current = FACTORIES.find((f) => f.id === activeId) ?? FACTORIES[0];
 
   return (
-    <section id="factories" className="surface-band relative py-20 sm:py-24 lg:py-28">
+    <section id="factories" className="surface-band relative py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="max-w-xl">
             <p className="eyebrow-label">Workforce, factories &amp; machinery</p>
-            <h2 className="mt-3 font-display text-[clamp(2.2rem,4.1vw,3.45rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#14100c]">
+            <h2 className="mt-2.5 font-display text-[clamp(2.05rem,3.9vw,3.3rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#14100c]">
               Strength behind the stone &amp; timber
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#4a433c] sm:text-base">
@@ -53,7 +53,7 @@ export function FactoriesSection() {
           </div>
         </div>
 
-        <div className="mt-10">
+        <div className="mt-7">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={current.id}

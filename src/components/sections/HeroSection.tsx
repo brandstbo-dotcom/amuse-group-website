@@ -126,7 +126,7 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-[96px] pb-12 sm:pt-[108px] sm:pb-16 lg:pt-[112px] lg:pb-20"
+      className="relative overflow-hidden pt-[84px] pb-8 sm:pt-[90px] sm:pb-10 lg:pt-[92px] lg:pb-10"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         {/* Clean Full-Bleed Architectural Video Stage (zero wooden border/rivets) */}

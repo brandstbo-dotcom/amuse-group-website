@@ -77,23 +77,23 @@ export function DivisionsShowcase() {
   }, [detailDivision]);
 
   return (
-    <section id="collections" className="relative py-20 sm:py-24 lg:py-28">
+    <section id="collections" className="relative py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="eyebrow-label">Eight integrated architectural divisions</p>
-            <h2 className="mt-3 font-display text-[clamp(2.25rem,4.4vw,3.75rem)] font-medium leading-[1.04] tracking-[-0.02em] text-[#14100c]">
+            <h2 className="mt-2.5 font-display text-[clamp(2.1rem,4.1vw,3.5rem)] font-medium leading-[1.04] tracking-[-0.02em] text-[#14100c]">
               Interiors &amp; surfaces crafted with precision
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#4a433c] sm:text-[15px]">
-            Select any division to rotate its interactive 3D architectural model or explore its full project specification.
+            Click any division to inspect, rotate, and zoom its detailed 3D architectural model or explore full project specifications.
           </p>
         </div>
 
-        {/* Main Split Grid: Sticky 3D Turntable + Wooden Veneer Selector Tabs + Clean Editorial Card */}
-        <div className="mt-12 grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+        {/* Main Split Grid: Sticky 3D Turntable + Click-Only Wooden Veneer Selector Tabs */}
+        <div className="mt-8 grid min-w-0 grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start lg:gap-9">
           {/* 3D Turntable Stage (right on desktop, top on mobile) */}
           <div className="min-w-0 lg:sticky lg:top-24 lg:order-2 lg:col-span-6">
             <MaterialTurntable3D
@@ -124,11 +124,6 @@ export function DivisionsShowcase() {
                     aria-controls={`panel-${div.id}`}
                     data-active={isSelected ? "true" : "false"}
                     onClick={() => setActiveId(div.id)}
-                    onMouseEnter={() => {
-                      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-                        setActiveId(div.id);
-                      }
-                    }}
                     className="wood-tab-3d flex items-center gap-3 rounded-xl px-3.5 py-3 text-left"
                   >
                     <span

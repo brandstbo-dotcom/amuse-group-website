@@ -51,16 +51,16 @@ export function CraftEngineeringSection() {
   };
 
   return (
-    <section id="engineering" className="surface-band relative py-20 sm:py-24 lg:py-28">
+    <section id="engineering" className="surface-band relative py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         {/* PART A: THE MARBLE JOURNEY — CUT-TO-SIZE (C2S) 6-STAGE FLOW */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="eyebrow-label">The marble journey · From quarry to tile</p>
-            <h2 className="mt-3 font-display text-[clamp(2.15rem,4.2vw,3.55rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#14100c]">
+            <h2 className="mt-2.5 font-display text-[clamp(2.05rem,3.9vw,3.35rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#14100c]">
               Precision Cut-to-Size (C2S) model
             </h2>
-            <p className="mt-3.5 text-sm leading-relaxed text-[#4a433c] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#4a433c] sm:text-[15px]">
               Engineered to compress project timelines and eliminate site wastage. Using proactive block size verification and water-cooled CNC cutting, Botticino and exotic marble arrives calibrated and ready to lay.
             </p>
           </div>
@@ -77,7 +77,7 @@ export function CraftEngineeringSection() {
         </div>
 
         {/* 6 Interactive Wooden Veneer Step Tabs */}
-        <div className="mt-10">
+        <div className="mt-7">
           <div
             role="tablist"
             aria-label="Marble Cut-to-Size stages"
@@ -164,29 +164,39 @@ export function CraftEngineeringSection() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 lg:col-span-5">
-                <div className="overflow-hidden rounded-xl border border-[#14100c]/10 bg-[#ece8e1]">
-                  <img
-                    src={asset("/images/cat-marble.webp")}
-                    alt="Selected exotic marble slabs racked in Amuse Group gallery"
-                    width={520}
-                    height={390}
-                    loading="lazy"
-                    className="aspect-[4/3] h-full w-full object-cover"
-                  />
-                </div>
-                <div className="overflow-hidden rounded-xl border border-[#14100c]/10 bg-[#ece8e1]">
-                  <img
-                    src={asset("/images/authentic/marble-onyx-project.webp")}
-                    alt="Installed backlit natural onyx marble feature wall by Amuse Group"
-                    width={520}
-                    height={390}
-                    loading="lazy"
-                    className="aspect-[4/3] h-full w-full object-cover"
-                  />
-                </div>
-                <div className="surface-stone col-span-2 flex items-center justify-between rounded-xl border border-[#14100c]/8 px-4 py-2.5 text-xs text-[#574f47]">
-                  <span className="font-medium">Stage progression</span>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5">
+                <figure className="overflow-hidden rounded-xl border border-[#14100c]/10 bg-[#f5f2ec]">
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#ece8e1]">
+                    <img
+                      src={asset(activeMarble.imagePrimary)}
+                      alt={activeMarble.captionPrimary}
+                      width={540}
+                      height={405}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <figcaption className="border-t border-[#14100c]/8 px-3 py-2 text-[11px] leading-snug text-[#574f47]">
+                    {activeMarble.captionPrimary}
+                  </figcaption>
+                </figure>
+                <figure className="overflow-hidden rounded-xl border border-[#14100c]/10 bg-[#f5f2ec]">
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#ece8e1]">
+                    <img
+                      src={asset(activeMarble.imageSecondary)}
+                      alt={activeMarble.captionSecondary}
+                      width={540}
+                      height={405}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <figcaption className="border-t border-[#14100c]/8 px-3 py-2 text-[11px] leading-snug text-[#574f47]">
+                    {activeMarble.captionSecondary}
+                  </figcaption>
+                </figure>
+                <div className="surface-stone flex items-center justify-between rounded-xl border border-[#14100c]/8 px-4 py-2.5 text-xs text-[#574f47] sm:col-span-2">
+                  <span className="font-medium">Stage {activeMarble.step} · {activeMarble.title}</span>
                   <div className="flex items-center gap-1.5">
                     {MARBLE_C2S_STEPS.map((s, i) => (
                       <button
@@ -207,7 +217,7 @@ export function CraftEngineeringSection() {
           </AnimatePresence>
         </div>
 
-        <div className="hairline-rule my-16 sm:my-20" aria-hidden="true" />
+        <div className="hairline-rule my-10 sm:my-12" aria-hidden="true" />
 
         {/* PART B: TABBED ARCHITECTURAL ENGINEERING EXPLORER */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

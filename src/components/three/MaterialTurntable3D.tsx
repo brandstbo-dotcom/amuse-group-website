@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 import type { DivisionId } from "@/lib/data";
 import { asset } from "@/lib/utils";
 
@@ -79,7 +80,42 @@ function makeDialTexture(): THREE.CanvasTexture {
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+/**
+ * Generates a fine crystalline mineral-vein micro-bump map so zoomed-in
+ * marble slabs exhibit tactile natural polish variation and glossy specular sheen.
+ */
+function makeMarbleMicroBump(): THREE.CanvasTexture {
+  const size = 512;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "#848484";
+  ctx.fillRect(0, 0, size, size);
+
+  // Subtle layered mineral veining micro-relief
+  for (let i = 0; i < 42; i++) {
+    ctx.beginPath();
+    let x = (i * 37) % size;
+    let y = 0;
+    ctx.moveTo(x, y);
+    for (let step = 0; step < 16; step++) {
+      x += Math.sin(step * 0.7 + i) * 18;
+      y += size / 16;
+      ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = i % 2 === 0 ? "rgba(255,255,255,0.16)" : "rgba(0,0,0,0.14)";
+    ctx.lineWidth = 1.2 + (i % 3) * 0.9;
+    ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 2);
   return tex;
 }
 
@@ -132,12 +168,20 @@ function buildSculpture(id: DivisionId, m: MaterialBank): { group: THREE.Group; 
     cube.rotation.y = 0.45;
     addBox(0.48, 0.025, 0.48, m.brass, -0.78, 0.19, 0.42);
 
-    // Brass collar clip on hero slab
-    addBox(0.32, 0.05, 0.14, m.brass, -0.22, 2.22, -0.42);
+    // Brass collar clip & fine edge trims on hero slabs for crisp close-up shine
+    addBox(0.38, 0.055, 0.14, m.brass, -0.22, 2.23, -0.42);
+    addBox(1.52, 0.025, 0.105, m.brassMatte, -0.22, 0.18, -0.34);
+    addBox(0.28, 0.045, 0.12, m.brass, 0.16, 1.9, 0.01);
+
+    // Calibrated CNC Cut-to-Size (C2S) tile stack on the right corner
+    for (let k = 0; k < 4; k++) {
+      const tile = addBox(0.42, 0.042, 0.42, k % 2 === 0 ? m.calacatta : m.rosso, 0.86, 0.175 + k * 0.048, 0.24);
+      tile.rotation.y = 0.14 + k * 0.06;
+    }
 
     update = (t) => {
-      cube.position.y = 0.44 + Math.sin(t * 1.4) * 0.03;
-      cube.rotation.y = 0.45 + t * 0.3;
+      cube.position.y = 0.44 + Math.sin(t * 1.4) * 0.026;
+      cube.rotation.y = 0.45 + t * 0.28;
     };
   } else if (id === "doors") {
     // Monumental double-leaf fluted walnut pivot entrance door inside travertine & timber portal
@@ -457,9 +501,11 @@ export function MaterialTurntable3D({
   const mountRef = useRef<HTMLDivElement>(null);
   const activeIdRef = useRef<DivisionId>(activeId);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState(1);
 
-  // Swap hook kept inside ref so React updates never rebuild the WebGLRenderer
+  // Swap & zoom hooks kept inside refs so React updates never rebuild the WebGLRenderer
   const swapRef = useRef<((id: DivisionId) => void) | null>(null);
+  const zoomApiRef = useRef<{ zoomIn: () => void; zoomOut: () => void; reset: () => void } | null>(null);
 
   useEffect(() => {
     activeIdRef.current = activeId;
@@ -502,9 +548,9 @@ export function MaterialTurntable3D({
 
     // Offline sunlit studio environment reflections for marble & brushed brass
     const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
     scene.environment = envTex;
-    scene.environmentIntensity = 0.85;
+    scene.environmentIntensity = 1.08;
 
     const camera = new THREE.PerspectiveCamera(
       initW < 420 ? 41 : 34,
@@ -512,15 +558,20 @@ export function MaterialTurntable3D({
       0.1,
       40
     );
-    camera.position.set(0, 2.95, 7.25);
+    const DEFAULT_DIST = 7.2;
+    const MIN_DIST = 2.55;
+    const MAX_DIST = 8.4;
+    let targetDist = DEFAULT_DIST;
+    let curDist = DEFAULT_DIST;
+    camera.position.set(0, 2.9, DEFAULT_DIST);
     camera.lookAt(0, 0.98, 0);
 
-    // Bright museum-grade architectural gallery daylight lighting
-    const hemi = new THREE.HemisphereLight(0xffffff, 0xd8cfc2, 1.15);
+    // Bright museum-grade architectural gallery daylight lighting + moving specular reflection sweep
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xd8cfc2, 1.12);
     scene.add(hemi);
 
-    const key = new THREE.DirectionalLight(0xfffaf0, 2.1);
-    key.position.set(4.5, 7.6, 5.2);
+    const key = new THREE.DirectionalLight(0xfffcf4, 2.25);
+    key.position.set(4.6, 7.8, 5.4);
     key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024);
     key.shadow.camera.near = 1;
@@ -533,11 +584,17 @@ export function MaterialTurntable3D({
     key.shadow.bias = -0.0005;
     scene.add(key);
 
-    const rim = new THREE.DirectionalLight(0xf3e5ce, 0.85);
-    rim.position.set(-5.0, 3.8, -4.2);
+    const rim = new THREE.DirectionalLight(0xf6e6c8, 1.05);
+    rim.position.set(-5.2, 4.0, -4.4);
     scene.add(rim);
 
-    // Load local WebP PBR textures (basePath-aware for GitHub Pages)
+    // Subtle moving gallery highlight light so polished marble veins & brass catch lifelike sheen as you inspect
+    const specSweep = new THREE.PointLight(0xfff4dd, 3.2, 14, 1.6);
+    specSweep.position.set(2.4, 3.2, 3.6);
+    scene.add(specSweep);
+
+    // Load local WebP PBR textures at max GPU anisotropy (basePath-aware for GitHub Pages)
+    const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), 16);
     const loader = new THREE.TextureLoader();
     const loadTex = (url: string, isColor = true, repeat = 1) => {
       const tex = loader.load(asset(url));
@@ -545,11 +602,12 @@ export function MaterialTurntable3D({
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.RepeatWrapping;
       tex.repeat.set(repeat, repeat);
-      tex.anisotropy = 4;
+      tex.anisotropy = maxAniso;
       return tex;
     };
 
     const bump = loadTex("/textures/wood-bump.webp", false, 1.5);
+    const marbleBump = makeMarbleMicroBump();
     const walnutTex = loadTex("/textures/walnut-dark.webp", true, 1.2);
     const teakTex = loadTex("/textures/teak-veneer.webp", true, 1.2);
     const oakTex = loadTex("/textures/honey-oak.webp", true, 1.2);
@@ -560,23 +618,53 @@ export function MaterialTurntable3D({
     const dialTex = makeDialTexture();
 
     const bank: MaterialBank = {
-      walnut: new THREE.MeshStandardMaterial({ map: walnutTex, bumpMap: bump, bumpScale: 0.025, roughness: 0.56, metalness: 0.04 }),
-      walnutDark: new THREE.MeshStandardMaterial({ map: walnutTex, color: 0x8f6b52, bumpMap: bump, bumpScale: 0.022, roughness: 0.52, metalness: 0.06 }),
-      teak: new THREE.MeshStandardMaterial({ map: teakTex, bumpMap: bump, bumpScale: 0.02, roughness: 0.48, metalness: 0.05 }),
-      oak: new THREE.MeshStandardMaterial({ map: oakTex, bumpMap: bump, bumpScale: 0.018, roughness: 0.46, metalness: 0.04 }),
-      fluted: new THREE.MeshStandardMaterial({ map: flutedTex, bumpMap: flutedTex, bumpScale: 0.045, roughness: 0.52, metalness: 0.06 }),
-      brass: new THREE.MeshStandardMaterial({ color: 0xdcb05c, roughness: 0.24, metalness: 0.92 }),
-      brassMatte: new THREE.MeshStandardMaterial({ color: 0xa67d38, roughness: 0.42, metalness: 0.85 }),
-      bronzeDark: new THREE.MeshStandardMaterial({ color: 0x261a12, roughness: 0.38, metalness: 0.72 }),
-      calacatta: new THREE.MeshPhysicalMaterial({ map: calTex, roughness: 0.16, metalness: 0.02, clearcoat: 0.75, clearcoatRoughness: 0.14 }),
-      nero: new THREE.MeshPhysicalMaterial({ map: neroTex, roughness: 0.14, metalness: 0.04, clearcoat: 0.85, clearcoatRoughness: 0.1 }),
-      rosso: new THREE.MeshPhysicalMaterial({ map: rossoTex, roughness: 0.18, metalness: 0.02, clearcoat: 0.7, clearcoatRoughness: 0.16 }),
-      terracotta: new THREE.MeshStandardMaterial({ color: 0xb15b38, bumpMap: bump, bumpScale: 0.012, roughness: 0.74, metalness: 0.02 }),
+      walnut: new THREE.MeshStandardMaterial({ map: walnutTex, bumpMap: bump, bumpScale: 0.028, roughness: 0.46, metalness: 0.05 }),
+      walnutDark: new THREE.MeshStandardMaterial({ map: walnutTex, color: 0x8f6b52, bumpMap: bump, bumpScale: 0.024, roughness: 0.44, metalness: 0.07 }),
+      teak: new THREE.MeshStandardMaterial({ map: teakTex, bumpMap: bump, bumpScale: 0.024, roughness: 0.42, metalness: 0.06 }),
+      oak: new THREE.MeshStandardMaterial({ map: oakTex, bumpMap: bump, bumpScale: 0.022, roughness: 0.42, metalness: 0.04 }),
+      fluted: new THREE.MeshStandardMaterial({ map: flutedTex, bumpMap: flutedTex, bumpScale: 0.052, roughness: 0.45, metalness: 0.07 }),
+      brass: new THREE.MeshStandardMaterial({ color: 0xe3ba66, roughness: 0.18, metalness: 0.95, envMapIntensity: 1.5 }),
+      brassMatte: new THREE.MeshStandardMaterial({ color: 0xb2873d, roughness: 0.34, metalness: 0.88, envMapIntensity: 1.3 }),
+      bronzeDark: new THREE.MeshStandardMaterial({ color: 0x261a12, roughness: 0.34, metalness: 0.76 }),
+      calacatta: new THREE.MeshPhysicalMaterial({
+        map: calTex,
+        bumpMap: marbleBump,
+        bumpScale: 0.005,
+        roughness: 0.1,
+        metalness: 0.02,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.045,
+        reflectivity: 1.0,
+        envMapIntensity: 1.55,
+      }),
+      nero: new THREE.MeshPhysicalMaterial({
+        map: neroTex,
+        bumpMap: marbleBump,
+        bumpScale: 0.005,
+        roughness: 0.09,
+        metalness: 0.04,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.04,
+        reflectivity: 1.0,
+        envMapIntensity: 1.6,
+      }),
+      rosso: new THREE.MeshPhysicalMaterial({
+        map: rossoTex,
+        bumpMap: marbleBump,
+        bumpScale: 0.005,
+        roughness: 0.11,
+        metalness: 0.02,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.05,
+        reflectivity: 1.0,
+        envMapIntensity: 1.55,
+      }),
+      terracotta: new THREE.MeshStandardMaterial({ color: 0xb15b38, bumpMap: bump, bumpScale: 0.015, roughness: 0.7, metalness: 0.02 }),
       glowWarm: new THREE.MeshStandardMaterial({ color: 0xfff0c8, emissive: 0xffb85c, emissiveIntensity: 1.45, roughness: 0.3 }),
-      crystal: new THREE.MeshPhysicalMaterial({ color: 0xfff6e5, roughness: 0.08, metalness: 0.1, transmission: 0.45, transparent: true, opacity: 0.9 }),
-      glassBronze: new THREE.MeshPhysicalMaterial({ color: 0x3b2a1c, roughness: 0.12, metalness: 0.2, transparent: true, opacity: 0.62 }),
-      pine: new THREE.MeshStandardMaterial({ color: 0xd8b482, bumpMap: bump, bumpScale: 0.015, roughness: 0.64 }),
-      plaster: new THREE.MeshStandardMaterial({ color: 0xf1e5cf, roughness: 0.68, metalness: 0.02 }),
+      crystal: new THREE.MeshPhysicalMaterial({ color: 0xfff8eb, roughness: 0.04, metalness: 0.08, clearcoat: 1.0, transmission: 0.55, transparent: true, opacity: 0.92, envMapIntensity: 1.7 }),
+      glassBronze: new THREE.MeshPhysicalMaterial({ color: 0x3b2a1c, roughness: 0.08, metalness: 0.2, clearcoat: 0.9, transparent: true, opacity: 0.62 }),
+      pine: new THREE.MeshStandardMaterial({ color: 0xd8b482, bumpMap: bump, bumpScale: 0.018, roughness: 0.6 }),
+      plaster: new THREE.MeshStandardMaterial({ color: 0xf1e5cf, roughness: 0.64, metalness: 0.02 }),
     };
 
     // Turntable master rig
@@ -696,42 +784,104 @@ export function MaterialTurntable3D({
       currentRotY = baseYaw - 0.55;
       targetRotY = baseYaw;
       targetTiltX = 0.04;
+      targetDist = DEFAULT_DIST;
+      setZoomLevel(1);
     };
 
     swapRef.current = mountSculpture;
     mountSculpture(activeIdRef.current);
 
-    // Pointer drag controls
+    // Pointer drag + pinch-to-zoom + wheel-to-zoom + double-click texture macro toggle
     const dom = renderer.domElement;
     dom.style.cursor = "grab";
     dom.style.touchAction = "pan-y";
 
+    const clampDist = (val: number) => Math.max(MIN_DIST, Math.min(MAX_DIST, val));
+    const syncZoom = (val: number) => {
+      setZoomLevel(Number((DEFAULT_DIST / val).toFixed(1)));
+    };
+
+    zoomApiRef.current = {
+      zoomIn: () => {
+        targetDist = clampDist(targetDist - 1.15);
+        syncZoom(targetDist);
+      },
+      zoomOut: () => {
+        targetDist = clampDist(targetDist + 1.15);
+        syncZoom(targetDist);
+      },
+      reset: () => {
+        targetDist = DEFAULT_DIST;
+        targetRotY = baseYaw;
+        targetTiltX = 0.04;
+        userDragged = false;
+        syncZoom(targetDist);
+      },
+    };
+
+    const pointers = new Map<number, { x: number; y: number }>();
+    let pinchStart = 0;
+    let pinchCamStart = DEFAULT_DIST;
+
     const onDown = (e: PointerEvent) => {
-      isDragging = true;
-      userDragged = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      dom.style.cursor = "grabbing";
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 1) {
+        isDragging = true;
+        userDragged = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        dom.style.cursor = "grabbing";
+      } else if (pointers.size === 2) {
+        isDragging = false;
+        const pts = Array.from(pointers.values());
+        pinchStart = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        pinchCamStart = targetDist;
+      }
       dom.setPointerCapture(e.pointerId);
     };
     const onMove = (e: PointerEvent) => {
+      if (pointers.has(e.pointerId)) {
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      if (pointers.size === 2 && pinchStart > 10) {
+        const pts = Array.from(pointers.values());
+        const distNow = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        targetDist = clampDist(pinchCamStart * (pinchStart / Math.max(10, distNow)));
+        syncZoom(targetDist);
+        return;
+      }
       if (!isDragging) return;
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
       lastX = e.clientX;
       lastY = e.clientY;
       targetRotY += dx * 0.011;
-      targetTiltX = Math.max(-0.22, Math.min(0.28, targetTiltX + dy * 0.0045));
+      targetTiltX = Math.max(-0.26, Math.min(0.32, targetTiltX + dy * 0.0048));
     };
-    const onUp = () => {
-      isDragging = false;
-      dom.style.cursor = "grab";
+    const onUp = (e: PointerEvent) => {
+      pointers.delete(e.pointerId);
+      if (pointers.size < 2) pinchStart = 0;
+      if (pointers.size === 0) {
+        isDragging = false;
+        dom.style.cursor = "grab";
+      }
+    };
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      targetDist = clampDist(targetDist + e.deltaY * 0.0042);
+      syncZoom(targetDist);
+    };
+    const onDblClick = () => {
+      targetDist = targetDist < 4.5 ? DEFAULT_DIST : 3.2;
+      syncZoom(targetDist);
     };
 
     dom.addEventListener("pointerdown", onDown);
     dom.addEventListener("pointermove", onMove);
     dom.addEventListener("pointerup", onUp);
     dom.addEventListener("pointercancel", onUp);
+    dom.addEventListener("wheel", onWheel, { passive: false });
+    dom.addEventListener("dblclick", onDblClick);
 
     // ResizeObserver (decoupled from canvas inline sizing so mobile shrinks cleanly)
     const ro = new ResizeObserver((entries) => {
@@ -774,6 +924,13 @@ export function MaterialTurntable3D({
 
       currentRotY += (targetRotY - currentRotY) * Math.min(1, dt * 6.5);
       currentTiltX += (targetTiltX - currentTiltX) * Math.min(1, dt * 6.5);
+      curDist += (targetDist - curDist) * Math.min(1, dt * 7.5);
+
+      const zoomRatio = (DEFAULT_DIST - curDist) / (DEFAULT_DIST - MIN_DIST);
+      camera.position.z = curDist;
+      camera.position.y = 2.9 - zoomRatio * 1.38;
+      camera.lookAt(0, 0.98 + zoomRatio * 0.16, 0);
+
       turntable.rotation.y = currentRotY;
       turntable.rotation.x = currentTiltX;
 
@@ -788,6 +945,9 @@ export function MaterialTurntable3D({
       if (!prefersReduced) {
         currentUpdate(t);
         motes.rotation.y = t * 0.04;
+        // Orbit specular studio light gently across marble faces for authentic mineral sheen
+        specSweep.position.x = Math.sin(t * 0.55) * 3.2;
+        specSweep.position.z = 2.6 + Math.cos(t * 0.55) * 1.4;
       }
 
       renderer.render(scene, camera);
@@ -797,15 +957,18 @@ export function MaterialTurntable3D({
     return () => {
       cancelAnimationFrame(raf);
       swapRef.current = null;
+      zoomApiRef.current = null;
       ro.disconnect();
       io.disconnect();
       dom.removeEventListener("pointerdown", onDown);
       dom.removeEventListener("pointermove", onMove);
       dom.removeEventListener("pointerup", onUp);
       dom.removeEventListener("pointercancel", onUp);
+      dom.removeEventListener("wheel", onWheel);
+      dom.removeEventListener("dblclick", onDblClick);
       envTex.dispose();
       pmrem.dispose();
-      [bump, walnutTex, teakTex, oakTex, flutedTex, calTex, neroTex, rossoTex, dialTex].forEach((tx) => tx.dispose());
+      [bump, marbleBump, walnutTex, teakTex, oakTex, flutedTex, calTex, neroTex, rossoTex, dialTex].forEach((tx) => tx.dispose());
       Object.values(bank).forEach((mat) => mat.dispose());
       plinthStoneMat.dispose();
       shadowFloor.geometry.dispose();
@@ -828,15 +991,47 @@ export function MaterialTurntable3D({
         }}
       />
 
-      {/* Top minimal gallery calibration bar */}
-      <div className="relative z-20 flex shrink-0 flex-wrap items-center justify-between gap-2 px-5 pt-5 text-xs sm:px-6">
+      {/* Top gallery calibration & zoom control bar */}
+      <div className="relative z-20 flex shrink-0 flex-wrap items-center justify-between gap-2 px-4 pt-4 text-xs sm:px-6 sm:pt-5">
         <span className="inline-flex items-center gap-2 rounded-full border border-[#14100c]/12 bg-white/92 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#14100c]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#7e5b24]" />
           Division {activeIndex} / 08
         </span>
-        <span className="rounded-full border border-[#14100c]/10 bg-white/85 px-3 py-1.5 text-[11px] font-medium tracking-[0.04em] text-[#574f47]">
-          Drag to rotate 360°
-        </span>
+        <div className="flex items-center gap-1.5">
+          <span className="hidden rounded-full border border-[#14100c]/10 bg-white/88 px-3 py-1.5 text-[11px] font-medium tracking-[0.03em] text-[#574f47] sm:inline">
+            Drag to rotate · Scroll to zoom
+          </span>
+          <span className="rounded-full border border-[#14100c]/12 bg-white/92 px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#14100c]">
+            {zoomLevel.toFixed(1)}×
+          </span>
+          <button
+            type="button"
+            onClick={() => zoomApiRef.current?.zoomIn()}
+            className="wood-btn-secondary h-8 w-8 min-h-0 rounded-lg p-0"
+            aria-label="Zoom in to inspect marble and finish texture"
+            title="Zoom in"
+          >
+            <ZoomIn size={14} />
+          </button>
+          <button
+            type="button"
+            onClick={() => zoomApiRef.current?.zoomOut()}
+            className="wood-btn-secondary h-8 w-8 min-h-0 rounded-lg p-0"
+            aria-label="Zoom out 3D model"
+            title="Zoom out"
+          >
+            <ZoomOut size={14} />
+          </button>
+          <button
+            type="button"
+            onClick={() => zoomApiRef.current?.reset()}
+            className="wood-btn-secondary h-8 w-8 min-h-0 rounded-lg p-0"
+            aria-label="Reset 3D camera"
+            title="Reset view"
+          >
+            <RotateCcw size={13} />
+          </button>
+        </div>
       </div>
 
       {/* Subtle architectural watermark numeral */}

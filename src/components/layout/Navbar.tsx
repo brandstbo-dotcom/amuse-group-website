@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Menu, X, Phone, ArrowUpRight } from "lucide-react";
-import { SITE_INFO } from "@/lib/data";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { asset, cn } from "@/lib/utils";
 
 const NAV_LINKS = [
+  { label: "About", href: "#about" },
   { label: "Collections", href: "#collections" },
   { label: "Engineering", href: "#engineering" },
   { label: "Gallery", href: "#gallery" },
@@ -52,12 +52,12 @@ export function Navbar() {
           "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300",
           scrolled
             ? "border-b border-[#14100c]/12 bg-white/95 shadow-[0_12px_32px_-24px_rgba(20,15,10,0.35)] backdrop-blur-md"
-            : "border-b border-[#14100c]/8 bg-[#faf9f6]/84 backdrop-blur-md"
+            : "border-b border-[#14100c]/8 bg-[#faf9f6]/88 backdrop-blur-md"
         )}
         style={{ paddingTop: "env(safe-area-inset-top)" }}
       >
-        <div className="mx-auto flex h-[76px] max-w-[1400px] items-center justify-between gap-4 px-4 sm:h-[80px] sm:px-6 lg:px-10">
-          {/* Official Emblem + Editorial Serif Wordmark on clean light ground */}
+        <div className="mx-auto flex h-[72px] max-w-[1400px] items-center justify-between gap-4 px-4 sm:h-[76px] sm:px-6 lg:px-10">
+          {/* Official Emblem + Editorial Serif Wordmark */}
           <a
             href="#top"
             className="group flex shrink-0 items-center gap-3 whitespace-nowrap rounded-lg py-1"
@@ -80,7 +80,7 @@ export function Navbar() {
             </span>
           </a>
 
-          {/* Desktop Navigation */}
+          {/* Clean Right-Aligned Desktop Navigation (no phone icon or Request CTA clutter) */}
           <nav
             aria-label="Primary navigation"
             className="hidden items-center gap-1 lg:flex xl:gap-2"
@@ -89,36 +89,14 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className="relative whitespace-nowrap px-2.5 py-2 text-[13.5px] font-medium tracking-[0.01em] text-[#3f3933] transition-colors duration-150 after:absolute after:bottom-1 after:left-2.5 after:right-2.5 after:h-px after:origin-left after:scale-x-0 after:bg-[#7e5b24] after:transition-transform after:duration-200 hover:text-[#14100c] hover:after:scale-x-100 xl:px-3.5 xl:after:left-3.5 xl:after:right-3.5"
+                className="relative whitespace-nowrap px-3 py-2 text-[13.5px] font-medium tracking-[0.01em] text-[#3f3933] transition-colors duration-150 after:absolute after:bottom-1 after:left-3 after:right-3 after:h-px after:origin-left after:scale-x-0 after:bg-[#7e5b24] after:transition-transform after:duration-200 hover:text-[#14100c] hover:after:scale-x-100 xl:px-4 xl:after:left-4 xl:after:right-4"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* Desktop Phone + Tactile Wooden CTA */}
-          <div className="hidden shrink-0 items-center gap-4 lg:flex">
-            <a
-              href={`tel:${SITE_INFO.phones[0].replace(/\s+/g, "")}`}
-              className="flex shrink-0 items-center gap-2 whitespace-nowrap text-xs font-medium text-[#3f3933] transition-colors hover:text-[#14100c]"
-              aria-label={`Call ${SITE_INFO.phones[0]}`}
-              title={`Call ${SITE_INFO.phones[0]}`}
-            >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#14100c]/12 bg-[#f5f2ed] text-[#2a1f17]">
-                <Phone size={14} strokeWidth={1.75} aria-hidden="true" />
-              </span>
-              <span className="hidden tabular-nums xl:inline">{SITE_INFO.phones[0]}</span>
-            </a>
-            <a
-              href="#contact"
-              className="wood-btn-primary shrink-0 whitespace-nowrap rounded-xl px-4.5 py-2.5 text-[13.5px]"
-            >
-              <span>Request a quote</span>
-              <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
-            </a>
-          </div>
-
-          {/* Mobile / Tablet Menu Toggle (wooden textured) */}
+          {/* Mobile / Tablet Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
@@ -190,7 +168,7 @@ export function Navbar() {
                   className="flex min-h-[50px] items-center justify-between py-3 text-base font-medium text-[#14100c] transition-colors hover:text-[#7e5b24]"
                 >
                   <span className="flex items-baseline gap-3">
-                    <span className="font-display text-sm tabular-nums text-[#7e5b24]">
+                    <span className="font-display text-sm text-[#7e5b24]">
                       0{idx + 1}
                     </span>
                     <span>{link.label}</span>
@@ -200,24 +178,10 @@ export function Navbar() {
               ))}
             </nav>
 
-            <div className="mt-auto space-y-3 border-t border-[#14100c]/10 pt-5">
-              <a
-                href={`tel:${SITE_INFO.phones[0].replace(/\s+/g, "")}`}
-                className="flex items-center gap-3 text-sm font-medium text-[#3f3933]"
-              >
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#14100c]/12 bg-white text-[#14100c]">
-                  <Phone size={15} aria-hidden="true" />
-                </span>
-                <span className="tabular-nums">{SITE_INFO.phones[0]}</span>
-              </a>
-              <a
-                href="#contact"
-                onClick={() => setMobileOpen(false)}
-                className="wood-btn-primary w-full rounded-xl px-4 py-3 text-sm"
-              >
-                <span>Request a project quote</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
+            <div className="mt-auto border-t border-[#14100c]/10 pt-5">
+              <p className="text-xs leading-relaxed text-[#645c53]">
+                Amuse International Pvt. Ltd. · Strategic sourcing across 8 nations.
+              </p>
             </div>
           </div>
         </div>
